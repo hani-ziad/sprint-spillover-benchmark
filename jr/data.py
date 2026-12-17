@@ -68,6 +68,7 @@ def use_raw(raw: Path) -> None:
     """Point the frozen Phase 1-3 loaders at another raw folder (no code is changed)."""
     p2d.load_reconstructed_sprints = functools.partial(_ORIG_LOADER, raw)
     phase3.RAW_DIR = raw
+    asof.load(raw)
 
 
 def _issue_events(issues, change_log, sprints):

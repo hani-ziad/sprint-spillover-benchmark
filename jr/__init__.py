@@ -34,9 +34,10 @@ COHORT = "dev_8projects" if RAW == DEV_RAW else RAW.name
 EXCLUDE_UNRECORDED = os.environ.get("JR_EXCLUDE_UNRECORDED", "0") == "1"
 if EXCLUDE_UNRECORDED:
     COHORT += "_clean"
-# JR_ASOF=1 rebuilds the frames with the issue resolution state as of each prediction time (jr/asof.py)
-if os.environ.get("JR_ASOF", "0") == "1":
-    COHORT += "_asof"
+# Frames use the issue resolution state as of each prediction time (jr/asof.py). JR_ASOF=0 restores the export
+# rule; that run is kept under the cohort name with "_export" added.
+if os.environ.get("JR_ASOF", "1") != "1":
+    COHORT += "_export"
 RESULTS = ROOT / "results" / COHORT
 DATA = ROOT / "data" / COHORT
 EXTERNAL_RAW = ROOT / "data" / "raw" / "external"
