@@ -1,0 +1,511 @@
+% Journal draft (spillover paper), assembled by jr/build_paper.py from main_body.tex. Edit main_body.tex.
+% Written in IEEEtran (journal) so it compiles anywhere; move into ieeeaccess.cls (Overleaf) at submission.
+% Every number in the text, tables and theory section is a macro generated from the result files by
+% jr/tables.py and jr/macros.py; jr/paper_checks.py checks the claims that are not plain numbers.
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{cite}
+\usepackage{url}
+\def\UrlBreaks{\do\/\do-\do.}
+\usepackage{graphicx}
+\newtheorem{proposition}{Proposition}
+\newtheorem{definition}{Definition}
+\input{tables/numbers}
+\input{tables/textnums}
+\input{tables/tvnums}
+\input{tables/reopennums}
+\input{tables/peoplenums}
+\input{tables/extranums}
+\input{tables/learnernums}
+\input{tables/answernums}
+% \input is not expandable inside tabular in current LaTeX; the primitive is.
+\makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
+
+\begin{document}
+
+\title{What Predicts Sprint Spillover Without Hindsight? A Two-Source Benchmark of Feature Families on Public Jira Data}
+
+% Authors (14 Dec 2026): Hani AbuSharkh, Salah Bouktif.
+\author{Hani~AbuSharkh and Salah~Bouktif%
+\thanks{H. AbuSharkh is with the Higher Colleges of Technology, Al Ain, UAE, and also with United Arab Emirates University, Al Ain, UAE (e-mail: habusharkh@hct.ac.ae).}%
+\thanks{S. Bouktif is with United Arab Emirates University, Al Ain, UAE.}}
+
+\maketitle
+
+\begin{abstract}
+Scrum teams want to know early whether a sprint will spill over, leaving committed work unfinished. Jira makes this hard: an export records how a sprint finished, not what the team saw on its first day. We replay the change log to each sprint's start and compare earlier feature families with four new planning-time features under one protocol, on \NNonempty{} sprints from \NProj{} TAWOS projects and \RHNonempty{} from \RHProj{} Red Hat projects, with every model trained only on sprints that ended before each test sprint. During a sprint, counts of issues done and still open beat burndown-chart indicators by \TvWkMin{} to \TvWkMax{} AUC in both sources, and the indicators add nothing on top of them. The new features (carried-in, unestimated and re-estimated shares and median age of committed issues) improve planning-time ranking by \TvvdTNewSp{} AUC for spillover on TAWOS (\TvvwTNewSp{} within projects) and \TvvdRNewSs{} for serious spillover on Red Hat (\TvvwRNewSs{} within). Trained on TAWOS, a model with them ranks serious spillover better within Red Hat projects on sprints that began after the TAWOS data end (mean gain \TvdZNewSs{}, \TvZProj{} projects), and a team's own model was never clearly better than one trained on other teams. Team history tells teams apart but adds little to ranking a team's own sprints; a binomial model with one completion rate per team, and nothing fitted, ranks almost as well as gradient boosting and explains why. Of \NMain{} planned comparisons, \NHoldMainT{} hold on TAWOS and \NHoldMainR{} on Red Hat.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Agile software development, data leakage, data quality, Jira, machine learning, mining software repositories, Scrum, sprint risk
+\end{IEEEkeywords}
+
+\section{Introduction}
+
+\IEEEPARstart{A}{} Scrum team commits to a set of issues at the start of each sprint. Some sprints end with work left over. That is visible to everyone once the sprint is over. The useful question is whether it can be seen coming, at planning or early in the sprint, from what the tracker already records.
+
+Several studies have predicted sprint or iteration outcomes from tracker data \cite{choet2018,sprint2vec,hearty2009,perez2024,obike2025,szava2026}, and industrial work has studied what makes delivery late \cite{kula2022}. Their results are hard to use for three reasons. The first is hindsight: a Jira export is a snapshot taken years later, so unless the change log is replayed to the prediction time, as Choetkiertikul et al.\ \cite{choet2018} and Sprint2Vec \cite{sprint2vec} do, a model can learn from facts that did not exist at planning \cite{kaufman2012,kapoor2023}. The second is measurement: a label such as ``work left over'' depends on when each issue was finished, which a tracker does not always record. The third is comparability: every study brings its own features, labels, data and protocol, so nobody can tell which kind of signal does the work. Our earlier work \cite{abusharkh2027} rebuilt the board as it stood on the first day of each sprint for eight TAWOS projects \cite{tawos} and audited two sprint labels, late closure and spillover. Late closure records when someone pressed ``Complete sprint'' in Jira, which depends on meetings and habit as much as on the work, and in this study no feature family ranked it much better than committed scope (supplementary material). This paper therefore studies spillover. It shares with the earlier work the reconstruction code, \DevProj{} of its eight projects and the ten MariaDB and MongoDB projects used as an outside check; every number here was computed for this paper.
+
+We ask five research questions, all about spillover and serious spillover:
+\begin{itemize}
+\item \textbf{RQ1.} Do four new planning-time features of the committed issues add to committed scope and team history?
+\item \textbf{RQ2.} During a sprint, do simple progress counts beat burndown-shape indicators, and does burndown shape add anything to them?
+\item \textbf{RQ3.} During a sprint, what does planning-time context add to the iteration counts of earlier work?
+\item \textbf{RQ4.} Do team history and the new features together rank sprints better than committed scope alone, and do they rank a team's own sprints?
+\item \textbf{RQ5.} Can a model trained on one organisation's teams rank another organisation's sprints?
+\end{itemize}
+
+This paper makes three contributions. (1) A two-source benchmark (Sections~\ref{sec:redhat} and \ref{sec:results}). Committed scope, team history, four new planning-time features, in-sprint progress counts, burndown-shape features after P\'erez Castillo et al.\ \cite{perez2024} and the iteration counts of Choetkiertikul et al.\ \cite{choet2018} are compared under one leakage-controlled protocol on \NProj{} TAWOS projects and \RHProj{} Red Hat projects, with the same code and settings in both. Three findings hold in both sources. During a sprint, burndown-shape indicators add no clear gain to simple progress counts. Team history tells teams apart but shows no clear gain in ranking one team's own sprints. And a model can be borrowed: a model trained on TAWOS ranks serious spillover better within Red Hat projects because of the new features, not team history, and a team's own model was never clearly better than one trained on other teams. We know of no earlier test of cross-source training for tabular sprint features. (2) Four planning-time features of the committed issues (Section~\ref{sec:protocol}): the carried-in share, the median issue age, and the unestimated and re-estimated shares. Earlier sprint-outcome models used iteration counts, issue metadata and team history \cite{choet2018,kula2021}, and story-point changes have been studied for single issues \cite{pasuksmit2022}, but to our knowledge none of these four has been used to predict sprint outcomes. They add to committed scope and team history for spillover on TAWOS and for serious spillover on Red Hat, within projects too. (3) A stricter evaluation (Sections~\ref{sec:within} and \ref{sec:timevalid}). Every comparison is scored within projects as well as pooled, and rerun with training limited to sprints finished before each test sprint. A formal setting (Section~\ref{sec:theory}) explains the main patterns, and two data-quality checks bound what the labels measure.
+
+Claude \cite{claude}, a large language model, was used as a coding and writing assistant under the first author's instructions, in every section; the Acknowledgment gives the details and how the numbers are checked.
+
+\section{Related Work}
+\label{sec:related}
+
+\subsection{Predicting sprint and iteration outcomes}
+
+Choetkiertikul et al.\ \cite{choet2018} predicted how much of an iteration's committed work would be delivered, using iteration-level counts together with issue-level and team features. The same group predicted risks and delays at the level of single issues \cite{choet2015,choet2017}, and Sprint2Vec \cite{sprint2vec} learns a sprint embedding from issue text and developer activity. It predicts at sprint start with a time-ordered split; we do not test its embedding, and Section~\ref{sec:results} adds a simple text baseline. Hearty et al.\ \cite{hearty2009} modelled XP velocity with a Bayesian network. In industry, Kula et al.\ studied the factors behind on-time delivery in large-scale agile development \cite{kula2022} and predicted delays of user stories from team dynamics \cite{kula2021}. Pasuksmit et al.\ \cite{pasuksmit2022} found that story points change after sprint assignment for about one issue in ten and predicted which issues would change, without relating the changes to sprint outcomes. More recently, P\'erez Castillo et al.\ \cite{perez2024} graded finished sprints from eleven burndown-shape indicators (R1 to R11) computed in their Worki tool, and Obike et al.\ \cite{obike2025} scored sprint deliverability with a weighted index. Szava et al.\ \cite{szava2026} predicted sprint underachievement in five open-source project families from the start-of-sprint snapshot of \cite{choet2018}. There, planned story points alone scored 0.736, as high as their best models on five start-of-sprint features (0.722 across projects, 0.737 within); change-log replay and time-ordered validation, both used here, are left to future work. Effort estimation \cite{choet2019,porru2016,fu2023,tawosi2023} predicts the size of an issue, not the fate of a sprint.
+
+All of this work rests on issue-tracker data, and public Jira datasets \cite{tawos,ortu2015,montgomery2022} have made it reproducible. The studies above differ in data, labels and validation, and in how strictly features are limited to what was known at prediction time. In cross-validation over iterations, a training fold can hold iterations that happened after the test ones \cite{choet2018}. No study compares the feature families on common data. We do not reproduce them: we implement the parts of two feature families that a public export supports, so we measure the families, not the papers that proposed them.
+
+\subsection{Leakage and time-aware evaluation}
+
+Leakage, where a model sees information it would not have when deployed, is a known cause of inflated results \cite{kaufman2012,kapoor2023}. In software analytics, the choice of validation technique changes the performance a defect model appears to have \cite{tanti2017}, random splits mix past and future \cite{bangash2020,falessi2020}, and labels that are only known later leak into features \cite{jimenez2019}. Shepperd et al.\ \cite{shepperd2014} found that the research group explained more of the variation in reported defect-prediction performance than the learner; a common protocol on common data is our remedy. Our earlier work \cite{abusharkh2027} showed, on eight TAWOS projects, that two reproduced leakage mistakes inflated F1 by up to 0.24. The present paper reuses that reconstruction but none of its results.
+
+\subsection{Predictive monitoring and calibration}
+
+Predictive process monitoring \cite{marquez2018,teinemaa2019} faces the same problem with event logs: it predicts the outcome of a running case from a prefix of its events, and benchmarks compare methods on common logs \cite{difrancesco2018,teinemaa2019}. Our in-sprint checkpoints are prefixes in this sense, and alarm-based monitoring \cite{fahrenkrog2022} treats a warning as a decision with a cost. ROC-AUC measures ranking \cite{fawcett2006}. It says nothing about where to set a threshold, and its use for comparing classifiers has known limits \cite{hand2009,hernandez2012}. A cost-optimal threshold for a calibrated score follows from the costs alone \cite{elkan2001}, which is why calibration matters; the calibration slope \cite{vancalster2019} measures it, and boosted trees are known to produce distorted probabilities unless checked \cite{niculescu2005}.
+
+
+\input{theory}
+
+\subsection{Data and Reconstruction}
+\label{sec:setup}
+
+\subsubsection{Cohort}
+
+TAWOS \cite{tawos} holds Jira data from open-source projects; \NProjSprints{} of them have sprints. We count a sprint as usable if it is closed, has start, end and completion dates, and neither the end nor the completion is before the start. \NProjThirty{} projects have at least 30 usable sprints. Three of them (MongoDB Compass and the MongoDB C++ and Java drivers) are also in our outside test set, which we pulled from MongoDB's live Jira, so we drop them from TAWOS. That leaves \NProjExport{} projects.
+
+\subsubsection{Measurability check}
+
+We checked the measurability rule of Section~\ref{sec:theory} per project, as the share of issues ever placed in a sprint whose status is closed, done, resolved or complete but which have no resolution date. Three projects stand out: Atlassian Jira Cloud (\UnrecA\%), Atlassian Confluence Cloud (\UnrecB\%) and Apache MXNet (\UnrecC\%). In every other project the share is at most \UnrecOtherMax\%, so any cut-off between 1\% and 56\% picks the same three projects. In those three projects most sprints appear to finish nothing (Fig.~\ref{fig:carry}), because closed issues without a date count as never finished. We exclude them. Two other projects, Appcelerator Daemon and Hyperledger Indy Node, also show sprints that finish nothing, but their unfinished issues are genuinely open in the export, so the check gives no reason to drop them; we report the main comparisons without them as a robustness check.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig_carry.pdf}
+\caption{Per project, before the measurability check: median share of committed issues left unfinished at the planned end (dot) and share of sprints that finish none of their committed issues (bar). Red: the three projects where most sprint issues are closed without a resolution date.}
+\label{fig:carry}
+\end{figure}
+
+The cohort is the remaining \NProj{} projects. After dropping each project's first sprint as a cold start, it has \NSprints{} sprints from \DateFrom{} to \DateTo, between \SprintMin{} and \SprintMax{} per project (median \SprintMed). Of these, \NNonempty{} commit at least one issue; we call them nonempty. Before the check, \FullNothingPct\% of nonempty sprints finished none of their committed issues; after it, \CleanNothingPct\%.
+
+The outside set is the ten projects used in our earlier study: MariaDB MaxScale and ColumnStore, and eight MongoDB projects, exported from the organisations' public Jira and converted to the TAWOS layout. All ten pass the measurability check. They are used only for testing. MariaDB records no story points and most of the MongoDB projects record few.
+
+\subsubsection{A second source: Red Hat}
+\label{sec:redhat}
+
+The code was developed on eight TAWOS projects, so the full TAWOS cohort is not untouched. For an independent test we built a second cohort from Red Hat's public Jira, which TAWOS does not cover. We read it through the public interface without logging in and fixed the selection rule before computing any label on it. Of the 293 public projects, 97 have at least 300 issues that were ever in a sprint. We kept those with at least 100 closed sprints of at most 60 days that mostly hold the project's own issues, with no more than 20\% of their sprints shared with other projects, with story points on at least half of their sprint issues, and with no more hidden issues than the worst TAWOS project (see below). This gives 18 projects. The last condition removes one of them, RHEL, which leaves \RHProj. The rule and the screening numbers seen before it was fixed are in the repository.
+
+We pulled the \RHIssues{} issues of these projects that were ever in a sprint, with their Sprint and Story Points change history, converted them to the TAWOS layout and ran the same reconstruction, labels, features, protocol and code. The only change is that every board of a project is kept, as TAWOS keeps every sprint of a project, and sprints whose issues mostly belong to another project are dropped. The Red Hat cohort has \RHSprints{} sprints from \RHFrom{} to \RHTo, \RHNonempty{} of them nonempty, and all \RHProj{} projects pass the measurability check (at most \RHUnrecMax\% of sprint issues closed without a date). Table~\ref{tab:labelstwo} compares the label rates. Red Hat is one company, but its projects belong to separate engineering teams, and its sprints are years more recent than those in TAWOS.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Outcomes in the two sources: nonempty sprints and positive rate.}
+\label{tab:labelstwo}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{TAWOS} & \multicolumn{2}{c}{Red Hat} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Outcome & Sprints & Positive & Sprints & Positive \\
+\midrule
+\tabinput{tables/labels_two_sp.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Hidden issues.} Public Jira hides private issues from anonymous readers. Private, deleted and moved issues keep their numbers, so the share of issue numbers missing from a project, counted from its first sprint issue, bounds how much of it is hidden. A hidden issue that sat in a sprint makes that sprint's committed scope look smaller than it was. The share is \GapTwMin\% to \GapTwMax\% in the TAWOS cohort (median \GapTwMed\%) and \GapRhMin\% to \GapRhMax\% in the Red Hat cohort (median \GapRhMed\%). Neither source lets us see how many hidden issues were in sprints, because sprint reports need a login.
+
+\subsubsection{Reconstruction}
+
+For every sprint we replay the Sprint and Story Points fields of every issue back to the sprint's start and form the committed set (\ref{eq:committed}). Issues added later, issues removed later, and their story points at the start all come from the replay. Where an issue has no recorded story-point change, the replay falls back on the exported value; on average \FallbackMean\% of a sprint's committed issues are affected. Two custom fields are excluded from the replay: ``Actual Story Points'' in Spring XD, which is recorded after the work, and a retired duplicate in Moodle.
+
+\emph{Reconstruction check.} No public record shows the board as it stood at each sprint start, so the replay cannot be compared with ground truth. It can be checked for consistency: replaying an issue's log forward must end in the values the export shows. For story points it does in \RecPointsAgree\% of the \RecPointsN{} issues with a story-point history. For the sprint field it does in \RecSprintAgree\% of the \RecSprintBoth{} issues where both the log and the export name a sprint of the cohort. Of the issues ever placed in a sprint, \RecHistoryPct\% have a sprint history; for the rest the replay has to take the exported sprint as the sprint at the start. We repeat the main comparisons on projects where at least 85\% of such issues have a history (Section~\ref{sec:robust}).
+
+\subsection{Outcomes, Features and Protocol}
+\label{sec:protocol}
+
+\subsubsection{Outcomes}
+
+\emph{Spillover} means that at least one committed issue was not marked resolved by the planned end, which need not mean the work was unfinished. It is defined on nonempty sprints, which commit at least one issue. \emph{Serious spillover} asks how much was left over, not whether anything was: the carry ratio is at least 30\%. The median nonempty sprint leaves \CarryMedPct\% of its committed issues unfinished, so this label is \PosSs\% positive, not far from plain spillover (\PosSp\%). We therefore also report a balanced version (carry ratio above the training-set median, \PosSm\% positive) beside it. The study also scored late closure, a sprint closed more than one day after its planned end, and two further labels, seriously late and scope churn, on the same sprints. No feature family ranks them much better than committed scope; the supplementary material reports them in full.
+
+\subsubsection{Feature sets}
+
+Table~\ref{tab:families} lists the sets. Four of them are nested (scope within strict within strict+new within ours), so part of the benchmark is an ablation of one feature set. The two prior families, worki and choet, are partial versions: they keep what a public export supports. All features are admissible in the sense of Section~\ref{sec:theory}.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Feature sets. Planning-time sets are scored at the sprint start; in-sprint sets at 25\% and 50\% of the planned duration.}
+\label{tab:families}
+\begin{tabular}{@{}p{1.6cm}p{6.3cm}@{}}
+\toprule
+Set & Contents \\
+\midrule
+scope & Committed issues, committed story points, sprint length. \\
+strict & scope, parallel sprints, the last three finished sprints (completion ratio, carry-over, delivered points, completed and committed issues), scope relative to capacity, past lateness, and the project. \\
+strict+new & strict and the four new features below. \\
+choet & Iteration counts of \cite{choet2018} that the export supports: duration, issues and points at start, added and removed since start, done and to do at the checkpoint. \\
+choet+ctx & choet and everything in strict+new, including the project. \\
+worki & Burndown-shape indicators R1 to R11 after \cite{perez2024}, on issue counts. \\
+ours & strict+new and 13 progress counts: elapsed share, days left, done and remaining issues and points, burn gap, required and observed rate, added and removed ratios. \\
+ours+worki & ours and R1 to R11. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The four \emph{new planning-time features} are: the share of committed issues that had been in another sprint before (carried in); the log of the median age of committed issues at the start; the share of committed issues with no estimate; and the share whose estimate was changed before the start (re-estimated).
+
+The \emph{worki} set follows our reading of the verbal definitions in \cite{perez2024}, computed on the daily burndown of issue counts up to the checkpoint. Their study graded finished sprints from hours; we score the same kind of indicator during the sprint from issue counts, which is a different task, so a large gap between ours and worki says little on its own. The fair question is whether burndown shape adds anything to progress counts, which ours+worki minus ours answers. The \emph{choet} set leaves out what our extracts cannot support: in-progress counts (they keep no status history), team size and the Scrum master (they keep only the final assignee), and all issue-level features. Ours differs from choet both in planning context (history, new features, project) and in its progress counts. The set choet+ctx separates the two: choet+ctx minus choet is what planning context adds to their counts, and ours minus choet+ctx is what our progress counts add given the same context. Neither comparison ranks the two studies.
+
+\subsubsection{Models and protocol}
+
+We use histogram gradient boosting \cite{friedman2001} (depth 3, learning rate 0.05, 200 iterations) from scikit-learn \cite{sklearn} with fixed settings and seed 42; the supplementary material repeats the main TAWOS comparisons with logistic regression and a random forest \cite{breiman2001}. The \emph{primary analysis} is a per-project time split over nonempty sprints: the first 70\% of each project's sprints by start date for training, the rest for testing (\TestNonempty{} test sprints). AUC is pooled over the test sprints of all projects; Section~\ref{sec:within} also scores it within projects. This split is ordered in time inside each project only. One model is fitted on the training parts of all projects together, so a test sprint can start before a training sprint of another project: 638 of the 734 nonempty TAWOS test sprints do, and 1,021 of the 1,536 on Red Hat. Section~\ref{sec:timevalid} therefore repeats the headline comparisons with every model trained only on sprints whose planned end and closure came before the test sprint began, and we rest no claim on a comparison that fails there.
+
+For each comparison we report one paired AUC difference with two 95\% bootstrap intervals from 2,000 resamples: one that resamples whole projects \cite{field2007}, which is the test, and one that resamples sprints. We say a comparison holds where the project-level interval is above zero. For the \NMain{} comparisons that answer RQ1 to RQ4 we also report a two-sided bootstrap $p$-value from 10,000 project-level resamples, adjusted with Holm's method \cite{holm1979} over all \NAll{} comparisons of the study, the late-closure labels included, so reporting fewer labels does not make the adjustment easier. We test with this bootstrap and not with a paired $t$-test across projects because the quantity is a difference of pooled AUCs, the sprints of one project are not independent, and per-project AUCs are unstable when a test set holds only one or two sprints of the rarer class; Section~\ref{sec:robust} reports the paired tests as a check. Secondary analyses are leave-one-project-out testing (no project feature), five time-ordered repeats, a tuned model, a single calendar cut-off and the outside projects (trained on all of TAWOS, without the project feature and without story points, which MariaDB does not record).
+
+\section{Results}
+\label{sec:results}
+
+\subsection{The answers at a glance}
+
+Table~\ref{tab:answers} and Fig.~\ref{fig:answers} give the \NMain{} comparisons behind RQ1 to RQ4. On TAWOS \NHoldMainT{} hold and \NHoldMainHolmT{} survive the Holm adjustment; on Red Hat, trained and tested on its own sprints, \NHoldMainR{} hold and \NHoldMainHolmR{} survive it. All \NHoldMainBoth{} that hold on TAWOS also hold on Red Hat, the source on which no code or choice was developed; the larger Red Hat cohort, with more sprints per project, also gives narrower intervals. Three TAWOS intervals for RQ3 end within 0.001 of zero, and we read none of them as evidence either way.
+
+\begin{table*}[t]
+\centering
+\caption{The comparisons behind RQ1 to RQ4 (gradient boosting, per-project time split). RQ1: strict+new $-$ strict, planning time. RQ2: ours $-$ worki. RQ3: ours $-$ choet. RQ4: strict+new $-$ scope, planning time. $\Delta$: difference in AUC with its 95\% interval over projects. $p_{\mathrm{Holm}}$: bootstrap $p$-value from 10,000 project-level resamples, adjusted over all \NAll{} comparisons of the study. $\checkmark$: interval above zero.}
+\label{tab:answers}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}llrccc rccc@{}}
+\toprule
+& & \multicolumn{4}{c}{TAWOS, \NProj{} projects} & \multicolumn{4}{c}{Red Hat, \RHProj{} projects} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+& Outcome & $\Delta$ & 95\% interval & $p_{\mathrm{Holm}}$ & & $\Delta$ & 95\% interval & $p_{\mathrm{Holm}}$ & \\
+\midrule
+\tabinput{tables/answers.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\columnwidth]{fig_answers.pdf}
+\caption{The comparisons of Table~\ref{tab:answers} in both sources. Dot or square: difference in AUC (filled where the 95\% project-level interval, the line, is above zero).}
+\label{fig:answers}
+\end{figure}
+
+In brief: \emph{RQ1}, the new features add for spillover in both sources (\dPTNewSp{} \cPTNewSp{} on TAWOS, \dPXNewSp{} \cPXNewSp{} on Red Hat) and for serious spillover on Red Hat (\dPXNewSs{} \cPXNewSs); on TAWOS that gain is \dPTNewSs{} \cPTNewSs. \emph{RQ2}, progress counts beat burndown shape in every comparison, in both sources. \emph{RQ3}, planning context added to the iteration counts helps on Red Hat for both labels at both checkpoints; on TAWOS the intervals sit on zero. \emph{RQ4}, team history and the new features together rank serious spillover better than scope alone in both sources (\dPTHistSs{} \cPTHistSs{} on TAWOS, \dPXHistSs{} \cPXHistSs{} on Red Hat), but not plain spillover, as the binomial model predicts. The source of the serious-spillover gain differs: on TAWOS it is team history (strict minus scope, \dPTStrSs), on Red Hat the new features (history alone adds \dPXStrSs{} \cPXStrSs). The sections below give the comparisons behind these answers.
+
+\subsection{Planning time}
+
+Table~\ref{tab:planauc} gives the AUC of the planning-time sets. The binomial model of Section~\ref{sec:theory} predicts that history should beat scope by more for serious spillover than for plain spillover. It does on TAWOS: strict minus scope is \dPTStrSp{} for spillover against \dPTStrSs{} for serious spillover on the time split, and \dPLStrSp{} against \dPLStrSs{} under leave-one-project-out testing. Plain spillover is mostly a matter of how many issues were committed; serious spillover is mostly a matter of which team committed them. On Red Hat history alone adds \dPXStrSp{} for spillover and \dPXStrSs{} for serious spillover, and the gain comes from the new features. The same model also limits what history can do. If $q_s$ is a property of the team and changes slowly, history separates teams but not the sprints of one team; Section~\ref{sec:within} checks this. The balanced, median-based serious-spillover label shows the same pattern more clearly: strict+new scores \aPTSmNew{} against \aPTSmScope{} for scope, and the new features add \dPTNewSm{} \cPTNewSm.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Planning-time ROC-AUC on TAWOS, gradient boosting. Time: per-project time split. LOPO: leave one project out (no project feature).}
+\label{tab:planauc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Time split} & \multicolumn{3}{c}{LOPO} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Outcome & scope & strict & +new & scope & strict & +new \\
+\midrule
+\tabinput{tables/planning_auc_sp.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Spillover is the easier label to rank, and with \PosSp\% positives its AUC rests on few negatives. Only \NegSp{} nonempty test sprints finish everything they committed (\NegSs{} for serious spillover). Average precision for finding those sprints (supplementary material) is several times the base rate but well below one, so the models are much better at confirming the common outcome than at spotting the rare good sprint.
+
+\emph{A model with no fitted classifier.} Table~\ref{tab:binomial} scores the binomial model as a predictor. For each sprint, $q_s$ is the pooled completion rate of the team's last three finished sprints known at the start, or the training-set rate where there is no history. Nothing else is fitted. Its AUC is \aBinSp{} against \aBinGbSp{} for gradient boosting on spillover (difference \dGbBinSp{} \cGbBinSp) and \aBinSs{} against \aBinGbSs{} on serious spillover (\dGbBinSs{} \cGbBinSs). The two cannot be told apart, and for serious spillover the binomial model beats scope alone by \dBinScopeSs{} \cBinScopeSs. Most of what the learned model adds over scope at planning time is therefore an estimate of one number per team.
+
+\begin{table}[t]
+\centering
+\small
+\caption{The binomial model as a predictor on the nonempty TAWOS test sprints. AUC and calibration slope (1 is ideal).}
+\label{tab:binomial}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Spillover} & \multicolumn{2}{c}{Serious sp.} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Model & AUC & Slope & AUC & Slope \\
+\midrule
+\tabinput{tables/binomial.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Its probabilities are another matter. The calibration slopes are \sBinSp{} and \sBinSs, so the binomial model is far too sure of itself. In every band of sprint size the observed variance of the carry ratio exceeds the binomial variance, by a factor of \VarRatioSmall{} for sprints of one to three issues and \VarRatioLarge{} for sprints of 16 or more. A gap that grows with sprint size is what (\ref{eq:overdisp}) predicts when $r > 0$. The ratio of observed to binomial variance over the training sprints, the quantity behind Tarone's test of binomial fit \cite{tarone1979}, is \DispRatio, and the maximum-likelihood estimate is $r = \Rhat$ (likelihood-ratio statistic \LRstat{} against $r = 0$). The beta-binomial model raises the slopes to \sBetaSp{} and \sBetaSs, at a small cost in ranking (\mBetaCostSp{} and \mBetaCostSs{} AUC). Neither is as well calibrated as gradient boosting (slopes \sGbSp{} and \sGbSs). The learned model earns its keep through its probabilities far more than through its ranking.
+
+\emph{A velocity rule.} Teams often plan against their velocity, so we scored the ratio of committed issues to the mean number the team completed in its last three sprints, on the test sprints of the time-valid rerun (Section~\ref{sec:timevalid}). For spillover the ratio reaches \VrATSp{} on TAWOS and \VrARSp{} on Red Hat, and the model adds \VrDTSp{} \VrCTSp{} and \VrDRSp{} \VrCRSp. For serious spillover the two sources differ. On Red Hat the model adds \VrDRSs{} \VrCRSs, and \VrWRSs{} \VrXRSs{} within projects. On TAWOS the pooled gain is \VrDTSs{} \VrCTSs, and within a project the ratio ranks as well as the model (\VrWTSs{} \VrXTSs).
+
+\subsection{During the sprint}
+\label{sec:fair}
+
+Table~\ref{tab:inauc} gives the in-sprint AUC, on the nonempty sprints still open at the checkpoint (\InTestA{} test sprints at 25\%, \InTestB{} at 50\%). Table~\ref{tab:fair} gives the fair comparisons.
+
+\begin{table}[t]
+\centering
+\small
+\caption{In-sprint ROC-AUC on TAWOS at 25\% and 50\% of the planned duration, gradient boosting, time split.}
+\label{tab:inauc}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Outcome & At & scope & worki & choet & +ctx & ours & +worki \\
+\midrule
+\tabinput{tables/insprint_auc_sp.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{What each family adds to the others during the sprint on TAWOS: differences in AUC with 95\% intervals over projects (gradient boosting, time split).}
+\label{tab:fair}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Outcome & At & Burndown shape added & Planning context added & Our progress counts \\
+& & ours+worki $-$ ours & choet+ctx $-$ choet & ours $-$ choet+ctx \\
+\midrule
+\tabinput{tables/fair_sp.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\emph{Burndown shape adds no clear gain} (RQ2). Adding the worki set to ours changes AUC by at most \AddMax{} at either checkpoint. On its own the worki set ranks plain spillover at 50\% worse than committed scope.
+
+\emph{Planning context adds little once progress counts are in} (RQ3). Added to the choet counts, planning context changes AUC by \dITCtxSpA{} and \dITCtxSpB{} for spillover and \dITCtxSsA{} and \dITCtxSsB{} for serious spillover; none of these intervals clears zero. Under leave-one-project-out testing it helps serious spillover (\dILCtxSsA{} \cILCtxSsA{} at 25\%), and on Red Hat it helps serious spillover at 25\% (\dIXCtxSsA{} \cIXCtxSsA). Our progress counts add a little beyond theirs for serious spillover at 50\% (\dITProgSsB{} \cITProgSsB) and on Red Hat (\dIXProgSsB{} \cIXProgSsB). The RQ3 gap is therefore partly progress counts and partly context, and neither part is large.
+
+\emph{The signal grows as the sprint goes on.} Serious spillover goes from \aPTSsNew{} at planning time to \aITSsAOurs{} at 25\% and \aITSsBOurs{} at 50\%.
+
+\subsection{Within projects}
+\label{sec:within}
+
+Every AUC so far is pooled over the test sprints of all projects. A pair of sprints from two different projects counts as much as a pair from the same project, so a model can score well just by knowing which projects leave more work over. That is useful to someone who watches many teams. A team that uses a warning tool sees only its own sprints. Table~\ref{tab:within} therefore repeats the main comparisons on the same models and test sprints, counting only pairs of sprints from the same project, with the same project-level bootstrap.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Pooled and within-project differences in AUC with 95\% intervals over projects (gradient boosting, time split), in both sources. Pooled: all test sprints, as in the rest of the paper. Within: only pairs of sprints from the same project. New features: strict+new $-$ strict. History alone: strict $-$ scope (strict also carries the project as a feature, which the within-project column removes). Both: strict+new $-$ scope. Planning time unless a checkpoint is given.}
+\label{tab:within}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{TAWOS} & \multicolumn{2}{c}{Red Hat} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Comparison & Outcome & Pooled & Within & Pooled & Within \\
+\midrule
+\tabinput{tables/within_sp.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The in-sprint findings hold in both sources. Progress counts beat burndown shape by \dIWWkSpB{} \cIWWkSpB{} on TAWOS and \dIYWkSpB{} \cIYWkSpB{} on Red Hat for spillover at 50\%, and burndown shape still gives no clear gain. The new features keep one gain in each source: \dPWNewSp{} \cPWNewSp{} for spillover on TAWOS and \dPYNewSs{} \cPYNewSs{} for serious spillover on Red Hat. Within projects the interval for spillover on Red Hat (\dPYNewSp{} \cPYNewSp) and the one for serious spillover on TAWOS (\dPWNewSs{} \cPWNewSs) both include zero, so within projects the two gains are for different labels. Team history keeps none: within projects, history alone adds \dPWStrSs{} \cPWStrSs{} for serious spillover on TAWOS and \dPYStrSs{} \cPYStrSs{} on Red Hat. This is the binomial reading again. The last three sprints estimate a team's completion rate, which separates teams well, but a rate that changes slowly says little about which of the team's next sprints will go badly.
+
+\subsection{A time-valid rerun}
+\label{sec:timevalid}
+
+The per-project split lets a model learn from sprints of other projects that started after the test sprint (Section~\ref{sec:protocol}). To see what that is worth, we scored the same test sprints again by rolling origin. Test sprints are grouped by the calendar quarter in which they start, and for each quarter the model is fitted only on training-split sprints, of any project, whose planned end and closure came before the quarter began. A quarter is scored once at least 150 such sprints with both classes exist, which covers \TvNT{} of the \TvNallT{} nonempty TAWOS test sprints and all \TvNallR{} on Red Hat. Table~\ref{tab:timevalid} has the layout of Table~\ref{tab:within}.
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{The comparisons of Table~\ref{tab:within} under the time-valid protocol: every model is trained only on sprints whose planned end and closure came before the quarter of the test sprint began. Differences in AUC with 95\% intervals over projects, on the test sprints that can be scored this way.}
+\label{tab:timevalid}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{TAWOS} & \multicolumn{2}{c}{Red Hat} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Comparison & Outcome & Pooled & Within & Pooled & Within \\
+\midrule
+\tabinput{tables/timevalid_sp.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Most findings keep their size. During a sprint, progress counts beat our burndown-shape features by \TvWkMin{} to \TvWkMax{} AUC on both spillover labels, at both checkpoints and in both sources, with every pooled interval above zero, and adding burndown shape changes AUC by at most \TvAddMax. At planning time the new features add \TvvdTNewSp{} \TvvcTNewSp{} for spillover on TAWOS (\TvvwTNewSp{} \TvvxTNewSp{} within projects) and \TvvdRNewSs{} \TvvcRNewSs{} for serious spillover on Red Hat (\TvvwRNewSs{} \TvvxRNewSs{} within). History alone still shows no clear within-project gain for serious spillover (\TvvwTStrSs{} \TvvxTStrSs{} on TAWOS, \TvvwRStrSs{} \TvvxRStrSs{} on Red Hat).
+
+One result does not survive. The pooled gain of the new features for spillover on Red Hat, \TvpdRNewSp{} \TvpcRNewSp{} on these sprints under the per-project split, is \TvvdRNewSp{} \TvvcRNewSp{} here. We therefore do not claim that the new features improve plain spillover in both sources.
+
+\emph{Organisations.} The \NProj{} TAWOS projects come from \TvOrgT{} organisations, and Red Hat is one, so projects are not independent draws. Resampling organisations instead of projects gives an interval of \TvoTNewSp{} for the TAWOS spillover gain; on Red Hat no such interval can be formed, and its project-level intervals describe that one organisation.
+
+\subsection{Transfer and cold start}
+\label{sec:external}
+
+RQ5 asks whether a model can be borrowed. The Red Hat cohort allows a direct test: \ZKSs{} projects can be scored for serious spillover and story points can stay in. Table~\ref{tab:transfer} trains on all of TAWOS, without the project feature, and scores each Red Hat project on its own sprints. The models transfer. For serious spillover the per-project AUC rises from \zPSsScope{} for scope to \zPSsNew{} for strict+new. The gain comes from the new features (\dPZNewSs{} \cPZNewSs), not from history (\dPZStrSs{} \cPZStrSs), which matches the within-project results. The new features also help spillover (\dPZNewSp{} \cPZNewSp, \ZKSp{} projects). Scoring only the \TvZN{} of \TvZAll{} nonempty Red Hat sprints that start after the outcome of the last TAWOS sprint was known, the TAWOS model with the new features still ranks serious spillover better inside Red Hat projects (\TvdZNewSs{} \TvcZNewSs, \TvZProj{} projects).
+
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Trained on all TAWOS sprints, scored on each Red Hat project: mean per-project AUC (gradient boosting, no project feature, story points kept), and paired differences with 95\% intervals over projects. $k$: Red Hat projects with at least five sprints in each class.}
+\label{tab:transfer}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrccccc@{}}
+\toprule
+Outcome & $k$ & scope & strict & strict+new & New features & History alone \\
+\midrule
+\tabinput{tables/transfer_sp.tex}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Tested on the ten MariaDB and MongoDB projects, without story points, the models show no clear transfer (supplementary material). Few of those projects can be scored, and two of the four new features, the unestimated and re-estimated shares, carry no information where story points are missing, so we can only say that we see no transfer there. Sprint2Vec trains one model per project and names cross-project training, for teams with no history of their own, as future work \cite{sprint2vec}. For tabular features this test is a first answer: a model that has never seen a team still ranks that team's sprints, and the features that carry across are the new ones.
+
+A follow-up asks how long a team should borrow. All sprints of each source were scored by the quarter they start in, with models fitted only on sprints whose outcome was known before that quarter: a borrowed model that never saw the team's project, and the team's own model once it had 30 finished sprints with both classes. The own model is never clearly better than the borrowed one, in any band of team history and in either source. Over all scored sprints, own minus borrowed is \CsOwnDTSp{} \CsOwnCTSp{} for spillover and \CsOwnDTSs{} \CsOwnCTSs{} for serious spillover on TAWOS, and \CsOwnDRSp{} \CsOwnCRSp{} and \CsOwnDRSs{} \CsOwnCRSs{} on Red Hat, where the own model is clearly worse for both labels.
+
+\subsection{Further checks}
+\label{sec:robust}
+
+\emph{Text.} Because issue text helped Sprint2Vec \cite{sprint2vec}, we added a simple text baseline on TAWOS (the Red Hat pull kept no text). Titles and descriptions of committed issues, as they stood at the sprint start (\TxReplayed\% changed at some point), became TF-IDF weights reduced to 50 components and averaged over the sprint, fitted only on the training sprints of each time-valid step. Text adds nothing to strict+new: \TxAddDSp{} \TxAddCSp{} for spillover and \TxAddDSs{} \TxAddCSs{} for serious spillover. Beside it the four features still add for spillover (\TxKeepDSp{} \TxKeepCSp{}, and \TxKeepWSp{} \TxKeepXSp{} within projects). A supervised variant, which scores each issue's risk of staying unfinished from its text, adds nothing clear either (\TrAddDSp{} \TrAddCSp{} for spillover), but beside it the gain of the four features for spillover is no longer clear (\TrKeepDSp{} \TrKeepCSp); for serious spillover it is \TrKeepDSs{} \TrKeepCSs. Neither variant is Sprint2Vec's learned representation.
+
+\emph{More features.} Three further rounds of planning-time features, each with a success rule fixed before it was run (a gain had to hold pooled and within projects, in both sources), tried calendar features, the depth and haste of the committed issues, an issue-level model, twelve further ideas and, on TAWOS, five features of the people behind the committed issues. None met its rule. The supplementary material reports them.
+
+\emph{Robustness.} The main planning-time comparisons were repeated with a tuned model, a single calendar cut-off, without the two projects whose sprints mostly finish nothing, before the measurability check, on the projects with good sprint-history coverage and on sprints with no story-point fallback (supplementary material). In every one the new features keep a clear gain for spillover on TAWOS, and strict+new keeps a clear gain over scope for serious spillover. The paired tests across projects are weaker: on TAWOS spillover \PtUpTSp{} of \PtNTSp{} projects improve and \PtDnTSp{} get worse (paired $t$-test $p = \PtTTSp$, Wilcoxon $p = \PtWTSp$), on Red Hat serious spillover \PtUpRSs{} of \PtNRSs{} improve ($p = \PtTRSs$ and \PtWRSs), and none stays below 0.05 after a Holm adjustment, so the gain is not uniform across projects. With logistic regression and a random forest the TAWOS picture is the same, and the new features give a clear gain for serious spillover on TAWOS (\LnLRSs{} and \LnRFSs, against \LnGBSs{} for gradient boosting).
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{What a team can take from this}
+
+During a sprint, simple progress counts (how much is done, how much is left, how fast it is going) carry nearly all of the signal, in both sources and within a team as well as across teams, and their warnings for leftover work are close to calibrated. Our burndown-shape indicators give no clear gain on top of them.
+
+Before a sprint starts, four cheap facts about the committed issues help: how many were carried in from earlier sprints, how old they are, and how many are unestimated or were re-estimated. As a group they help spillover on TAWOS and serious spillover on Red Hat, inside single projects too, and in a model trained on TAWOS and used on Red Hat, provided story points are recorded. Why the two gains fall on different labels is open; one untested reading is prevalence, since plain spillover is \RHPosSp\% positive on Red Hat, and on TAWOS the serious-spillover gain becomes clear on labels rebuilt from replayed resolution dates (Section~\ref{sec:threats}). We found no case for a team keeping a model of its own: in neither source, and at no length of team history, did a model fitted only on the team's sprints rank them clearly better than one fitted on other teams. On Red Hat a three-year-old model ranked spillover clearly worse than a fresh one (supplementary material), so a borrowed model should be refitted as new sprints close. Team history is different: it ranks teams for someone who oversees many of them, and the binomial model gives that ranking with nothing learned, though its probabilities need correcting before anyone acts on them. For a single team we found no clear gain from its own history beyond the size of the sprint.
+
+A threshold fitted on one group of teams encodes that group's prevalence and is not in general optimal for another group (supplementary material), so a model that ranks well on another organisation's teams still needs its threshold set locally. For outcomes as common as spillover, a decision analysis in the supplementary material adds a further caution: unless a warning is costly, warning on every sprint is nearly as good as any model.
+
+\subsection{Threats to validity}
+\label{sec:threats}
+
+\emph{Construct.} The labels come from Jira fields, not from asking teams whether a sprint went badly, and we validated none of them against a team's own record. Spillover means committed issues that the export shows as unresolved at the planned end. It counts issues, not effort; on the \PlN{} sprints with enough story points, a points-weighted carry ratio follows it closely (Spearman \PlRho; supplementary material). The median nonempty sprint leaves \CarryMedPct\% of its committed issues unresolved at the planned end, and \CleanNothingPct\% of nonempty sprints resolve none. In open-source projects an issue is often resolved at a release or a merge rather than when the work stops, so the carry ratio partly measures when a project resolves issues, not only how much work was left. The measurability check catches only issues closed with no date at all; a project that sets resolution dates late passes it and still overstates spillover. We think this is the largest threat to the spillover labels, and only the teams themselves can settle it.
+
+\emph{Internal.} The resolution time $r_i$ is the last one the export records. An issue resolved before the planned end and later reopened therefore counts as unfinished at that end, and the progress counts at a checkpoint can reflect a later reopening. The time-valid rerun does not remove this. For TAWOS we exported the resolution events of the committed issues and replayed them for all \TRoPairs{} committed issue--sprint pairs. At the planned end the rule misjudged \TRoEnd\% of them, always the same way: the issue had been resolved by then, but its final resolution date is later, either because it was reopened (\TRoReo{} pairs) or because its resolution was set again (\TRoReset{}). Rebuilt from the replayed state, the labels change for \TRoSp\% of TAWOS sprints for spillover and \TRoSs\% for serious spillover, all towards fewer spillovers. On those labels the spillover gain of the new features on TAWOS stays clear, their serious-spillover gain becomes clear and the transfer to Red Hat holds; a sample of 300 Red Hat issues gives a similar error (\RoEnd\% at the planned end). Both sources hide private issues from anonymous readers (Section~\ref{sec:redhat}), more so on Red Hat (median \GapRhMed\% of issue numbers) than on TAWOS (\GapTwMed\%). A hidden issue in a sprint lowers its committed scope and can hide spillover. The findings that hold in both sources survive this difference, but the absolute AUC values in either source may be off. Issue type, priority and assignee are left out because only their final values exist, which also means the choet set lacks team and issue features its authors used. The strict, choet+ctx and ours sets carry the project as a feature; leave-one-project-out testing removes it.
+
+\emph{Analysis choices.} The code and feature sets were developed on eight TAWOS projects, and several choices were made after the first full TAWOS run: the measurability check, the choet+ctx set, the Holm adjustment, the within-project analysis and the time-valid rerun. The Red Hat cohort is our answer to this threat. Its projects were chosen by a rule fixed before any label was computed on them, and the labels, features, protocol and code were not changed for it. One thing was seen beforehand: the screening of candidate projects printed rough label rates, which the rule does not use. The main text reports the two spillover labels; the three other labels the study scored are in the supplementary material, and the Holm adjustment covers all of them.
+
+\emph{Conclusion.} The project-level interval resamples only \NProj{} clusters on TAWOS, so it is wide. We treat a result as holding only when the project interval clears zero, and report the adjusted values beside it.
+
+\emph{External.} All projects use public Jira. A handful of organisations contribute most TAWOS projects, and Red Hat is one company, although its projects belong to separate engineering teams and its sprints run to \RHTo. The MariaDB and MongoDB test covers two more organisations, but few of its ten projects have enough sprints in both classes. Industrial teams on private trackers may behave differently. The project-level intervals also treat projects as independent, although the TAWOS projects come from \TvOrgT{} organisations and Red Hat is one (Section~\ref{sec:timevalid}).
+
+\section{Conclusion}
+
+Four cheap features of the committed issues, which earlier sprint-outcome studies did not use, improve planning-time ranking of spillover: of plain spillover on TAWOS and of serious spillover on Red Hat, within projects too, and of serious spillover when a model trained on TAWOS is used on Red Hat. Under the same leakage-aware protocol, and after checking that the outcomes can be measured, the other kinds of signal differ sharply. Progress counts dominate during a sprint, and burndown-shape features give no clear gain on top of them. Team history tells teams apart but shows no clear gain in ranking one team's own sprints, and a binomial model with one completion rate per team explains why. These findings keep their size when every model is trained only on sprints whose planned end and closure came before the test sprint began, and \NHoldMainBoth{} of the \NMain{} comparisons behind them hold in both sources. A team need not wait for its own history: a model borrowed from other teams, even another organisation's, ranked its sprints at least as well. The gains are modest, within projects the two sources favour different labels, and on TAWOS the spillover gain is no longer clear beside a supervised text score. Because most AUCs in this literature are pooled over projects, results like ours should be reported within projects too, and on more than one source. The obvious next step is to ask teams whether the sprints these models flag are the ones they would have wanted to hear about.
+
+\section*{Data Availability}
+
+Code, export queries, the measurability and reconstruction checks, the reconstructed frames and every result file are at \url{https://github.com/hani-ziad/sprint-spillover-benchmark}. TAWOS \cite{tawos} is released under the Apache License 2.0 for research use. The repository includes the eight-project development extract and the SQL that makes the full extract from the public TAWOS database; the full extract is available from the authors. The outside projects' issues come from the public Jira sites of MariaDB and MongoDB, and the Red Hat cohort from Red Hat's public Jira; we do not redistribute them, but the repository includes the scripts that pull and convert them and the Red Hat selection rule.
+
+\begin{thebibliography}{99}
+
+\bibitem{choet2018} M. Choetkiertikul, H. K. Dam, T. Tran, A. Ghose, and J. Grundy, ``Predicting delivery capability in iterative software development,'' \emph{IEEE Trans. Softw. Eng.}, vol. 44, no. 6, pp. 551--573, Jun. 2018, doi: \url{10.1109/TSE.2017.2693989}.
+
+\bibitem{sprint2vec} M. Choetkiertikul, P. Banyongrakkul, C. Ragkhitwetsagul, S. Tuarob, H. K. Dam, and T. Sunetnanta, ``Sprint2Vec: A deep characterization of sprints in iterative software development,'' \emph{IEEE Trans. Softw. Eng.}, vol. 51, no. 1, pp. 220--242, Jan. 2025, doi: \url{10.1109/TSE.2024.3509016}.
+
+\bibitem{hearty2009} P. Hearty, N. Fenton, D. Marquez, and M. Neil, ``Predicting project velocity in XP using a learning dynamic Bayesian network model,'' \emph{IEEE Trans. Softw. Eng.}, vol. 35, no. 1, pp. 124--137, Jan. 2009, doi: \url{10.1109/TSE.2008.76}.
+
+\bibitem{perez2024} Y. J. P\'erez Castillo, S. D. Orantes Jim\'enez, and P. O. Letelier Torres, ``Sprint management in Agile approach: Progress and velocity evaluation applying machine learning,'' \emph{Information}, vol. 15, no. 11, Art. no. 726, 2024, doi: \url{10.3390/info15110726}.
+
+\bibitem{obike2025} P. G. Obike, V. E. Ekong, and O. U. Obot, ``A novel scoring-based Agile sprint deliverability prediction and prioritization using machine learning,'' \emph{Int. J. Comput. Appl.}, vol. 187, no. 49, pp. 40--53, 2025, doi: \url{10.5120/ijca2025925837}.
+
+\bibitem{szava2026} L. A. Szava, C. Sik-Lanyi, and T. Guzsvinecz, ``Explainable AI for early sprint delivery risk prediction across agile software projects,'' \emph{Algorithms}, vol. 19, no. 11, Art. no. 987, Nov. 2026, doi: \url{10.3390/a19110987}.
+
+\bibitem{kula2022} E. Kula, E. Greuter, A. van Deursen, and G. Gousios, ``Factors affecting on-time delivery in large-scale agile software development,'' \emph{IEEE Trans. Softw. Eng.}, vol. 48, no. 9, pp. 3573--3592, Sep. 2022, doi: \url{10.1109/TSE.2021.3101192}.
+
+\bibitem{kaufman2012} S. Kaufman, S. Rosset, C. Perlich, and O. Stitelman, ``Leakage in data mining: Formulation, detection, and avoidance,'' \emph{ACM Trans. Knowl. Discov. Data}, vol. 6, no. 4, pp. 1--21, 2012, doi: \url{10.1145/2382577.2382579}.
+
+\bibitem{kapoor2023} S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, vol. 4, no. 9, Art. no. 100804, 2023, doi: \url{10.1016/j.patter.2023.100804}.
+
+\bibitem{abusharkh2027} H. AbuSharkh and S. Bouktif, ``Predicting sprint outcomes from reconstructed Jira state: Count baselines and a leakage audit,'' submitted to the IEEE Canadian Conf. Electr. Comput. Eng. (CCECE), 2027.
+
+\bibitem{tawos} V. Tawosi, A. Al-Subaihin, R. Moussa, and F. Sarro, ``A versatile dataset of agile open source software projects,'' in \emph{Proc. 19th Int. Conf. Mining Softw. Repositories (MSR)}, 2022, pp. 707--711, doi: \url{10.1145/3524842.3528029}.
+
+\bibitem{kula2021} E. Kula, A. van Deursen, and G. Gousios, ``Modeling team dynamics for the characterization and prediction of delays in user stories,'' in \emph{Proc. 36th IEEE/ACM Int. Conf. Automated Softw. Eng. (ASE)}, 2021, pp. 991--1002, doi: \url{10.1109/ASE51524.2021.9678939}.
+
+\bibitem{pasuksmit2022} J. Pasuksmit, P. Thongtanunam, and S. Karunasekera, ``Story points changes in agile iterative development: An empirical study and a prediction approach,'' \emph{Empir. Softw. Eng.}, vol. 27, no. 6, Art. no. 156, 2022, doi: \url{10.1007/s10664-022-10192-9}.
+
+\bibitem{claude} Anthropic, ``Claude,'' large language model, 2026. [Online]. Available: \url{https://www.anthropic.com/claude}
+
+\bibitem{choet2015} M. Choetkiertikul, H. K. Dam, T. Tran, and A. Ghose, ``Characterization and prediction of issue-related risks in software projects,'' in \emph{Proc. IEEE/ACM 12th Working Conf. Mining Softw. Repositories (MSR)}, 2015, pp. 280--291, doi: \url{10.1109/MSR.2015.33}.
+
+\bibitem{choet2017} M. Choetkiertikul, H. K. Dam, T. Tran, and A. Ghose, ``Predicting the delay of issues with due dates in software projects,'' \emph{Empir. Softw. Eng.}, vol. 22, no. 3, pp. 1223--1263, 2017, doi: \url{10.1007/s10664-016-9496-7}.
+
+\bibitem{choet2019} M. Choetkiertikul, H. K. Dam, T. Tran, T. Pham, A. Ghose, and T. Menzies, ``A deep learning model for estimating story points,'' \emph{IEEE Trans. Softw. Eng.}, vol. 45, no. 7, pp. 637--656, Jul. 2019, doi: \url{10.1109/TSE.2018.2792473}.
+
+\bibitem{porru2016} S. Porru, A. Murgia, S. Demeyer, M. Marchesi, and R. Tonelli, ``Estimating story points from issue reports,'' in \emph{Proc. 12th Int. Conf. Predictive Models Data Analytics Softw. Eng. (PROMISE)}, 2016, pp. 1--10, doi: \url{10.1145/2972958.2972959}.
+
+\bibitem{fu2023} M. Fu and C. Tantithamthavorn, ``GPT2SP: A transformer-based agile story point estimation approach,'' \emph{IEEE Trans. Softw. Eng.}, vol. 49, no. 2, pp. 611--625, Feb. 2023, doi: \url{10.1109/TSE.2022.3158252}.
+
+\bibitem{tawosi2023} V. Tawosi, R. Moussa, and F. Sarro, ``Agile effort estimation: Have we solved the problem yet? Insights from a replication study,'' \emph{IEEE Trans. Softw. Eng.}, vol. 49, no. 4, pp. 2677--2697, Apr. 2023, doi: \url{10.1109/TSE.2022.3228739}.
+
+\bibitem{ortu2015} M. Ortu, G. Destefanis, B. Adams, A. Murgia, M. Marchesi, and R. Tonelli, ``The JIRA repository dataset: Understanding social aspects of software development,'' in \emph{Proc. 11th Int. Conf. Predictive Models Data Analytics Softw. Eng. (PROMISE)}, 2015, pp. 1--4, doi: \url{10.1145/2810146.2810147}.
+
+\bibitem{montgomery2022} L. Montgomery, C. L\"uders, and W. Maalej, ``An alternative issue tracking dataset of public Jira repositories,'' in \emph{Proc. 19th Int. Conf. Mining Softw. Repositories (MSR)}, 2022, pp. 73--77, doi: \url{10.1145/3524842.3528486}.
+
+\bibitem{tanti2017} C. Tantithamthavorn, S. McIntosh, A. E. Hassan, and K. Matsumoto, ``An empirical comparison of model validation techniques for defect prediction models,'' \emph{IEEE Trans. Softw. Eng.}, vol. 43, no. 1, pp. 1--18, Jan. 2017, doi: \url{10.1109/TSE.2016.2584050}.
+
+\bibitem{bangash2020} A. A. Bangash, H. Sahar, A. Hindle, and K. Ali, ``On the time-based conclusion stability of cross-project defect prediction models,'' \emph{Empir. Softw. Eng.}, vol. 25, no. 6, pp. 5047--5083, 2020, doi: \url{10.1007/s10664-020-09878-9}.
+
+\bibitem{falessi2020} D. Falessi, J. Huang, L. Narayana, J. F. Thai, and B. Turhan, ``On the need of preserving order of data when validating within-project defect classifiers,'' \emph{Empir. Softw. Eng.}, vol. 25, no. 6, pp. 4805--4830, 2020, doi: \url{10.1007/s10664-020-09868-x}.
+
+\bibitem{jimenez2019} M. Jimenez, R. Rwemalika, M. Papadakis, F. Sarro, Y. Le Traon, and M. Harman, ``The importance of accounting for real-world labelling when predicting software vulnerabilities,'' in \emph{Proc. 27th ACM Joint Meeting Eur. Softw. Eng. Conf. Symp. Found. Softw. Eng. (ESEC/FSE)}, 2019, pp. 695--705, doi: \url{10.1145/3338906.3338941}.
+
+\bibitem{shepperd2014} M. Shepperd, D. Bowes, and T. Hall, ``Researcher bias: The use of machine learning in software defect prediction,'' \emph{IEEE Trans. Softw. Eng.}, vol. 40, no. 6, pp. 603--616, Jun. 2014, doi: \url{10.1109/TSE.2014.2322358}.
+
+\bibitem{marquez2018} A. E. M\'arquez-Chamorro, M. Resinas, and A. Ruiz-Cort\'es, ``Predictive monitoring of business processes: A survey,'' \emph{IEEE Trans. Serv. Comput.}, vol. 11, no. 6, pp. 962--977, 2018, doi: \url{10.1109/TSC.2017.2772256}.
+
+\bibitem{teinemaa2019} I. Teinemaa, M. Dumas, M. La Rosa, and F. M. Maggi, ``Outcome-oriented predictive process monitoring: Review and benchmark,'' \emph{ACM Trans. Knowl. Discov. Data}, vol. 13, no. 2, pp. 1--57, 2019, doi: \url{10.1145/3301300}.
+
+\bibitem{difrancesco2018} C. Di Francescomarino, C. Ghidini, F. M. Maggi, and F. Milani, ``Predictive process monitoring methods: Which one suits me best?'' in \emph{Business Process Management (BPM)}, Lecture Notes in Computer Science, 2018, pp. 462--479, doi: \url{10.1007/978-3-319-98648-7_27}.
+
+\bibitem{fahrenkrog2022} S. A. Fahrenkrog-Petersen, N. Tax, I. Teinemaa, M. Dumas, M. de Leoni, F. M. Maggi, and M. Weidlich, ``Fire now, fire later: Alarm-based systems for prescriptive process monitoring,'' \emph{Knowl. Inf. Syst.}, vol. 64, no. 2, pp. 559--587, 2022, doi: \url{10.1007/s10115-021-01633-w}.
+
+\bibitem{fawcett2006} T. Fawcett, ``An introduction to ROC analysis,'' \emph{Pattern Recognit. Lett.}, vol. 27, no. 8, pp. 861--874, 2006, doi: \url{10.1016/j.patrec.2005.10.010}.
+
+\bibitem{hand2009} D. J. Hand, ``Measuring classifier performance: A coherent alternative to the area under the ROC curve,'' \emph{Mach. Learn.}, vol. 77, no. 1, pp. 103--123, 2009, doi: \url{10.1007/s10994-009-5119-5}.
+
+\bibitem{hernandez2012} J. Hern\'andez-Orallo, P. Flach, and C. Ferri, ``A unified view of performance metrics: Translating threshold choice into expected classification loss,'' \emph{J. Mach. Learn. Res.}, vol. 13, no. 91, pp. 2813--2869, 2012.
+
+\bibitem{elkan2001} C. Elkan, ``The foundations of cost-sensitive learning,'' in \emph{Proc. 17th Int. Joint Conf. Artif. Intell. (IJCAI)}, 2001, pp. 973--978.
+
+\bibitem{vancalster2019} B. Van Calster, D. J. McLernon, M. van Smeden, L. Wynants, and E. W. Steyerberg, ``Calibration: The Achilles heel of predictive analytics,'' \emph{BMC Med.}, vol. 17, 2019, doi: \url{10.1186/s12916-019-1466-7}.
+
+\bibitem{niculescu2005} A. Niculescu-Mizil and R. Caruana, ``Predicting good probabilities with supervised learning,'' in \emph{Proc. 22nd Int. Conf. Mach. Learn. (ICML)}, 2005, pp. 625--632, doi: \url{10.1145/1102351.1102430}.
+
+\bibitem{skellam1948} J. G. Skellam, ``A probability distribution derived from the binomial distribution by regarding the probability of success as variable between the sets of trials,'' \emph{J. R. Stat. Soc. Ser. B}, vol. 10, no. 2, pp. 257--261, 1948, doi: \url{10.1111/j.2517-6161.1948.tb00014.x}.
+
+\bibitem{friedman2001} J. H. Friedman, ``Greedy function approximation: A gradient boosting machine,'' \emph{Ann. Statist.}, vol. 29, no. 5, pp. 1189--1232, 2001, doi: \url{10.1214/aos/1013203451}.
+
+\bibitem{sklearn} F. Pedregosa \emph{et al.}, ``Scikit-learn: Machine learning in Python,'' \emph{J. Mach. Learn. Res.}, vol. 12, no. 85, pp. 2825--2830, 2011.
+
+\bibitem{breiman2001} L. Breiman, ``Random forests,'' \emph{Mach. Learn.}, vol. 45, no. 1, pp. 5--32, 2001, doi: \url{10.1023/A:1010933404324}.
+
+\bibitem{field2007} C. A. Field and A. H. Welsh, ``Bootstrapping clustered data,'' \emph{J. R. Stat. Soc. Ser. B}, vol. 69, no. 3, pp. 369--390, 2007, doi: \url{10.1111/j.1467-9868.2007.00593.x}.
+
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979.
+
+\bibitem{tarone1979} R. E. Tarone, ``Testing the goodness of fit of the binomial distribution,'' \emph{Biometrika}, vol. 66, no. 3, pp. 585--590, 1979, doi: \url{10.1093/biomet/66.3.585}.
+
+\end{thebibliography}
+
+\end{document}

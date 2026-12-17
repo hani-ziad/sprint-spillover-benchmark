@@ -1,0 +1,66 @@
+% Formal setting. Every number here comes from tables/numbers.tex, written by jr/tables.py
+% from results/<cohort>/theory_numbers.json, and is checked by jr/theory_checks.py.
+
+\section{Methodology}
+\label{sec:method}
+
+\subsection{Formal Setting}
+\label{sec:theory}
+
+This section fixes what ``no hindsight'' means for a Jira export, adds a matching rule for the outcomes, and works out three consequences: how empty sprints inflate ROC-AUC, how the two spillover labels should differ, and why a simple model of sprint completion can rank sprints well yet give probabilities that are too extreme. None of them is deep. Their use is that each turns a pattern that is easy to miss into something the data can confirm or contradict. The full statements and proofs are in the supplementary material.
+
+\subsubsection{The event log and the sprint state}
+
+A Jira export is an event log $\mathcal{E} = \{(i, f, v^{-}, v^{+}, t)\}$: issue $i$ had field $f$ changed from $v^{-}$ to $v^{+}$ at time $t$. With each issue's creation time $\gamma_i$ and resolution time $r_i$ (the last resolution the export records; we set $r_i = \infty$ while the issue is open, so an open or reopened issue counts as unresolved until it is resolved for the last time; Section~\ref{sec:threats} measures how often this differs from the state at the time), the log gives the value of any field at any time by replaying the changes in order. Write $\mathcal{E}_{\le t}$ for the events up to time $t$, and $\mathcal{F}_t$ for what they tell us together with the sprint calendar, which is fixed at planning. A sprint $s$ has a start $a_s$ and a planned end $b_s$.
+
+The committed set is the board at the start,
+\begin{equation}
+C_s = \{\, i : s \in \mathrm{sprint}_i(a_s),\ \gamma_i \le a_s,\ r_i \not< a_s \,\},
+\label{eq:committed}
+\end{equation}
+where $\mathrm{sprint}_i(t)$ is the issue's sprint field at time $t$ as replayed from $\mathcal{E}_{\le t}$. The outcomes are read off the end state. With $n_s = |C_s|$ and the carry ratio
+\begin{equation}
+\rho_s = \frac{|\{ i \in C_s : r_i > b_s \}|}{n_s},
+\end{equation}
+spillover is $y^{\mathrm{sp}}_s = \mathbf{1}[\rho_s > 0]$ and serious spillover is $y^{\tau}_s = \mathbf{1}[\rho_s \ge \tau]$.
+
+\subsubsection{Admissible features}
+
+\begin{definition}[Admissible feature]
+A feature $x(s, t)$ for sprint $s$ at prediction time $t$ is admissible if it is a function of $\mathcal{F}_t$ alone, that is, of $\mathcal{E}_{\le t}$ and the sprint calendar.
+\end{definition}
+
+Two common practices break this rule. First, a history feature that summarises an earlier sprint $u$ of the same project is admissible at $a_s$ only if $u$'s outcome was known by then, $\max(b_u, c_u) \le a_s$, where $c_u$ is the time the sprint was closed. A ``previous sprint'' picked by start date alone breaks this whenever sprints overlap, which happens for \OverlapShare\% of the sprints in our cohort. Second, a field read from the static export is $\mathcal{F}_\infty$-measurable, not $\mathcal{F}_{a_s}$-measurable. Wherever the log records no change for a field, the replay has to fall back on a value that may postdate planning. We record the share of committed issues affected, $\phi_s$, and repeat the main comparisons on sprints with $\phi_s = 0$. Issue type, priority and assignee are left out altogether, because the export only holds their final values.
+
+The outcomes need a rule of their own. The carry ratio uses each committed issue's resolution time $r_i$. The log records $r_i$ when the issue is resolved, but a tracker can also move an issue into a closed state without recording a resolution time.
+
+\begin{definition}[Measurable outcome]
+An outcome of sprint $s$ that depends on $\{r_i : i \in C_s\}$ is measurable if, for every $i \in C_s$, either $r_i$ is recorded or the issue is in an open state at the time of export.
+\end{definition}
+
+An issue that is closed but has no $r_i$ was finished at an unknown time. Counting it as never finished, which is what a rule that reads only $r_i$ does, makes $\rho_s$ too large and turns a recording habit into spillover. We check this per project (Section~\ref{sec:setup}).
+
+\subsubsection{Empty sprints}
+
+A sprint with $n_s = 0$ cannot spill, so it is a negative by construction. Keeping such sprints in a spillover evaluation rewards the model for something it did not have to learn. Splitting the negatives into empty and ordinary ones gives the AUC on all sprints as a weighted mean of the AUC on the ordinary ones and the chance that a positive outscores an empty sprint, which is close to one for any model that sees committed scope. In our data this inflates AUC by \Inflation{} (supplementary material), so the spillover labels are scored on nonempty sprints only.
+
+\subsubsection{A minimal model of the two spillover labels}
+
+Suppose each committed issue of sprint $s$ is finished by the planned end independently with probability $q_s$, a property of the team and the period rather than of the issue. The number left unfinished is then $\mathrm{Binomial}(n_s, 1 - q_s)$, and
+\begin{align}
+\Pr[y^{\mathrm{sp}}_s = 1] &= 1 - q_s^{\,n_s}, \label{eq:any}\\
+\mathbb{E}[\rho_s] &= 1 - q_s, \qquad \mathrm{Var}[\rho_s] = \frac{q_s (1 - q_s)}{n_s}. \label{eq:ratio}
+\end{align}
+Two predictions follow. By (\ref{eq:any}) the ``any'' label is driven by $n_s$ and saturates fast: at the cohort's median carry ratio, \CarryMedian, $q_s \approx \Qhat$ and a sprint of three issues already spills with probability \PSpillThree. The median nonempty sprint commits \MedianIssues{} issues, and \NonemptySpill\% of nonempty sprints spill. So committed scope should carry most of what can be known about plain spillover. By (\ref{eq:ratio}) a threshold label on $\rho_s$ is driven by $1 - q_s$, the team's completion rate, with $n_s$ entering only through the variance. Serious spillover should therefore depend on planning-time history and capacity rather than on scope, and the gap between scope-only and history-aware models should be larger for it than for plain spillover. Section~\ref{sec:results} tests both.
+
+The model also gives a predictor with no learning at all. Estimate $q_s$ from the team's last finished sprints, which is admissible, and read the risk of either label off the binomial distribution. If this one-number-per-team model ranks sprints nearly as well as a learned model, then most of what the learned model does is estimate $q_s$.
+
+\subsubsection{When issues do not finish independently}
+\label{sec:overdisp}
+
+The binomial model assumes that the issues of a sprint finish independently. They plausibly do not: a blocked dependency, a sick developer or an underestimated epic holds back several issues at once. A standard way to allow for this \cite{skellam1948} is to let the unfinished probability vary from sprint to sprint around $1 - q_s$, with a beta distribution whose spread is set by one parameter $r \in (0, 1)$, the correlation between two issues of the same sprint. The count left unfinished is then beta-binomial, and
+\begin{equation}
+\mathrm{Var}[\rho_s] = \frac{q_s (1 - q_s)}{n_s}\,\big(1 + (n_s - 1)\, r\big).
+\label{eq:overdisp}
+\end{equation}
+Two things follow. If $r > 0$, the binomial variance is too small by a factor that grows with the size of the sprint, so the binomial probabilities will be too extreme for large sprints. And committed scope matters even less for serious spillover than the binomial model says, because a large sprint no longer averages its luck away. Section~\ref{sec:results} estimates $r$ and checks both. Neither model covers scope added during the sprint. We use them to read the results, not as a claim about how teams work.
