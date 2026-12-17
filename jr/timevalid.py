@@ -163,7 +163,7 @@ def table():
             ("", "Serious spillover", "planning", "serious_spillover", "strict+new - strict", None),
             ("", "Late closure", "planning", "late_closure", "strict+new - strict", None),
             ("History alone", "Serious spillover", "planning", "serious_spillover", "strict - scope", None),
-            ("History and new over scope", "Spillover", "planning", "spillover", "strict+new - scope", None),
+            ("Both over scope", "Spillover", "planning", "spillover", "strict+new - scope", None),
             ("", "Serious spillover", "planning", "serious_spillover", "strict+new - scope", None),
             ("Progress over burndown", "Spillover, 50\\%", "insprint", "spillover", "ours - worki", 0.5),
             ("", "Serious spillover, 50\\%", "insprint", "serious_spillover", "ours - worki", 0.5),
