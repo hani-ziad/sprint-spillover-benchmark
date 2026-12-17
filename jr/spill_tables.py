@@ -140,6 +140,33 @@ def answers():
     return nums
 
 
+def matched():
+    """RQ2 with the same planning context in both arms (jr/timevalid_rq2.py), time-valid protocol, pooled."""
+    d = {c: pd.read_csv(jr.ROOT / "results" / f / "timevalid_rq2_diff.csv") for c, f in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+    comps = ("ours - ctx+worki", "ctx+worki - ctx", "ours - ctx")
+    rows, n = [], {}
+    for o in NAMES:
+        for cp in (0.25, 0.5):
+            cells = []
+            for c in "TR":
+                for comp in comps:
+                    q = d[c][(d[c].protocol == "time-valid") & (d[c].outcome == o) & (d[c].checkpoint == cp) & (d[c].comparison == comp)].iloc[0]
+                    cells.append(f"{d3(q.pooled_delta)} {ci(q.p_low, q.p_high)}")
+            rows.append(f"{NAMES[o]}, {int(cp * 100)}\\% & " + " & ".join(cells) + " \\\\")
+    (T / "matched_rq2.tex").write_text("\n".join(rows) + "\n")
+    for c in "TR":
+        q = d[c][d[c].outcome.isin(NAMES)]
+        for comp, key in (("ours - ctx+worki", "Prog"), ("ctx+worki - ctx", "Shape")):
+            tv = q[(q.protocol == "time-valid") & (q.comparison == comp)].sort_values(["outcome", "checkpoint"])
+            pp = q[(q.protocol == "paper") & (q.comparison == comp)].sort_values(["outcome", "checkpoint"])
+            n[f"M{key}Tv{c}"] = int(tv.p_low.map(HOLD).sum())
+            n[f"M{key}Two{c}"] = int((tv.p_low.map(HOLD).values & pp.p_low.map(HOLD).values).sum())
+            n[f"M{key}Min{c}"], n[f"M{key}Max{c}"] = d3(tv.pooled_delta.min()), d3(tv.pooled_delta.max())
+    with open(T / "answernums.tex", "a") as f:
+        f.write("\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in n.items()) + "\n")
+    return n
+
+
 def main():
     by_first("planning_auc_main", "planning_auc_sp")
     by_first("insprint_auc_main", "insprint_auc_sp")
@@ -149,6 +176,7 @@ def main():
     by_second("within", "within_sp")
     by_second("timevalid", "timevalid_sp")
     print(answers())
+    print(matched())
 
 
 if __name__ == "__main__":

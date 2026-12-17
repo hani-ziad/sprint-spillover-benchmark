@@ -110,7 +110,7 @@ Y = lambda st, o, comp, cp=None, col="delta": float(yd[(yd.stage == st) & (yd.ou
 zd = pd.read_csv(RHR / "transfer_differences.csv").set_index(["outcome", "comparison"])
 Z = lambda o, comp, col="delta": float(zd.loc[(o, comp), col])
 h2all = [I(o, "ours - worki", cp) for o in SPILL for cp in CPS] + [X("in-sprint", o, "ours - worki", cp) for o in SPILL for cp in CPS]
-check('which add nothing to them, by',
+check('and the indicators add no clear gain to them',
       all(W("in-sprint", o, "ours - worki", cp, "ci_low") > 0 and Y("in-sprint", o, "ours - worki", cp, "ci_low") > 0 for o in SPILL for cp in CPS)
       and max(max(W("in-sprint", o, "ours+worki - ours", cp), Y("in-sprint", o, "ours+worki - ours", cp)) for o in ALL4 for cp in CPS) < 0.01)
 check('burndown-shape indicators add no clear gain to simple progress counts',
@@ -163,7 +163,7 @@ check('on TAWOS it is team history',
 check("helps serious spillover at 25\\%", X("in-sprint", "serious_spillover", "choet+ctx - choet", 0.25, "ci_low") > 0
       and X("in-sprint", "late_closure", "choet+ctx - choet", 0.25, "ci_low") > 0)
 check("on Red Hat (", X("in-sprint", "serious_spillover", "ours - choet+ctx", 0.5, "ci_low") > 0)
-check("The in-sprint findings hold in both sources",
+check("Our full set beats burndown shape alone by",
       all(W("in-sprint", o, "ours - worki", cp, "ci_low") > 0 and Y("in-sprint", o, "ours - worki", cp, "ci_low") > 0 for o in SPILL for cp in CPS))
 check("The new features keep one gain in each source",
       W("planning", "spillover", "strict+new - strict", col="ci_low") > 0 and Y("planning", "serious_spillover", "strict+new - strict", col="ci_low") > 0)
@@ -185,7 +185,6 @@ check("For a single team we found no clear gain from its own history beyond the 
 rh_rc = pd.read_csv(jr.ROOT / "data" / "redhat_clean" / "recording_check.csv")
 check("all \\RHProj{} projects pass the measurability check", (~rh_rc.excluded).all() and len(rh_rc) == 17)
 
-check("within a team as well as across teams", wk_ok)
 check("and burndown shape still gives no clear gain", add_w < 0.01)
 check("within projects too", W("planning", "spillover", "strict+new - strict", col="ci_low") > 0)
 
@@ -464,7 +463,7 @@ _m["checkpoint"] = pd.to_numeric(_m["checkpoint"], errors="coerce")
 _H = lambda h: _m[_m.h == h]
 check(r"All \NHoldMainBoth{} that hold on TAWOS also hold on Red Hat under the per-project split", ((_m.lo.round(3) > 0) <= (_m.r_lo.round(3) > 0)).all())
 check("Three TAWOS intervals for RQ3 end within 0.001 of zero under the per-project split; none counts as holding", int((_H("H3").lo.abs() < 0.001).sum()) == 3 and not (_H("H3").lo.round(3) > 0).any())
-check("progress counts beat burndown shape in every comparison, in both sources", (_H("H2").lo > 0).all() and (_H("H2").r_lo > 0).all())
+check("our full set beats burndown shape alone in every comparison", (_H("H2").lo > 0).all() and (_H("H2").r_lo > 0).all())
 _q3 = {c: pd.read_csv(jr.ROOT / "results" / d / "timevalid_rq3_diff.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
 def Q3(c, o, cp, col="p_low", comp="ours - choet", prot="time-valid"):
     q = _q3[c]; return float(q[(q.protocol == prot) & (q.outcome == o) & (q.checkpoint == cp) & (q.comparison == comp)][col].iloc[0])
@@ -491,7 +490,7 @@ check(r"\NHoldTwoRW{} of the \NHoldMainR{} also hold in the time-valid rerun, al
 check(r"\NHoldMainT{} hold, \NHoldMainHolmT{} survive the adjustment and all \NHoldTwoT{} hold in the rerun",
       int(_hd(_am.lo).sum()) == 6 and int((_hd(_am.lo) & _hd(_am.tv_lo)).sum()) == 6)
 _b2 = _am[_hd(_am.lo) & _hd(_am.tv_lo) & _hd(_am.r_lo) & _hd(_am.r_tv_lo)]
-check("hold in both cohorts under both protocols: the four of RQ2 and the serious-spillover comparison of RQ4",
+check("hold in both cohorts under both protocols: the four unmatched RQ2 rows and the serious-spillover comparison of RQ4",
       len(_b2) == 5 and (_b2.h == "H2").sum() == 4 and set(zip(_b2[_b2.h != "H2"].h, _b2[_b2.h != "H2"].outcome)) == {("H4", "serious_spillover")})
 check("The model's second prediction is therefore not confirmed on the confirmation cohort",
       X("planning", "serious_spillover", "strict - scope", col="ci_low") <= 0 and X("planning", "serious_spillover", "strict - scope") <= X("planning", "spillover", "strict - scope"))
@@ -526,7 +525,7 @@ check(r"No RQ4 comparison survives the Holm adjustment: for serious spillover $p
       and round(float(_H("H4").query("outcome == 'serious_spillover'").p_holm.iloc[0]), 2) == 0.22
       and round(float(_H("H4").query("outcome == 'serious_spillover'").r_p_holm.iloc[0]), 3) == 0.058)
 _h2 = pd.concat([_H("H2").delta, _H("H2").r_delta])
-check("beats the burndown-shape set by 0.09 to 0.22 AUC under the per-project split",
+check("beats the burndown-shape set alone by 0.09 to 0.22 AUC under the per-project split",
       round(float(_h2.min()), 2) == 0.09 and round(float(_h2.max()), 2) == 0.22 and (_H("H2")[["lo", "r_lo"]] > 0).all().all())
 _cl = pd.read_csv(jr.RESULTS / "answers_main.csv"); _cl = _cl[(_cl.h != "H2") & (_cl.r_lo.round(3) > 0) & (_cl.r_tv_lo.round(3) > 0)].r_delta
 _cm = pd.read_csv(jr.RESULTS / "answers_main.csv"); _cm = _cm[(_cm.h != "H2") & (_cm.r_lo.round(3) > 0) & (_cm.r_tv_lo.round(3) > 0)]
@@ -541,9 +540,29 @@ check("was never clearly worse (clearly better on Red Hat, inconclusive on TAWOS
       all((b[(b.comparison == "own - borrowed") & b.outcome.isin(SPILL) & (b.k == "all")]["high"] < 0).all() == (c == "R") for c, b in _bd.items())
       and (_bd["T"][(_bd["T"].comparison == "own - borrowed") & _bd["T"].outcome.isin(SPILL) & (_bd["T"].k == "all")].low < 0).all())
 check("their gain for plain spillover on TAWOS was not confirmed on Red Hat", TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
+# matched RQ2 (17 Dec 2026, after external review)
+_q2 = {c: pd.read_csv(jr.ROOT / "results" / d / "timevalid_rq2_diff.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+def Q2(c, comp, prot="time-valid"):
+    q = _q2[c]; return q[(q.protocol == prot) & (q.comparison == comp) & q.outcome.isin(SPILL)].sort_values(["outcome", "checkpoint"])
+_hold = lambda x: (x.round(3) > 0)
+check(r"progress counts are clearly better in only \MProgTvT{} of four comparisons on TAWOS and \MProgTvR{} of four on Red Hat",
+      int(_hold(Q2("T", "ours - ctx+worki").p_low).sum()) == 3 and int(_hold(Q2("R", "ours - ctx+worki").p_low).sum()) == 1)
+check("clearly only for serious spillover at 50",
+      list(_hold(Q2("R", "ours - ctx+worki").p_low)) == [False, True, False, False] and list(Q2("R", "ours - ctx+worki").outcome) == ["serious_spillover"] * 2 + ["spillover"] * 2
+      and list(_hold(Q2("R", "ours - ctx+worki", "paper").p_low)) == [False, True, False, False])
+check(r"clearly in \MProgTvT{} of the four comparisons (\MProgTwoT{} under both protocols)",
+      int((_hold(Q2("T", "ours - ctx+worki").p_low).values & _hold(Q2("T", "ours - ctx+worki", "paper").p_low).values).sum()) == 2)
+check("Burndown shape added to the planning context helps too", int(_hold(Q2("R", "ctx+worki - ctx").p_low).sum()) == 3 and int(_hold(Q2("T", "ctx+worki - ctx").p_low).sum()) == 3)
+check("the indicators give no clear gain on top of them", all((Q2(c, "ours+worki - ours").p_low.round(3) <= 0).all() for c in "TR"))
+check("what the tracker shows adds to planning context in both sources", int(_hold(Q2("T", "ours - ctx").p_low).sum()) == 4 and int(_hold(Q2("R", "ours - ctx").p_low).sum()) == 3)
+check("with context matched, progress counts beat burndown shape by at most", round(max(Q2("T", "ours - ctx+worki").pooled_delta.max(), Q2("R", "ours - ctx+worki").pooled_delta.max()), 3) == 0.045)
+_am2 = pd.read_csv(jr.RESULTS / "answers_main.csv"); _nr = _am2[_am2.h != "H2"]
+check("four of the remaining eight hold on Red Hat under both protocols (serious spillover in RQ1, RQ3 twice and RQ4) and two on TAWOS",
+      len(_nr) == 8 and int((_hold(_nr.r_lo) & _hold(_nr.r_tv_lo)).sum()) == 4 and set(_nr[_hold(_nr.r_lo) & _hold(_nr.r_tv_lo)].outcome) == {"serious_spillover"}
+      and int((_hold(_nr.lo) & _hold(_nr.tv_lo)).sum()) == 2)
 # confirmation-cohort framing (17 Dec 2026)
 _sv = hyp[hyp.outcome.isin(["spillover", "serious_spillover"]) & (hyp.p_holm < 0.05)]
-check("Four of the five TAWOS survivors are RQ2; of the planning-time comparisons only the RQ1 spillover gain survives there",
+check("of the planning-time comparisons only the RQ1 spillover gain survives there",
       len(_sv) == 5 and (_sv.h == "H2").sum() == 4 and set(zip(_sv[_sv.h != "H2"].h, _sv[_sv.h != "H2"].outcome)) == {("H1", "spillover")})
 print(f"{n - len(fails)} of {n} checks pass")
 print("FAILS:", fails)
