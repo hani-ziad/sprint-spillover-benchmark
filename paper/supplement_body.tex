@@ -211,7 +211,7 @@ A warning raised at checkpoint $c$ costs $\kappa$ and, if the sprint would other
 \mathrm{NB}(p^{*}) = \frac{\mathrm{TP}}{N} - p^{*}\, \frac{\mathrm{TP} + \mathrm{FP}}{N},
 \label{eq:nb}
 \end{equation}
-which is the net benefit of decision-curve analysis \cite{vickers2006} up to a factor $1 - p^{*}$. At a common threshold, a warning at checkpoint $c$ beats a warning at planning only if $e(c)\,\mathrm{NB}_c > e(0)\,\mathrm{NB}_0$.
+which is the net benefit of decision-curve analysis \cite{vickers2006} up to a factor $1 - p^{*}$. With $\kappa$ and $F$ fixed, the threshold $p^{*}$ differs between stages because $e(c)$ does. The comparison below instead holds $p^{*}$ common across stages, which amounts to assuming that the cost of a warning falls in step with what it can still avert ($\kappa \propto e(c)$). Under that assumption a warning at checkpoint $c$ beats a warning at planning only if $e(c)\,\mathrm{NB}_c > e(0)\,\mathrm{NB}_0$; under a fixed warning cost the break-even shares below do not apply, and each stage would have to be scored at its own threshold.
 
 This is a scenario analysis. The cost of a warning and the share of a failure it averts are assumed, not estimated from interventions, so it shows under which assumptions a model could pay, not that acting on a warning improves a sprint. Table~\ref{tab:nb} applies (\ref{eq:nb}) on the \NbN{} sprints scored at all three stages. Never warning scores zero. For serious spillover, warning on every sprint is almost as good as any model unless warnings are costly: at $p^{*} = 0.5$ warning on all sprints gives \nbSsHalfAll{} against \nbSsHalfPlan{} at planning and \nbSsHalfB{} at 50\%. The model's margin grows with the threshold, and at $p^{*} = 0.9$ the gap is largest (\nbSsNinePlan{} at planning and \nbSsNineB{} at 50\%, against \nbSsNineAll{} for warning on all); there, waiting until 50\% of the sprint pays only if a warning at that point still averts at least \beSsNineB{} of what an early warning would. For late closure, warning on all sprints loses at any threshold above the base rate, the planning-time model gains a little (\nbLcThreePlan{} at $p^{*} = 0.3$, \nbLcHalfPlan{} at 0.5), and waiting never pays.
 
@@ -235,7 +235,7 @@ Outcome & $p^{*}$ & All & Planning & 25\% & 50\% \\
 \begin{table}[h]
 \centering
 \small
-\caption{Warning budgets at planning time: share of flagged sprints that are real problems (\%) when the top 10\% or 20\% of test sprints by risk are flagged. Base: positive rate.}
+\caption{Warning budgets at planning time: share of flagged sprints that are real problems (\%) when the top 10\% or 20\% of test sprints by risk are flagged. Base: test-set positive rate.}
 \label{tab:budgets}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
@@ -274,6 +274,25 @@ Source & Outcome & $n$ & Fresh & Age 1 & Age 2 & Age 3 & Age 3, same size \\
 \tabinput{tables/decay.tex}
 \bottomrule
 \end{tabular}}
+\end{table}
+
+\emph{Own against borrowed model, by length of team history.} Table~\ref{tab:bands} splits the own-minus-borrowed comparison of the main text by how many finished sprints the team had when the sprint was scored. An own model is fitted once the team has 30 finished sprints with both classes, so the first band is thin. In no band is the own model clearly better; in the band of 80 or more sprints the difference is below zero or includes it in both sources.
+
+\begin{table}[h]
+\centering
+\caption{Own model minus borrowed model: difference in AUC with 95\% intervals over projects, by the team's number of finished sprints at scoring time. $n$: sprints scored; $k$: projects. --: no project can be scored.}
+\label{tab:bands}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llcrrcrr@{}}
+\toprule
+& & \multicolumn{3}{c}{TAWOS} & \multicolumn{3}{c}{Red Hat} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Outcome & History & Own $-$ borrowed & $n$ & $k$ & Own $-$ borrowed & $n$ & $k$ \\
+\midrule
+\tabinput{tables/coldstart_bands.tex}
+\bottomrule
+\end{tabular}
 \end{table}
 
 \section*{S5. Outside projects: MariaDB and MongoDB}

@@ -504,7 +504,7 @@ check("but not plain spillover, as the binomial model's first prediction expects
       and (_H("H4").query("outcome == 'serious_spillover'")[["lo", "r_lo"]] > 0).all().all())
 check("under this split, for spillover in both sources", (_H("H1").query("outcome == 'spillover'")[["lo", "r_lo"]] > 0).all().all())
 check("but the Red Hat spillover gain does not survive the time-valid rerun", TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
-check("It does on TAWOS: strict minus scope is",
+check("It does on TAWOS: strict minus scope, which on the time split adds the project identifier as well as history, is",
       P("spillover", "strict - scope") < P("serious_spillover", "strict - scope")
       and P("spillover", "strict - scope", "lopo") < P("serious_spillover", "strict - scope", "lopo"))
 check("and the gain over scope comes from the new features",
@@ -526,10 +526,20 @@ check(r"No RQ4 comparison survives the Holm adjustment: for serious spillover $p
       and round(float(_H("H4").query("outcome == 'serious_spillover'").p_holm.iloc[0]), 2) == 0.22
       and round(float(_H("H4").query("outcome == 'serious_spillover'").r_p_holm.iloc[0]), 3) == 0.058)
 _h2 = pd.concat([_H("H2").delta, _H("H2").r_delta])
-check("Progress counts beat burndown shape by 0.09 to 0.22 AUC on Red Hat and TAWOS alike",
+check("beats the burndown-shape set by 0.09 to 0.22 AUC under the per-project split",
       round(float(_h2.min()), 2) == 0.09 and round(float(_h2.max()), 2) == 0.22 and (_H("H2")[["lo", "r_lo"]] > 0).all().all())
 _cl = pd.read_csv(jr.RESULTS / "answers_main.csv"); _cl = _cl[(_cl.h != "H2") & (_cl.r_lo.round(3) > 0) & (_cl.r_tv_lo.round(3) > 0)].r_delta
-check("Every other gain we claim on Red Hat is between 0.060 and 0.070 AUC", round(float(_cl.min()), 3) == 0.060 and round(float(_cl.max()), 3) == 0.070)
+_cm = pd.read_csv(jr.RESULTS / "answers_main.csv"); _cm = _cm[(_cm.h != "H2") & (_cm.r_lo.round(3) > 0) & (_cm.r_tv_lo.round(3) > 0)]
+_tvd = [TV("R", "time-valid", "planning", "serious_spillover", NS, "pooled_delta"), TV("R", "time-valid", "planning", "serious_spillover", "strict+new - scope", "pooled_delta"),
+        Q3("R", "serious_spillover", 0.25, "pooled_delta"), Q3("R", "serious_spillover", 0.5, "pooled_delta")]
+check("Every other within-cohort gain we claim on Red Hat is between 0.050 and 0.070 AUC under either protocol",
+      len(_cm) == 4 and round(min(list(_cm.r_delta) + _tvd), 3) == 0.050 and round(max(list(_cm.r_delta) + _tvd), 3) == 0.070)
+_bd = {c: pd.read_csv(jr.ROOT / "results" / d / "coldstart_diff.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+check("The own model is never clearly better than the borrowed one, in any band of team history and in either source",
+      all((b[(b.comparison == "own - borrowed") & b.outcome.isin(SPILL)].low <= 0).all() for b in _bd.values()))
+check("was never clearly worse (clearly better on Red Hat, inconclusive on TAWOS)",
+      all((b[(b.comparison == "own - borrowed") & b.outcome.isin(SPILL) & (b.k == "all")]["high"] < 0).all() == (c == "R") for c, b in _bd.items())
+      and (_bd["T"][(_bd["T"].comparison == "own - borrowed") & _bd["T"].outcome.isin(SPILL) & (_bd["T"].k == "all")].low < 0).all())
 check("their gain for plain spillover on TAWOS was not confirmed on Red Hat", TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
 # confirmation-cohort framing (17 Dec 2026)
 _sv = hyp[hyp.outcome.isin(["spillover", "serious_spillover"]) & (hyp.p_holm < 0.05)]
