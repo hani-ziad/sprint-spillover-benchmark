@@ -2557,6 +2557,7 @@ Serious spillover & 25\% & $-$0.002 [$-$0.008, +0.004] & +0.034 [$-$0.011, +0.09
 \label{tab:matched}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 & \multicolumn{3}{c}{TAWOS} & \multicolumn{3}{c}{Red Hat} \\
@@ -2568,7 +2569,7 @@ Spillover, 50\% & +0.045 [+0.009, +0.088] & +0.038 [+0.016, +0.066] & +0.083 [+0
 Serious spillover, 25\% & +0.030 [$-$0.006, +0.066] & +0.024 [$-$0.001, +0.050] & +0.054 [+0.014, +0.098] & +0.011 [$-$0.006, +0.033] & +0.033 [+0.017, +0.059] & +0.044 [+0.022, +0.077] \\
 Serious spillover, 50\% & +0.045 [+0.009, +0.082] & +0.059 [+0.016, +0.104] & +0.104 [+0.059, +0.156] & +0.024 [+0.010, +0.036] & +0.073 [+0.045, +0.131] & +0.096 [+0.066, +0.155] \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}
 
 \emph{Which part of the RQ3 gain does the work.} On TAWOS, added to the choet counts, planning context changes AUC by \dITCtxSpA{} and \dITCtxSpB{} for spillover and \dITCtxSsA{} and \dITCtxSsB{} for serious spillover; none of these intervals clears zero. Under leave-one-project-out testing it helps serious spillover (\dILCtxSsA{} \cILCtxSsA{} at 25\%), and on Red Hat it helps serious spillover at 25\% (\dIXCtxSsA{} \cIXCtxSsA). Our progress counts add a little beyond theirs for serious spillover at 50\% (\dITProgSsB{} \cITProgSsB) and on Red Hat (\dIXProgSsB{} \cIXProgSsB). The RQ3 gap is therefore partly progress counts and partly context, and neither part is large.
