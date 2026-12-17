@@ -209,7 +209,7 @@ def confirm_table():
                     fq = full_p[(full_p.primary == True) & (full_p.outcome == o) & (full_p.comparison == comp)]  # noqa: E712
                 r, fr = q.iloc[0], fq.iloc[0]
                 lab = NAMES[o] + ("" if cp is None else f", {int(cp * 100)}\\%")
-                mark = lambda lo: "$\\checkmark$" if lo > 0 else ""
+                mark = lambda lo: "$\\checkmark$" if round(float(lo), 3) > 0 else ""
                 rows.append(f"{h} & {lab} & {d3(fr.delta)} & {mark(fr.ci_low)} & {d3(r.delta)} & "
                             f"{ci(r.ci_low, r.ci_high)} & {mark(r.ci_low)} \\\\")
         rows.append("\\midrule")
@@ -275,7 +275,7 @@ def hypothesis_rows():
 
 def hypothesis_table():
     d = hypothesis_rows()
-    mark = lambda lo: "$\\checkmark$" if lo > 0 else ""
+    mark = lambda lo: "$\\checkmark$" if round(float(lo), 3) > 0 else ""
     rows, prev = [], None
     for r in d.itertuples():
         if prev is not None and r.h != prev:

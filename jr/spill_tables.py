@@ -12,6 +12,8 @@ does not gain significance by reporting fewer comparisons.
 """
 from __future__ import annotations
 
+import re
+
 import pandas as pd
 
 import jr
@@ -69,12 +71,34 @@ def ci(lo, hi):
     return f"[{d3(lo)}, {d3(hi)}]"
 
 
+HOLD = lambda lo: round(float(lo), 3) > 0      # an interval that ends at 0.000 does not count as above zero
+TVMAP = {"H1": ("planning", "strict+new - strict"), "H2": ("insprint", "ours - worki"),
+         "H3": ("insprint", "ours - choet"), "H4": ("planning", "strict+new - scope")}
+
+
+def _tv(cohort):
+    R = jr.ROOT / "results" / cohort
+    d = pd.concat([pd.read_csv(R / "timevalid_diff.csv"), pd.read_csv(R / "timevalid_rq3_diff.csv").assign(stage="insprint")])
+    d = d[d.protocol == "time-valid"]
+
+    def low(h, outcome, cp):
+        st, comp = TVMAP[h]
+        q = d[(d.stage == st) & (d.outcome == outcome) & (d.comparison == comp)]
+        q = q[q.checkpoint.isna()] if pd.isna(cp) else q[q.checkpoint == cp]
+        assert len(q) == 1, (cohort, h, outcome, cp, len(q))
+        return float(q.p_low.iloc[0])
+    return low
+
+
 def answers():
     d = pd.read_csv(jr.RESULTS / "hypotheses.csv")
     d["checkpoint"] = pd.to_numeric(d["checkpoint"], errors="coerce")
     n_all = len(d)
     m = d[d.outcome.isin(NAMES)].copy()
-    mark = lambda lo: "$\\checkmark$" if lo > 0 else ""
+    tvT, tvR = _tv("tawos_all_clean"), _tv("redhat_clean")
+    m["tv_lo"] = [tvT(r.h, r.outcome, r.checkpoint) for r in m.itertuples()]
+    m["r_tv_lo"] = [tvR(r.h, r.outcome, r.checkpoint) for r in m.itertuples()]
+    mark = lambda lo: "$\\checkmark$" if HOLD(lo) else ""
     rows, prev = [], None
     for r in m.itertuples():
         if prev is not None and r.h != prev:
@@ -82,11 +106,13 @@ def answers():
         lab = NAMES[r.outcome] + ("" if pd.isna(r.checkpoint) else f", {int(r.checkpoint * 100)}\\%")
         p = "$<$0.001" if r.p_holm < 0.001 else f"{r.p_holm:.3f}"
         rp = "$<$0.001" if r.r_p_holm < 0.001 else f"{r.r_p_holm:.3f}"
-        rows.append(f"{RQ[r.h] if r.h != prev else ''} & {lab} & {d3(r.delta)} & {ci(r.lo, r.hi)} & {p} & {mark(r.lo)}"
-                    f" & {d3(r.r_delta)} & {ci(r.r_lo, r.r_hi)} & {rp} & {mark(r.r_lo)} \\\\")
+        rows.append(f"{RQ[r.h] if r.h != prev else ''} & {lab} & {d3(r.delta)} & {ci(r.lo, r.hi)} & {p} & {mark(r.lo)} & {mark(r.tv_lo)}"
+                    f" & {d3(r.r_delta)} & {ci(r.r_lo, r.r_hi)} & {rp} & {mark(r.r_lo)} & {mark(r.r_tv_lo)} \\\\")
         prev = r.h
     (T / "answers.tex").write_text("\n".join(rows) + "\n")
-    t, r = m.lo > 0, m.r_lo > 0
+    m.to_csv(jr.RESULTS / "answers_main.csv", index=False)
+    t, r = m.lo.map(HOLD), m.r_lo.map(HOLD)
+    t2, r2 = t & m.tv_lo.map(HOLD), r & m.r_tv_lo.map(HOLD)
     nums = {
         "NAll": n_all,                                   # comparisons in the study, late labels included
         "NMain": len(m),                                 # comparisons in the main text
@@ -95,12 +121,22 @@ def answers():
         "NHoldMainBoth": int((t & r).sum()),
         "NHoldMainHolmT": int((m.p_holm < 0.05).sum()),
         "NHoldMainHolmR": int((m.r_p_holm < 0.05).sum()),
+        "NHoldTwoT": int(t2.sum()),                      # hold under the per-project split and the time-valid rerun
+        "NHoldTwoR": int(r2.sum()),
+        "NHoldTwoBoth": int((t2 & r2).sum()),
+        "NHolmTwoR": int(((m.r_p_holm < 0.05) & r2).sum()),
     }
     words = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight",
              9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
     body = "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in nums.items())
     body += "\n" + "\n".join(f"\\newcommand{{\\{k}W}}{{{words.get(v, v)}}}" for k, v in nums.items()) + "\n"
     (T / "answernums.tex").write_text(body)
+    hy = (T / "hypotheses.tex").read_text()
+    hy = re.sub(r"\bH([1-4])\b", r"RQ\1", hy)
+    # an interval that ends at 0.000 does not count as above zero (same rule as the main table)
+    hy = re.sub(r"(\[0\.000, [^\]]*\] & [^&]*& )\$\\checkmark\$", r"\1", hy)
+    hy = re.sub(r"(\[0\.000, [^\]]*\] & )\$\\checkmark\$", r"\1", hy)
+    (T / "hypotheses_rq.tex").write_text(hy)
     return nums
 
 

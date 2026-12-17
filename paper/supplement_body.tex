@@ -81,11 +81,11 @@ Outcome & Population & Sprints & Positive \\
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:allcomp} gives all \NAll{} comparisons of the study, of which the paper's answers table shows the \NMain{} for the two spillover labels. The Holm adjustment is over all \NAll. H1 to H4 are the comparisons behind the paper's RQ1 to RQ4. The held-out column trains and tests on the \ConfProj{} TAWOS projects not used in the development run; they are part of the full cohort, so this column is a check, not a replication. Figure~\ref{fig:primary} shows the TAWOS rows.
+Table~\ref{tab:allcomp} gives all \NAll{} comparisons of the study, of which the paper's answers table shows the \NMain{} for the two spillover labels. The Holm adjustment is over all \NAll. The held-out column trains and tests on the \ConfProj{} TAWOS projects not used in the development run; they are part of the full cohort, so this column is a check, not a replication. Figure~\ref{fig:primary} shows the TAWOS rows.
 
 \begin{table*}[h]
 \centering
-\caption{All \NAll{} comparisons (gradient boosting, per-project time split). H1: strict+new $-$ strict. H2: ours $-$ worki. H3: ours $-$ choet. H4: strict+new $-$ scope. $\Delta$: difference in AUC with its 95\% interval over projects. $p_{\mathrm{Holm}}$: bootstrap $p$-value from 10,000 project-level resamples, adjusted over all \NAll. Held-out: the \ConfProj{} TAWOS projects not used in the development run. $\checkmark$: interval above zero.}
+\caption{All \NAll{} comparisons (gradient boosting, per-project time split). RQ1: strict+new $-$ strict. RQ2: ours $-$ worki. RQ3: ours $-$ choet. RQ4: strict+new $-$ scope. $\Delta$: difference in AUC with its 95\% interval over projects. $p_{\mathrm{Holm}}$: bootstrap $p$-value from 10,000 project-level resamples, adjusted over all \NAll. Held-out: the \ConfProj{} TAWOS projects not used in the development run. $\checkmark$: interval above zero.}
 \label{tab:allcomp}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -94,7 +94,7 @@ Table~\ref{tab:allcomp} gives all \NAll{} comparisons of the study, of which the
 & & \multicolumn{4}{c}{TAWOS, \NProj{} projects} & \multicolumn{2}{c}{Held-out} & \multicolumn{3}{c}{Red Hat, \RHProj{} projects} \\
 & Outcome & $\Delta$ & 95\% interval & $p_{\mathrm{Holm}}$ & & $\Delta$ & & $\Delta$ & 95\% interval & \\
 \midrule
-\tabinput{tables/hypotheses.tex}
+\tabinput{tables/hypotheses_rq.tex}
 \bottomrule
 \end{tabular}
 \end{table*}

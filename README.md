@@ -77,6 +77,7 @@ python -m jr.binomial confirm     # the same on the confirmation set
 python -m jr.robust               # tuned model, calendar cut, warning budgets, net benefit, about 40 minutes
 python -m jr.validate             # reconstruction consistency check and sprint-history coverage
 python -m jr.robust history       # main comparisons on projects with good sprint-history coverage
+python -m jr.timevalid_rq3        # RQ3 (ours - choet) under the time-valid protocol; run for TAWOS and Red Hat
 python -m jr.hypotheses_fine      # the 22 comparisons with 10,000 resamples, for the Holm adjustment
 python -m jr.within               # the main comparisons scored within projects only, about 15 seconds
 

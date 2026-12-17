@@ -42,7 +42,7 @@ def main():
     for h, lab, r in rs:
         if prev is not None and h != prev:
             y += 0.8
-        holds = r.ci_low > 0
+        holds = round(float(r.ci_low), 3) > 0
         ax.plot([r.sprint_ci_low, r.sprint_ci_high], [y, y], color="0.7", lw=4, solid_capstyle="butt")
         ax.plot([r.ci_low, r.ci_high], [y, y], color="black", lw=1)
         ax.plot([r.delta], [y], "o", ms=4, mfc="black" if holds else "white", mec="black")
@@ -128,7 +128,7 @@ def answers_figure():
         for dy, lo, hi, dl, col, mk in ((-0.17, r.lo, r.hi, r.delta, "black", "o"),
                                         (0.17, r.r_lo, r.r_hi, r.r_delta, "#2166ac", "s")):
             ax.plot([lo, hi], [y + dy, y + dy], color=col, lw=1)
-            ax.plot([dl], [y + dy], mk, ms=3.6, mfc=col if lo > 0 else "white", mec=col)
+            ax.plot([dl], [y + dy], mk, ms=3.6, mfc=col if round(float(lo), 3) > 0 else "white", mec=col)
         ticks.append(y)
         labels.append(f"{rq[r.h]}  {lab}")
         prev = r.h
