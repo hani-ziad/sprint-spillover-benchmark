@@ -145,10 +145,7 @@ def answers_figure():
     for s_ in ("top", "right"):
         ax.spines[s_].set_visible(False)
     fig.tight_layout()
-    fig.savefig(jr.ROOT / "paper" / "fig_answers.pdf")
-    # the same figure as PGF text, which the IEEE Access version inputs (Overleaf takes it by copy and paste)
-    with matplotlib.rc_context({"pgf.texsystem": "pdflatex", "pgf.rcfonts": False, "font.family": "serif"}):
-        fig.savefig(jr.ROOT / "paper" / "fig_answers.pgf", backend="pgf")
+    fig.savefig(jr.ROOT / "paper" / "fig_answers.pdf", metadata={"CreationDate": None})
 
 
 if __name__ == "__main__":
