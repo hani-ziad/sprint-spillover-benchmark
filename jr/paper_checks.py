@@ -175,7 +175,7 @@ check('on Red Hat it helps when pooled',
 check('The models transfer', Z("serious_spillover", "strict+new - scope", "ci_low") > 0)
 check("The gain comes from the new features", Z("serious_spillover", "strict+new - strict", "ci_low") > 0 and Z("serious_spillover", "strict - scope", "ci_low") < 0)
 check("The new features also help spillover", Z("spillover", "strict+new - strict", "ci_low") > 0 and Z("seriously_late", "strict+new - strict", "ci_low") > 0)
-check("As a group they help spillover on TAWOS and serious spillover on Red Hat, inside single projects too, and in a model trained on TAWOS and used on Red Hat",
+check("As a group they help serious spillover on Red Hat, inside single projects too, and in a model trained on TAWOS and used on Red Hat",
       P("spillover", "strict+new - strict", col="ci_low") > 0 and X("planning", "spillover", "strict+new - strict", col="ci_low") > 0
       and W("planning", "spillover", "strict+new - strict", col="ci_low") > 0 and Y("planning", "serious_spillover", "strict+new - strict", col="ci_low") > 0
       and Z("serious_spillover", "strict+new - strict", "ci_low") > 0)
@@ -471,7 +471,7 @@ check("our full set beats the choet iteration counts on Red Hat for both labels 
 _rp = pd.read_csv(RHR / "replicate_differences.csv"); _rp = _rp[(_rp.stage == "in-sprint") & _rp.outcome.isin(SPILL) & (_rp.primary == True)]  # noqa: E712
 check("planning context added to the choet counts and our progress counts added to choet+ctx each help in only one of the four comparisons",
       int((_rp[_rp.comparison == "choet+ctx - choet"].ci_low > 0).sum()) == 1 and int((_rp[_rp.comparison == "ours - choet+ctx"].ci_low > 0).sum()) == 1)
-check("but not plain spillover, as the binomial model predicts",
+check("but not plain spillover, as the binomial model expects",
      (_H("H4").query("outcome == 'spillover'").lo < 0).all() and (_H("H4").query("outcome == 'spillover'").r_lo < 0).all()
       and (_H("H4").query("outcome == 'serious_spillover'")[["lo", "r_lo"]] > 0).all().all())
 check("under this split, for spillover in both sources", (_H("H1").query("outcome == 'spillover'")[["lo", "r_lo"]] > 0).all().all())
@@ -492,6 +492,18 @@ check("On Red Hat the history-aware set helps scope churn", hyp[(hyp.h == "H4") 
 check("On Red Hat they add to committed scope and team history for serious spillover, within projects too; their gain for plain spillover on TAWOS was not confirmed there",
       X("planning", "serious_spillover", "strict+new - strict", col="ci_low") > 0 and Y("planning", "serious_spillover", "strict+new - strict", col="ci_low") > 0
       and P("spillover", "strict+new - strict", col="ci_low") > 0 and TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
+# remaining-risk fixes (17 Dec 2026)
+check(r"No RQ4 comparison survives the Holm adjustment: for serious spillover $p_{\mathrm{Holm}}$ is 0.22 on TAWOS and 0.058 on Red Hat",
+      (_H("H4").p_holm >= 0.05).all() and (_H("H4").r_p_holm >= 0.05).all()
+      and round(float(_H("H4").query("outcome == 'serious_spillover'").p_holm.iloc[0]), 2) == 0.22
+      and round(float(_H("H4").query("outcome == 'serious_spillover'").r_p_holm.iloc[0]), 3) == 0.058)
+_h2 = pd.concat([_H("H2").delta, _H("H2").r_delta])
+check("Progress counts beat burndown shape by 0.09 to 0.22 AUC on Red Hat and TAWOS alike",
+      round(float(_h2.min()), 2) == 0.09 and round(float(_h2.max()), 2) == 0.22 and (_H("H2")[["lo", "r_lo"]] > 0).all().all())
+_oth = _m[(_m.h != "H2") & (_m.r_lo > 0)].r_delta
+check("Every other gain that holds on Red Hat is between 0.016 and 0.070 AUC",
+      round(float(_oth.min()), 3) == 0.016 and round(float(_oth.max()), 3) == 0.070)
+check("their gain for plain spillover on TAWOS was not confirmed on Red Hat", TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
 # confirmation-cohort framing (17 Dec 2026)
 _sv = hyp[hyp.outcome.isin(["spillover", "serious_spillover"]) & (hyp.p_holm < 0.05)]
 check("Four of the five TAWOS survivors are RQ2; of the planning-time comparisons only the RQ1 spillover gain survives there",
