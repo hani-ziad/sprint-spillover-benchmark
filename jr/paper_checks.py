@@ -465,12 +465,17 @@ _H = lambda h: _m[_m.h == h]
 check(r"All \NHoldMainBoth{} that hold on TAWOS also hold on Red Hat", ((_m.lo > 0) <= (_m.r_lo > 0)).all())
 check("Three TAWOS intervals for RQ3 end within 0.001 of zero", int((_H("H3").lo.abs() < 0.001).sum()) == 3)
 check("progress counts beat burndown shape in every comparison, in both sources", (_H("H2").lo > 0).all() and (_H("H2").r_lo > 0).all())
-check("helps on Red Hat for both labels at both checkpoints; on TAWOS the intervals sit on zero",
-     (_H("H3").r_lo > 0).all() and _H("H3").lo.between(-0.003, 0.001).all())
+check("our full set beats the choet iteration counts on Red Hat for both labels at both checkpoints, and for serious spillover the gain survives the Holm adjustment; on TAWOS the intervals sit on zero",
+      (_H("H3").r_lo > 0).all() and (_H("H3").query("outcome == 'serious_spillover'").r_p_holm < 0.05).all()
+      and (_H("H3").query("outcome == 'spillover'").r_p_holm >= 0.05).all() and _H("H3").lo.between(-0.003, 0.001).all())
+_rp = pd.read_csv(RHR / "replicate_differences.csv"); _rp = _rp[(_rp.stage == "in-sprint") & _rp.outcome.isin(SPILL) & (_rp.primary == True)]  # noqa: E712
+check("planning context added to the choet counts and our progress counts added to choet+ctx each help in only one of the four comparisons",
+      int((_rp[_rp.comparison == "choet+ctx - choet"].ci_low > 0).sum()) == 1 and int((_rp[_rp.comparison == "ours - choet+ctx"].ci_low > 0).sum()) == 1)
 check("but not plain spillover, as the binomial model predicts",
      (_H("H4").query("outcome == 'spillover'").lo < 0).all() and (_H("H4").query("outcome == 'spillover'").r_lo < 0).all()
       and (_H("H4").query("outcome == 'serious_spillover'")[["lo", "r_lo"]] > 0).all().all())
-check("the new features add for spillover in both sources", (_H("H1").query("outcome == 'spillover'")[["lo", "r_lo"]] > 0).all().all())
+check("under this split, for spillover in both sources", (_H("H1").query("outcome == 'spillover'")[["lo", "r_lo"]] > 0).all().all())
+check("but the Red Hat spillover gain does not survive the time-valid rerun", TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
 check("It does on TAWOS: strict minus scope is",
       P("spillover", "strict - scope") < P("serious_spillover", "strict - scope")
       and P("spillover", "strict - scope", "lopo") < P("serious_spillover", "strict - scope", "lopo"))

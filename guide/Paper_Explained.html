@@ -313,7 +313,7 @@ footer{padding:40px 16px 80px;color:var(--muted);font-size:13px;text-align:cente
     <div class="callout"><b>RQ2: progress counts win everywhere.</b> They beat burndown shape by 0.09 to 0.23 AUC on TAWOS and Red Hat, at both checkpoints, and burndown shape adds nothing on top.</div>
     <div class="callout"><b>RQ4: history and the new features beat scope for serious spillover</b>, by 0.088 on TAWOS and 0.060 on Red Hat, but not for plain spillover, as the binomial model predicts. On Red Hat the gain comes from the new features, not from team history.</div>
     <div class="callout"><b>RQ1: the new features help serious spillover on Red Hat.</b> They add 0.070 there (survives Holm). For plain spillover they add 0.037 on TAWOS (survives Holm) and 0.016 on Red Hat, but the Red Hat gain disappears in the time-valid rerun, so the paper does not claim it.</div>
-    <div class="callout warn"><b>RQ3: planning context is weak on TAWOS, clear on Red Hat.</b> Ours beats choet by 0.02 to 0.07 in both sources; on TAWOS the interval sits on zero, on Red Hat it clears it.</div>
+    <div class="callout warn"><b>RQ3: our full set beats the Choetkiertikul counts on Red Hat, not on TAWOS.</b> It wins by 0.02 to 0.07 on Red Hat (Holm survives for serious spillover); on TAWOS the interval sits on zero. Neither part does it alone: planning context added to their counts, or our progress counts added on top, each help in only one of four Red Hat comparisons. Until 17 Dec the paper wrongly called this "what planning context adds"; the question now matches the test.</div>
   </div>
 
   <h3>At planning time</h3>
@@ -641,7 +641,7 @@ const HYP=[
 ["H3","serious_spillover",.5,.052823,-.000372,.116526,.098525,.047534,.165167,0.6482,.063275,.039545,.087672],
 ["H4","spillover",null,.033915,-.005106,.081772,.088608,.044304,.137001,0.9747,.021626,-.001902,.041496],
 ["H4","serious_spillover",null,.087893,.018099,.160990,.177824,.092490,.255720,0.2227,.060464,.020274,.105474],];
-const HNAME={H1:"RQ1 · new features (strict+new − strict)",H2:"RQ2 · progress counts over burndown shape (ours − worki)",H3:"RQ3 · planning context (ours − choet)",H4:"RQ4 · history and new features over scope (strict+new − scope)"};
+const HNAME={H1:"RQ1 · new features (strict+new − strict)",H2:"RQ2 · progress counts over burndown shape (ours − worki)",H3:"RQ3 · our full set over iteration counts (ours − choet)",H4:"RQ4 · history and new features over scope (strict+new − scope)"};
 const PICK=(h,w)=>w==="full"?[h[3],h[4],h[5]]:w==="conf"?[h[6],h[7],h[8]]:[h[10],h[11],h[12]];
 let forestSet,fWhich="full";
 function drawForest(){
