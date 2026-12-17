@@ -110,15 +110,12 @@ Y = lambda st, o, comp, cp=None, col="delta": float(yd[(yd.stage == st) & (yd.ou
 zd = pd.read_csv(RHR / "transfer_differences.csv").set_index(["outcome", "comparison"])
 Z = lambda o, comp, col="delta": float(zd.loc[(o, comp), col])
 h2all = [I(o, "ours - worki", cp) for o in SPILL for cp in CPS] + [X("in-sprint", o, "ours - worki", cp) for o in SPILL for cp in CPS]
-check('and the indicators add nothing on top of them',
+check('which add nothing to them, by',
       all(W("in-sprint", o, "ours - worki", cp, "ci_low") > 0 and Y("in-sprint", o, "ours - worki", cp, "ci_low") > 0 for o in SPILL for cp in CPS)
       and max(max(W("in-sprint", o, "ours+worki - ours", cp), Y("in-sprint", o, "ours+worki - ours", cp)) for o in ALL4 for cp in CPS) < 0.01)
 check('burndown-shape indicators add no clear gain to simple progress counts',
       all(W("in-sprint", o, "ours - worki", cp, "ci_low") > 0 and Y("in-sprint", o, "ours - worki", cp, "ci_low") > 0 for o in SPILL for cp in CPS)
       and max(max(W("in-sprint", o, "ours+worki - ours", cp), Y("in-sprint", o, "ours+worki - ours", cp)) for o in ALL4 for cp in CPS) < 0.01)
-check("They add to committed scope and team history for spillover on TAWOS and for serious spillover on Red Hat, within projects too",
-      P("spillover", "strict+new - strict", col="ci_low") > 0 and X("planning", "spillover", "strict+new - strict", col="ci_low") > 0
-      and W("planning", "spillover", "strict+new - strict", col="ci_low") > 0 and Z("serious_spillover", "strict+new - strict", "ci_low") > 0)
 # model ageing (jr/decay.py)
 gR = pd.read_csv(RHR / "decay_differences.csv"); gT = pd.read_csv(jr.RESULTS / "decay_differences.csv")
 gaR = pd.read_csv(RHR / "decay_auc.csv"); gaT = pd.read_csv(jr.RESULTS / "decay_auc.csv")
@@ -313,7 +310,7 @@ check("One result does not survive", TV("R", "paper", "planning", "spillover", N
 tvt = pd.read_csv(jr.ROOT / "results" / "redhat_clean" / "timevalid_transfer.csv").set_index(["outcome", "comparison"])
 check("still ranks serious spillover better inside Red Hat projects", tvt.loc[("serious_spillover", NS), "ci_low"] > 0)
 wkd = {s: pd.read_csv(jr.ROOT / "results" / d / "timevalid_weekday.csv").iloc[0] for s, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
-check(r"a model with them ranks serious spillover better within Red Hat projects on sprints that began after the TAWOS data end (mean gain \TvdZNewSs{}, \TvZProj{} projects)",
+check(r"trained on TAWOS ranks serious spillover better within Red Hat projects, on sprints after the TAWOS data end (mean gain \TvdZNewSs{}, \TvZProj{} projects)",
       tvt.loc[("serious_spillover", NS), "ci_low"] > 0 and tvt.loc[("serious_spillover", "strict - scope"), "ci_low"] <= 0
       and int(tvt.loc[("serious_spillover", NS), "projects"]) == 14)
 check('within projects the two gains are for different labels',
@@ -337,10 +334,11 @@ check("The re-estimated share shows no clear gain on its own in either source",
       all(PF(s, o, ADD, "reestimated_share").lo <= 0 for s, o in (("TAWOS", "spillover"), ("TAWOS", "serious_spillover"), ("Red Hat", "spillover"), ("Red Hat", "serious_spillover"))))
 
 # abstract headline under the time-valid protocol (29 Nov 2026)
-check(r"improve planning-time ranking by \TvvdTNewSp{} AUC for spillover on TAWOS (\TvvwTNewSp{} within projects) and \TvvdRNewSs{} for serious spillover on Red Hat (\TvvwRNewSs{} within)",
+check(r"improve planning-time ranking of serious spillover on Red Hat by \TvvdRNewSs{} AUC, within projects too; their \TvvdTNewSp{} gain for plain spillover on TAWOS was not confirmed there",
       TV("T", "time-valid", "planning", "spillover", NS, "p_low") > 0 and TV("T", "time-valid", "planning", "spillover", NS, "w_low") > 0
       and TV("R", "time-valid", "planning", "serious_spillover", NS, "p_low") > 0 and TV("R", "time-valid", "planning", "serious_spillover", NS, "w_low") > 0
-      and TV("T", "time-valid", "planning", "serious_spillover", NS, "w_low") <= 0 and TV("R", "time-valid", "planning", "spillover", NS, "w_low") <= 0)
+      and TV("T", "time-valid", "planning", "serious_spillover", NS, "w_low") <= 0 and TV("R", "time-valid", "planning", "spillover", NS, "w_low") <= 0
+      and TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
 # reopened-issue audit (results/redhat_clean/reopen_audit)
 import json as _json
 ro = _json.loads((jr.ROOT / "results" / "redhat_clean" / "reopen_audit" / "summary.json").read_text())
@@ -486,6 +484,14 @@ check("Neither is ranked much better than scope on TAWOS",
       all(hyp[(hyp.h == "H4") & (hyp.outcome == o)].lo.iloc[0] < 0 for o in ("seriously_late", "scope_churn")))
 check("On Red Hat the history-aware set helps scope churn", hyp[(hyp.h == "H4") & (hyp.outcome == "scope_churn")].r_lo.iloc[0] > 0)
 
+check("On Red Hat they add to committed scope and team history for serious spillover, within projects too; their gain for plain spillover on TAWOS was not confirmed there",
+      X("planning", "serious_spillover", "strict+new - strict", col="ci_low") > 0 and Y("planning", "serious_spillover", "strict+new - strict", col="ci_low") > 0
+      and P("spillover", "strict+new - strict", col="ci_low") > 0 and TV("R", "time-valid", "planning", "spillover", NS, "p_low") <= 0)
+# confirmation-cohort framing (17 Dec 2026)
+_sv = hyp[hyp.outcome.isin(["spillover", "serious_spillover"]) & (hyp.p_holm < 0.05)]
+check("Four of the five TAWOS survivors are RQ2; of the planning-time comparisons only the RQ1 spillover gain survives there",
+      len(_sv) == 5 and (_sv.h == "H2").sum() == 4 and set(zip(_sv[_sv.h != "H2"].h, _sv[_sv.h != "H2"].outcome)) == {("H1", "spillover")})
 print(f"{n - len(fails)} of {n} checks pass")
 print("FAILS:", fails)
+
 

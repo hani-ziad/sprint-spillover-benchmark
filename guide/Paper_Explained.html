@@ -221,9 +221,9 @@ footer{padding:40px 16px 80px;color:var(--muted);font-size:13px;text-align:cente
     <details><summary>Show the data</summary><div id="tbMeas"></div></details>
   </div>
   <p>Removing these three projects changes which results hold, so the check is reported as a contribution: any study of spillover on TAWOS needs it.</p>
-  <h3>The held-out subset, and a second source</h3>
-  <p>The code was first built on eight projects. Seven of those are in the cohort, so the full TAWOS cohort is not untouched. That is why a second source matters.</p>
-  <p>For a real replication the study adds <b>17 Red Hat projects</b> (5,507 sprints, 2014 to 2026) from Red Hat's public Jira, chosen by a rule written down before any label was computed. Every comparison is rerun there with the same code. <b>11 of the 12 comparisons hold on Red Hat</b>, against 7 on TAWOS, and every one that holds on TAWOS also holds on Red Hat.</p>
+  <h3>The held-out subset, and the confirmation cohort</h3>
+  <p>The code was first built on eight projects. Seven of those are in the cohort, so the full TAWOS cohort is not untouched. So TAWOS is the <b>development cohort</b>: it is where the method was built, and its results are a first look, not proof.</p>
+  <p>The proof comes from a <b>confirmation cohort</b> of <b>17 Red Hat projects</b> (5,507 sprints, 2014 to 2026) from Red Hat's public Jira, chosen by a rule written down before any label was computed. Every comparison is rerun there with the same code. <b>11 of the 12 comparisons hold on Red Hat</b> (7 after the Holm adjustment), against 7 on TAWOS (5 after Holm), and every one that holds on TAWOS also holds on Red Hat. The paper only rests a claim on a comparison that holds on Red Hat. Be aware that 4 of the 5 TAWOS survivors are the in-sprint RQ2 comparisons; of the new planning-time features, only the plain-spillover gain survives Holm on TAWOS, and it is not confirmed on Red Hat once the stricter time-valid training is used.</p>
   <p>Both sources share one weakness: public Jira hides private issues. The share of missing issue numbers is 0 to 68% in the TAWOS projects (median 23%) and 5 to 66% in the Red Hat projects (median 44%).</p>
 </section>
 
@@ -312,7 +312,7 @@ footer{padding:40px 16px 80px;color:var(--muted);font-size:13px;text-align:cente
   <div class="grid2">
     <div class="callout"><b>RQ2: progress counts win everywhere.</b> They beat burndown shape by 0.09 to 0.23 AUC on TAWOS and Red Hat, at both checkpoints, and burndown shape adds nothing on top.</div>
     <div class="callout"><b>RQ4: history and the new features beat scope for serious spillover</b>, by 0.088 on TAWOS and 0.060 on Red Hat, but not for plain spillover, as the binomial model predicts. On Red Hat the gain comes from the new features, not from team history.</div>
-    <div class="callout"><b>RQ1: the new features help in both sources.</b> They add 0.037 for spillover on TAWOS (survives Holm) and 0.016 on Red Hat, plus 0.070 for serious spillover on Red Hat.</div>
+    <div class="callout"><b>RQ1: the new features help serious spillover on Red Hat.</b> They add 0.070 there (survives Holm). For plain spillover they add 0.037 on TAWOS (survives Holm) and 0.016 on Red Hat, but the Red Hat gain disappears in the time-valid rerun, so the paper does not claim it.</div>
     <div class="callout warn"><b>RQ3: planning context is weak on TAWOS, clear on Red Hat.</b> Ours beats choet by 0.02 to 0.07 in both sources; on TAWOS the interval sits on zero, on Red Hat it clears it.</div>
   </div>
 
@@ -385,7 +385,7 @@ footer{padding:40px 16px 80px;color:var(--muted);font-size:13px;text-align:cente
   <h2>What a team can take from this</h2>
   <ol class="take">
     <li><b>During a sprint, count.</b> How much is done, how much is left, and how fast it is going carry nearly all of the signal, and their warnings are calibrated. Burndown-shape indicators add nothing on top.</li>
-    <li><b>Before a sprint, look at the committed issues, not the team's record.</b> Four cheap facts (how many were carried in, how old they are, how many are unestimated or re-estimated) help in both sources and inside single projects. Team history tells teams apart, but within one project it adds nothing in either source: the gain for serious spillover is 0.003 on TAWOS and −0.007 on Red Hat.</li>
+    <li><b>Before a sprint, look at the committed issues, not the team's record.</b> Four cheap facts (how many were carried in, how old they are, how many are unestimated or re-estimated) help serious spillover on Red Hat, inside single projects too; the plain-spillover gain seen on TAWOS was not confirmed on Red Hat. Team history tells teams apart, but within one project it adds nothing in either source: the gain for serious spillover is 0.003 on TAWOS and −0.007 on Red Hat.</li>
     <li><b>A model trained on one organisation can rank another's sprints, if story points are recorded.</b> Trained on TAWOS, it ranks serious spillover inside each Red Hat project better than scope alone (0.683 against 0.613 per-project AUC), thanks to the four new features. A threshold still has to be set locally, because it changes what a miss is worth when the share of bad sprints changes.</li>
     <li><b>Models get old, so retrain them.</b> On Red Hat a model that is three years old ranks sprints clearly worse than a fresh one (0.06 to 0.10 lower). Part of that is simply less training data, but for leftover work and late closure at least half is age itself. On TAWOS the same pattern shows but is too uncertain to call.</li>
     <li><b>More features did not help.</b> After the main study three more ideas were tried: the weekday a sprint ends, how often each issue had already bounced between sprints, and a model that scores every issue separately. Each helped in one source at most, and none in both. What Jira records on planning day seems to be nearly used up.</li>
