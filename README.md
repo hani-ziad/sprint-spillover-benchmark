@@ -47,6 +47,10 @@ Outcomes in the paper: spillover and serious spillover. The code also scores lat
 | `data/prior_results/` | The four Phase 1 and Phase 4 result files that `jr/theory_checks.py` reads. |
 | `data/raw/tawos_all/` | Not in git. The full export you make with `data_export/` (see below). |
 
+## As-of resolution state (18 Dec 2026)
+
+The frames decide whether an issue was resolved at a given time from its replayed resolution events (`jr/asof.py`), not from the last resolution date in the export. This is the default. `JR_ASOF=0` restores the export rule; the frames and results of that rule are kept in `data/*_export` and `results/*_export`. The paper's primary table is `results/<cohort>/tv_main.csv` (`python -m jr.timevalid_main`, once per cohort): twelve comparisons under the time-valid protocol with a Holm adjustment. `guide/Rebuild_Manual.docx` has the full run order.
+
 ## How to run
 
 From this folder:

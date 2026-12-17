@@ -91,51 +91,43 @@ def _tv(cohort):
 
 
 def answers():
-    d = pd.read_csv(jr.RESULTS / "hypotheses.csv")
-    d["checkpoint"] = pd.to_numeric(d["checkpoint"], errors="coerce")
-    n_all = len(d)
-    m = d[d.outcome.isin(NAMES)].copy()
-    tvT, tvR = _tv("tawos_all_clean"), _tv("redhat_clean")
-    m["tv_lo"] = [tvT(r.h, r.outcome, r.checkpoint) for r in m.itertuples()]
-    m["r_tv_lo"] = [tvR(r.h, r.outcome, r.checkpoint) for r in m.itertuples()]
+    """The primary display: the twelve main comparisons under the time-valid protocol (jr/timevalid_main.py)."""
+    key = ["rq", "outcome", "checkpoint"]
+    t = pd.read_csv(jr.ROOT / "results" / "tawos_all_clean" / "tv_main.csv")
+    r = pd.read_csv(jr.ROOT / "results" / "redhat_clean" / "tv_main.csv")
+    m = t.merge(r, on=key, suffixes=("", "_r"))
+    assert len(m) == 12
     mark = lambda lo: "$\\checkmark$" if HOLD(lo) else ""
+    pv = lambda p: "$<$0.001" if p < 0.001 else f"{p:.3f}"
     rows, prev = [], None
-    for r in m.itertuples():
-        if prev is not None and r.h != prev:
+    for x in m.itertuples():
+        if prev is not None and x.rq != prev:
             rows.append("\\midrule")
-        lab = NAMES[r.outcome] + ("" if pd.isna(r.checkpoint) else f", {int(r.checkpoint * 100)}\\%")
-        p = "$<$0.001" if r.p_holm < 0.001 else f"{r.p_holm:.3f}"
-        rp = "$<$0.001" if r.r_p_holm < 0.001 else f"{r.r_p_holm:.3f}"
-        rows.append(f"{RQ[r.h] if r.h != prev else ''} & {lab} & {d3(r.delta)} & {ci(r.lo, r.hi)} & {p} & {mark(r.lo)} & {mark(r.tv_lo)}"
-                    f" & {d3(r.r_delta)} & {ci(r.r_lo, r.r_hi)} & {rp} & {mark(r.r_lo)} & {mark(r.r_tv_lo)} \\\\")
-        prev = r.h
+        lab = NAMES[x.outcome] + ("" if pd.isna(x.checkpoint) else f", {int(x.checkpoint * 100)}\\%")
+        rows.append(f"{x.rq if x.rq != prev else ''} & {lab} & {d3(x.delta)} & {ci(x.lo, x.hi)} & {pv(x.p_holm)} & {mark(x.w_lo)}"
+                    f" & {d3(x.delta_r)} & {ci(x.lo_r, x.hi_r)} & {pv(x.p_holm_r)} & {mark(x.w_lo_r)} \\\\")
+        prev = x.rq
     (T / "answers.tex").write_text("\n".join(rows) + "\n")
     m.to_csv(jr.RESULTS / "answers_main.csv", index=False)
-    t, r = m.lo.map(HOLD), m.r_lo.map(HOLD)
-    t2, r2 = t & m.tv_lo.map(HOLD), r & m.r_tv_lo.map(HOLD)
+    ht, hr = m.lo.map(HOLD), m.lo_r.map(HOLD)
+    st, sr = m.p_holm < 0.05, m.p_holm_r < 0.05
+    n_all = len(pd.read_csv(jr.RESULTS / "hypotheses.csv"))
     nums = {
-        "NAll": n_all,                                   # comparisons in the study, late labels included
-        "NMain": len(m),                                 # comparisons in the main text
-        "NHoldMainT": int(t.sum()),
-        "NHoldMainR": int(r.sum()),
-        "NHoldMainBoth": int((t & r).sum()),
-        "NHoldMainHolmT": int((m.p_holm < 0.05).sum()),
-        "NHoldMainHolmR": int((m.r_p_holm < 0.05).sum()),
-        "NHoldTwoT": int(t2.sum()),                      # hold under the per-project split and the time-valid rerun
-        "NHoldTwoR": int(r2.sum()),
-        "NHoldTwoBoth": int((t2 & r2).sum()),
-        "NHolmTwoR": int(((m.r_p_holm < 0.05) & r2).sum()),
+        "NAll": n_all,                       # the earlier family on the per-project split (supplement)
+        "NMain": len(m),
+        "NHoldMainT": int(ht.sum()), "NHoldMainR": int(hr.sum()), "NHoldMainBoth": int((ht & hr).sum()),
+        "NHoldMainHolmT": int(st.sum()), "NHoldMainHolmR": int(sr.sum()), "NHolmBoth": int((st & sr).sum()),
+        "NHolmWithinR": int((sr & m.w_lo_r.map(HOLD)).sum()), "NHolmWithinT": int((st & m.w_lo.map(HOLD)).sum()),
+        "NSplitT": int((m.s_lo.map(HOLD)).sum()), "NSplitR": int((m.s_lo_r.map(HOLD)).sum()),
+        "NHolmSplitR": int((sr & m.s_lo_r.map(HOLD)).sum()), "NHolmSplitT": int((st & m.s_lo.map(HOLD)).sum()),
     }
-    words = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight",
+    words = {0: "None", 1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight",
              9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve"}
     body = "\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in nums.items())
     body += "\n" + "\n".join(f"\\newcommand{{\\{k}W}}{{{words.get(v, v)}}}" for k, v in nums.items()) + "\n"
     (T / "answernums.tex").write_text(body)
     hy = (T / "hypotheses.tex").read_text()
     hy = re.sub(r"\bH([1-4])\b", r"RQ\1", hy)
-    # an interval that ends at 0.000 does not count as above zero (same rule as the main table)
-    hy = re.sub(r"(\[0\.000, [^\]]*\] & [^&]*& )\$\\checkmark\$", r"\1", hy)
-    hy = re.sub(r"(\[0\.000, [^\]]*\] & )\$\\checkmark\$", r"\1", hy)
     (T / "hypotheses_rq.tex").write_text(hy)
     return nums
 
@@ -167,6 +159,43 @@ def matched():
     return n
 
 
+def export_vs_asof():
+    """Supplement: the twelve main comparisons on the frames of the export rule (last resolution date) and on
+    the frames rebuilt from the replayed resolution state, time-valid protocol, pooled."""
+    key = ["rq", "outcome", "checkpoint"]
+    out, n = {}, {}
+    for c, f in (("T", "tawos_all_clean"), ("R", "redhat_clean")):
+        new = pd.read_csv(jr.ROOT / "results" / f / "tv_main.csv")
+        E = jr.ROOT / "results" / (f + "_export")
+        tv = pd.read_csv(E / "timevalid_diff.csv"); tv = tv[(tv.protocol == "time-valid") & (tv.stage == "planning")]
+        q2 = pd.read_csv(E / "timevalid_rq2_diff.csv"); q2 = q2[q2.protocol == "time-valid"]
+        q3 = pd.read_csv(E / "timevalid_rq3_diff.csv"); q3 = q3[q3.protocol == "time-valid"]
+        old = []
+        for x in new.itertuples():
+            src = {"RQ1": tv, "RQ4": tv, "RQ2": q2, "RQ3": q3}[x.rq]
+            q = src[(src.outcome == x.outcome) & (src.comparison == x.comparison)]
+            q = q[q.checkpoint.isna()] if pd.isna(x.checkpoint) else q[q.checkpoint == x.checkpoint]
+            assert len(q) == 1, (c, x.rq, x.outcome, x.checkpoint, len(q))
+            old.append((float(q.pooled_delta.iloc[0]), float(q.p_low.iloc[0]), float(q.p_high.iloc[0])))
+        new = new.assign(e_delta=[o[0] for o in old], e_lo=[o[1] for o in old], e_hi=[o[2] for o in old])
+        out[c] = new
+        n[f"Xe{c}"] = int(new.e_lo.map(HOLD).sum()); n[f"Xa{c}"] = int(new.lo.map(HOLD).sum())
+        n[f"Xlost{c}"] = int((new.e_lo.map(HOLD) & ~new.lo.map(HOLD)).sum()); n[f"Xgain{c}"] = int((~new.e_lo.map(HOLD) & new.lo.map(HOLD)).sum())
+    rows, prev = [], None
+    for xt, xr in zip(out["T"].itertuples(), out["R"].itertuples()):
+        if prev is not None and xt.rq != prev:
+            rows.append("\\midrule")
+        lab = NAMES[xt.outcome] + ("" if pd.isna(xt.checkpoint) else f", {int(xt.checkpoint * 100)}\\%")
+        rows.append(f"{xt.rq if xt.rq != prev else ''} & {lab} & {d3(xt.e_delta)} {ci(xt.e_lo, xt.e_hi)} & {d3(xt.delta)} {ci(xt.lo, xt.hi)}"
+                    f" & {d3(xr.e_delta)} {ci(xr.e_lo, xr.e_hi)} & {d3(xr.delta)} {ci(xr.lo, xr.hi)} \\\\")
+        prev = xt.rq
+    (T / "export_vs_asof.tex").write_text("\n".join(rows) + "\n")
+    pd.concat([out["T"].assign(cohort="T"), out["R"].assign(cohort="R")]).to_csv(jr.RESULTS / "export_vs_asof.csv", index=False)
+    with open(T / "answernums.tex", "a") as f:
+        f.write("\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in n.items()) + "\n")
+    return n
+
+
 def main():
     by_first("planning_auc_main", "planning_auc_sp")
     by_first("insprint_auc_main", "insprint_auc_sp")
@@ -177,6 +206,7 @@ def main():
     by_second("timevalid", "timevalid_sp")
     print(answers())
     print(matched())
+    print(export_vs_asof())
 
 
 if __name__ == "__main__":

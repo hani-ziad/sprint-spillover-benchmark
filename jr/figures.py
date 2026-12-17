@@ -115,10 +115,11 @@ def reliability_figure():
 def answers_figure():
     """Main-text figure: the twelve spillover comparisons of the answers table, TAWOS and Red Hat side by side,
     each with its 95% project-level interval. Writes paper/fig_answers.pdf."""
-    d = pd.read_csv(jr.RESULTS / "hypotheses.csv")
-    d["checkpoint"] = pd.to_numeric(d["checkpoint"], errors="coerce")
-    d = d[d.outcome.isin(["spillover", "serious_spillover"])]
-    rq = {"H1": "RQ1", "H2": "RQ2", "H3": "RQ3", "H4": "RQ4"}
+    key = ["rq", "outcome", "checkpoint"]
+    d = pd.read_csv(jr.ROOT / "results" / "tawos_all_clean" / "tv_main.csv")
+    rh = pd.read_csv(jr.ROOT / "results" / "redhat_clean" / "tv_main.csv")[key + ["delta", "lo", "hi"]]
+    d = d.merge(rh.rename(columns={"delta": "r_delta", "lo": "r_lo", "hi": "r_hi"}), on=key).rename(columns={"rq": "h"})
+    rq = {k: k for k in ("RQ1", "RQ2", "RQ3", "RQ4")}
     fig, ax = plt.subplots(figsize=(3.5, 4.0))
     y, ticks, labels, prev = 0, [], [], None
     for r in d.itertuples():

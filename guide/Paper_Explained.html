@@ -155,13 +155,22 @@ footer{padding:40px 16px 80px;color:var(--muted);font-size:13px;text-align:cente
     <div class="tile"><b class="num" data-count="43">0</b><span>projects: 26 TAWOS and 17 Red Hat</span></div>
     <div class="tile"><b class="num" data-count="7502">0</b><span>nonempty sprints, 2012 to 2026</span></div>
     <div class="tile"><b class="num" data-count="12">0</b><span>comparisons behind RQ1 to RQ4</span></div>
-    <div class="tile"><b class="num" data-count="4">0</b><span>of 8 matched comparisons pass both tests on Red Hat (2 on TAWOS)</span></div>
+    <div class="tile"><b class="num" data-count="4">0</b><span>survive Holm in both datasets (all serious spillover)</span></div>
   </div>
 </header>
 
 <main class="wrap">
 <section class="reveal">
-  <div class="callout warn"><b>Two outside reviews, 17 December 2026 (night).</b> The paper is being revised and is not ready to submit. Already changed: RQ2 is now answered with a matched comparison (see below); "holds" is defined as an unadjusted interval; Red Hat is described as an outside cohort from one organisation, not a blinded confirmation; a borrowed model is not called a cold start, because it still reads the team's last three sprints. Still open: the features (committed set, progress counts, team history) must be rebuilt from the issue state at each prediction time, because today they use each issue's final resolution date.</div>
+  <div class="callout warn"><b>Where the paper stands on 18 December 2026 (read this first).</b> After two outside reviews the whole study was rebuilt and rerun. The numbers in the boxes below this one are from before the rebuild and are kept only as history. What is true now:
+  <ul>
+  <li><b>No hindsight in any input.</b> For every issue we now replay when it was resolved and reopened, so the committed issues, the progress counts, the labels and the team-history features all use only what was known at that moment. Before, an issue that was closed and later reopened looked unfinished. This changed the spillover label of 0.8% of TAWOS sprints and the progress counts of 10 to 16% of mid-sprint rows. For Red Hat the resolution histories were pulled again from its public Jira (69,057 of 69,147 issues).</li>
+  <li><b>Stricter training is now the main analysis.</b> Every model is trained only on sprints that had already finished before the sprint it scores.</li>
+  <li><b>Twelve main comparisons, adjusted for multiple testing (Holm).</b> On TAWOS 11 hold and 10 survive the adjustment. On Red Hat 5 hold and 4 survive.</li>
+  <li><b>The four that survive in both datasets are all about serious spillover</b> (30% or more of the committed issues left unresolved): the four new planning features help (+0.041 AUC on TAWOS, +0.083 on Red Hat); history plus the new features beat sprint size alone (+0.127 and +0.085); and during the sprint our full set beats the earlier study's counts (+0.056 to +0.086). On Red Hat all four also hold inside single projects.</li>
+  <li><b>Plain spillover:</b> small gains on TAWOS, none that survive on Red Hat, where 95% of sprints spill anyway.</li>
+  <li><b>RQ2, fair version:</b> when both sides get the same planning information, progress counts beat burndown-chart shape on TAWOS (all four comparisons) and not on Red Hat (none). Burndown shape adds nothing on top of progress counts.</li>
+  <li><b>The rebuild did not weaken any claimed result.</b> The old frames and results are kept in the repository in folders ending in <code>_export</code>, and the supplement shows old against new side by side.</li>
+  </ul></div>
   <div class="callout"><b>What changed on 18 December 2026.</b> After talking with Dr Salah, the paper was cut down to one clear story: spillover. The main text now reports only spillover and serious spillover, answers five research questions instead of testing four hypotheses, and has no appendix. Late closure, seriously late and scope churn, the decision analysis, model ageing, the outside projects and the proofs moved to the supplementary file, unchanged. No number changed. The code and results now live in a new repository, hani-ziad/sprint-spillover-benchmark. The notes further down that mention an Appendix or hypotheses describe the earlier version. The paper says this openly: the threats section states that an earlier version had late closure as a main outcome and links the old repository (journal-ieee-access-2027), which stays public as the record and will not change again.</div>
 </section>
 
