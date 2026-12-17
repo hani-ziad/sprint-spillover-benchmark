@@ -25,6 +25,7 @@ import numpy as np
 import pandas as pd
 
 import jr
+from jr import asof
 import phase3
 import phase2.data as p2d
 from phase2.data import STRICT_NUMERIC, population, time_ordered_split
@@ -137,7 +138,7 @@ def issue_level(raw: Path, cohort: pd.DataFrame, checkpoints=(0.25, 0.5, 1.0)):
 
         for sid in cand:
             t0 = start[sid]
-            if resolved is not None and resolved < t0:
+            if asof.before(issue.raw_issue_id, resolved, t0):
                 continue
             in0 = sid in members(t0) and (created is None or created <= t0)
             sp0 = story(t0) if in0 else None
@@ -156,7 +157,7 @@ def issue_level(raw: Path, cohort: pd.DataFrame, checkpoints=(0.25, 0.5, 1.0)):
             for k, tk in enumerate(times[sid]):
                 a = acc[sid][k]
                 in_k = sid in members(tk) and (created is None or created <= tk)
-                done_k = resolved is not None and resolved <= tk
+                done_k = asof.by(issue.raw_issue_id, resolved, tk)
                 spk = story(tk) or 0.0
                 if in0:
                     a["committed_n"] += 1
@@ -319,12 +320,12 @@ def burndown(raw: Path, cohort: pd.DataFrame) -> pd.DataFrame:
         created = None if pd.isna(issue.creation_date) else issue.creation_date.value
         resolved = None if pd.isna(issue.resolution_date) else issue.resolution_date.value
         for sid in cand:
-            if resolved is not None and resolved < start_ns[sid]:
+            if asof.before(issue.raw_issue_id, resolved, start_ns[sid]):
                 continue
             for k, tk in enumerate(times[sid]):
                 if sid in members(tk) and (created is None or created <= tk):
                     acc[sid][k][0] += 1
-                    if resolved is not None and resolved <= tk:
+                    if asof.by(issue.raw_issue_id, resolved, tk):
                         acc[sid][k][1] += 1
     rows = []
     for sid, t in times.items():
@@ -367,6 +368,7 @@ CHOET_COLS = ["sprint_length_days"] + ["ch_" + k for k in CHOET if k != "sprint_
 def build(raw: Path = None, out_dir: Path = None):
     raw = raw or jr.RAW
     out_dir = out_dir or jr.DATA
+    asof.load(raw)
     out_dir.mkdir(parents=True, exist_ok=True)
     plan_f, ck, cohort = planning_frame(raw)
     cp = checkpoint_frame(raw, plan_f, ck, cohort)

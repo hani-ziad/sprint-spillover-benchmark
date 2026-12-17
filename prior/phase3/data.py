@@ -24,6 +24,7 @@ from __future__ import annotations
 from bisect import bisect_right
 from collections import defaultdict
 
+from jr import asof  # resolution state as of a time (identity unless JR_ASOF=1)
 import numpy as np
 import pandas as pd
 
@@ -169,12 +170,12 @@ def build_checkpoint_state(checkpoints=CHECKPOINTS, *, sprints=None, issues=None
         for sid in candidates:
             t0 = start_ns[sid]
             in0 = (sid in members(t0) and (created is None or created <= t0)
-                   and not (resolved is not None and resolved < t0))
+                   and not asof.before(issue.raw_issue_id, resolved, t0))
             sp0 = story(t0) if in0 else 0.0
             for k, tk in enumerate(times[sid]):
                 a = acc[sid][k]
                 in_k = sid in members(tk) and (created is None or created <= tk)
-                done_k = resolved is not None and resolved <= tk
+                done_k = asof.by(issue.raw_issue_id, resolved, tk)
                 if in0:
                     a["committed_n"] += 1
                     a["committed_sp"] += sp0
@@ -184,7 +185,7 @@ def build_checkpoint_state(checkpoints=CHECKPOINTS, *, sprints=None, issues=None
                         a["done_sp"] += sp0
                     if not in_k:
                         a["removed_n"] += 1
-                elif in_k and not (resolved is not None and resolved < t0):
+                elif in_k and not asof.before(issue.raw_issue_id, resolved, t0):
                     a["added_n"] += 1
                     if done_k:
                         a["added_done_n"] += 1

@@ -15,6 +15,12 @@ identifier namespace for each source.
 """
 from __future__ import annotations
 
+from jr import asof as _asof  # resolution state as of a time (identity unless JR_ASOF=1)
+
+
+def _ns(x):
+    return None if x is None or pd.isna(x) else x.value
+
 import math
 import re
 from collections import defaultdict
@@ -262,15 +268,11 @@ def derive_planning_time_aggregates(
                 continue
             # A resolved issue is not an unresolved planning commitment. Keeping
             # it would let a pre-start outcome leak into a nominal planning scope.
-            if resolved is not None and not pd.isna(resolved) and resolved < t:
+            if _asof.before(issue.raw_issue_id, _ns(resolved), t.value):
                 audit["memberships_excluded_resolved_before_start"] += 1
                 continue
 
-            is_completed = bool(
-                resolved is not None
-                and not pd.isna(resolved)
-                and resolved <= sprint.end_date
-            )
+            is_completed = _asof.by(issue.raw_issue_id, _ns(resolved), sprint.end_date.value)
             committed[sprint.sprint_id].append(
                 {
                     "issue_key": issue.issue_key,
