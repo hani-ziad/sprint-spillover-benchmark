@@ -59,8 +59,7 @@ FRONT = r"""\begin{document}
 
 \address[1]{Higher Colleges of Technology, Al Ain, United Arab Emirates (e-mail: habusharkh@hct.ac.ae)}
 \address[2]{United Arab Emirates University, Al Ain, United Arab Emirates}
-%% Funding statement, if any. Delete the line if the work had no funding.
-%% \tfootnote{This work was supported in part by ...}
+\tfootnote{This work was supported by the Higher Colleges of Technology, United Arab Emirates.}
 
 \markboth
 {AbuSharkh and Bouktif: What Predicts Sprint Spillover Without Hindsight?}

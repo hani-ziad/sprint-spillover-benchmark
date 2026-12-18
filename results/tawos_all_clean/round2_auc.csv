@@ -1,19 +1,19 @@
 cohort,outcome,set,pooled,within,n
 tawos_all_clean,spillover,base,0.8542963885429639,0.8336868901145524,734
 tawos_all_clean,spillover,+calendar,0.8542370871137994,0.828171404327535,734
-tawos_all_clean,spillover,+depth,0.8613532586135326,0.8324140857021638,734
-tawos_all_clean,spillover,+issue model,0.865563660084208,0.8366567670767925,734
-tawos_all_clean,spillover,+all,0.8646741386467414,0.8336868901145524,734
-tawos_all_clean,spillover,issue model alone,0.8679456008223132,0.8623249893932966,734
+tawos_all_clean,spillover,+depth,0.864318330071755,0.8379295714891811,734
+tawos_all_clean,spillover,+issue model,0.8682124572535531,0.8438693254136614,734
+tawos_all_clean,spillover,+all,0.8663741129494553,0.8375053033517182,734
+tawos_all_clean,spillover,issue model alone,0.8643380972148095,0.8599915146372508,734
 tawos_all_clean,serious_spillover,base,0.7550060045948204,0.6363256202955115,734
 tawos_all_clean,serious_spillover,+calendar,0.755077798663325,0.6395316420407026,734
-tawos_all_clean,serious_spillover,+depth,0.7473762531328321,0.6317256760524115,734
-tawos_all_clean,serious_spillover,+issue model,0.7671783625730995,0.6423194870365208,734
-tawos_all_clean,serious_spillover,+all,0.7511095446950711,0.6328408140507388,734
-tawos_all_clean,serious_spillover,issue model alone,0.702139463241437,0.6616950097574574,734
+tawos_all_clean,serious_spillover,+depth,0.7482116750208856,0.6350710900473934,734
+tawos_all_clean,serious_spillover,+issue model,0.752545426065163,0.629216615556175,734
+tawos_all_clean,serious_spillover,+all,0.7507440476190477,0.6370225815444661,734
+tawos_all_clean,serious_spillover,issue model alone,0.7106307435254803,0.6420407025369389,734
 tawos_all_clean,late_closure,base,0.7228850076176134,0.6057323093801427,1118
 tawos_all_clean,late_closure,+calendar,0.7581027723871232,0.6422792100932528,1118
-tawos_all_clean,late_closure,+depth,0.7243254612102638,0.6064865606143719,1118
-tawos_all_clean,late_closure,+issue model,0.7181306270480069,0.5975383982446517,1118
-tawos_all_clean,late_closure,+all,0.7548507053804036,0.638473669775096,1118
-tawos_all_clean,late_closure,issue model alone,0.4829107413652318,0.502194185408667,1118
+tawos_all_clean,late_closure,+depth,0.7223600815844636,0.6049437739989029,1118
+tawos_all_clean,late_closure,+issue model,0.7181500687529383,0.5946928140427866,1118
+tawos_all_clean,late_closure,+all,0.7563194378165906,0.638885079539221,1118
+tawos_all_clean,late_closure,issue model alone,0.4913926269985188,0.5071311025781678,1118

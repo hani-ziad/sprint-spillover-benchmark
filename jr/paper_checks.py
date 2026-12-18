@@ -140,8 +140,14 @@ check("but not within projects", qT.loc[("late_closure", "+calendar"), "w_lo"] <
 check("and not on Red Hat", qR.loc[("late_closure", "+calendar"), "p_lo"] < 0)
 check("help serious spillover on Red Hat", passes(qR, "serious_spillover", "+depth"))
 check("but not on TAWOS", qT.loc[("serious_spillover", "+depth"), "p_lo"] < 0)
-check("It is clear pooled in both sources but within projects only on Red Hat", qT.loc[("serious_spillover", "+issue model"), "p_lo"] > 0 and qR.loc[("serious_spillover", "+issue model"), "p_lo"] > 0
-      and qT.loc[("serious_spillover", "+issue model"), "w_lo"] <= 0 and qR.loc[("serious_spillover", "+issue model"), "w_lo"] > 0)
+check("It is clear on Red Hat, pooled and within projects", qT.loc[("serious_spillover", "+issue model"), "p_lo"] <= 0 and qR.loc[("serious_spillover", "+issue model"), "p_lo"] > 0
+      and qR.loc[("serious_spillover", "+issue model"), "w_lo"] > 0)
+_r3 = pd.read_csv(jr.ROOT / "results" / "round3" / "r4_asof_diff.csv")
+check("Five had one within projects (four on Red Hat, one on TAWOS), none of them with a clear pooled gain, and none passed in both sources",
+      len(_r3) == 69 and int((_r3.p_lo > 0).sum()) == 0 and int((_r3.w_lo > 0).sum()) == 5
+      and int(((_r3.w_lo > 0) & (_r3.cohort == "redhat_clean")).sum()) == 4 and int(((_r3.w_lo > 0) & (_r3.cohort == "tawos_all_clean")).sum()) == 1)
+_c3 = _r3[_r3.idea == "12 compact set"]
+check("The compact set stayed within 0.04 AUC of the full set in every comparison", float(max(_c3.pooled_d.abs().max(), _c3.within_d.abs().max())) < 0.04)
 rkT = pd.read_csv(jr.RESULTS / "round2_issue_rank.csv").set_index("ranker").auc; rkR = pd.read_csv(RHR / "round2_issue_rank.csv").set_index("ranker").auc
 check("little better than issue age alone", 0 < rkT["model"] - rkT["age"] < 0.05 and 0 < rkR["model"] - rkR["age"] < 0.05)
 check("None of the three gives plain spillover a gain that holds both pooled and within projects in either source",
@@ -247,12 +253,7 @@ if (R / "robust_net_benefit.csv").exists():
 r4 = pd.read_csv(jr.ROOT / "results" / "round3" / "r4_all_diff.csv")
 r3 = pd.read_csv(jr.ROOT / "results" / "round3" / "r3_rh_diff.csv")
 r5 = pd.read_csv(jr.ROOT / "results" / "round3" / "r5_sonar.csv")
-check("Together that makes 69 idea--label--source comparisons", len(r4) == 69)
-check("Only two had a pooled interval above zero, none had one within projects, and none passed in both sources",
-      (r4.p_lo > 0).sum() == 2 and (r4.w_lo > 0).sum() == 0 and not r4.both.any())
 check("every interval included zero", (r3.w_lo <= 0).all() and (r3.p_lo <= 0).all() and r3[["within_d"]].abs().max().iloc[0] <= 0.01)
-cm = r4[r4.idea.str.contains("compact")]
-check("The compact set stayed within 0.025 AUC of the full set in every comparison", cm[["pooled_d", "within_d"]].abs().max().max() <= 0.025)
 sn = r5[r5.comparison == "strict+new - strict"].set_index("outcome").pooled_d
 check("(pooled AUC) $+0.016$, $+0.046$ and $+0.006$ for spillover, serious spillover and late closure, all intervals including zero",
       abs(sn["spillover"] - 0.016) < 0.001 and abs(sn["serious_spillover"] - 0.046) < 0.001 and abs(sn["late_closure"] - 0.006) < 0.001
@@ -458,8 +459,8 @@ check("own minus borrowed, $-$0.091 to +0.015 AUC over all scored sprints",
       round(float(_ob.delta.min()), 3) == -0.091 and round(float(_ob.delta.max()), 3) == 0.015 and (_ob.low <= 0).all())
 _fb = {c: _json.loads((jr.ROOT / "results" / d / "fallbacks_summary.json").read_text()) for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
 _pc = lambda c, k: round(100 * _fb[c][k + "_pair_share"], 1)
-check(r"6.2\% on TAWOS and 7.0\% on Red Hat have no sprint history, 29.3\% and 12.0\% carry an estimate with no recorded story-point change, and none on TAWOS and 0.3\% on Red Hat carry a resolution date with no resolution event",
-      [_pc(c, k) for k in ("fb_sprint", "fb_sp", "fb_res") for c in "TR"] == [6.2, 7.0, 29.3, 12.0, 0.0, 0.3])
+check(r"6.2\% on TAWOS and 7.0\% on Red Hat have no sprint history, 29.4\% and 12.1\% carry an estimate with no recorded story-point change, and none on TAWOS and 0.3\% on Red Hat carry a resolution date with no resolution event",
+      [_pc(c, k) for k in ("fb_sprint", "fb_sp", "fb_res") for c in "TR"] == [6.2, 7.0, 29.4, 12.1, 0.0, 0.3])
 check("(333 of 734 on TAWOS, 583 of 1,536 on Red Hat)",
       [_fb[c][k] for c in "TR" for k in ("fb_any_test_sprints_free", "test_sprints")] == [333, 734, 583, 1536])
 _pt = pd.read_csv(jr.ROOT / "results" / "paired_tests" / "tests.csv"); _pt = _pt[_pt.features == "all four"].set_index(["source", "outcome"])

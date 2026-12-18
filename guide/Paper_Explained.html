@@ -453,6 +453,10 @@ footer{padding:40px 16px 80px;color:var(--muted);font-size:13px;text-align:cente
 <p>One caution we state in the paper: for this check we did not train new models. We only scored fewer sprints. So it tells us how the results look on the fully recorded sprints, not what would happen if the models had never seen a fallback.</p>
 <p>In the same round we reran three old numbers that had not been refreshed (the velocity rule on Red Hat, the 29-project row of the robustness table and the per-feature table), and several tables that were typed by hand are now written by the code. No conclusion changed.</p>
 
+<h2>One more leftover from the old rule, fixed (18 December 2026)</h2>
+<p>One helper file, which lists every issue a sprint committed to, was still made with the old rule that looks at today's export. Several side checks read this file. We rebuilt it with the replayed history and ran those side checks again: the second round of extra features, the twelve further ideas of the third round, the story-point label and the fallback counts.</p>
+<p>Nothing important moved. The twelve further ideas still do not help (0 of 69 tests pass the rule). One small side result changed: a model that scores each issue separately no longer helps on TAWOS; it still helps a little on Red Hat. Three side checks (issue text, issue context, people) could not be rebuilt because their raw files are not in the repository, and the paper says so.</p>
+
 <h2>Did someone else publish the same thing first?</h2>
 <p>Almost, but not quite. In November 2026 another team (Szava and colleagues) published a paper that also predicts risky sprints at the start. Their data is older, they could not check what the team really knew on day one, and they did not test in time order. In their own results, the planned size of the sprint alone did as well as their best model. That supports this paper's message, and their list of future work (rewind the history, test in time order) is what this paper already does. The paper now cites them and says how it differs.</p>
 <h2>Glossary</h2>

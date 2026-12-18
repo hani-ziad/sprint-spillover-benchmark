@@ -1,0 +1,7 @@
+cohort,outcome,idea,pooled_auc,within_auc
+tawos_all_clean,spillover,base,0.8542963885429639,0.8336868901145524
+tawos_all_clean,serious_spillover,base,0.7550060045948204,0.6363256202955115
+tawos_all_clean,late_closure,base,0.7228850076176134,0.6057323093801427
+redhat_clean,spillover,base,0.9197381983096269,0.8884734762979684
+redhat_clean,serious_spillover,base,0.7540119049302245,0.7444088509224653
+redhat_clean,late_closure,base,0.7858981144215105,0.6825344169845745

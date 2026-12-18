@@ -25,6 +25,7 @@ from sklearn.model_selection import GroupKFold
 
 import jr
 import jr.data as jd
+from jr import asof
 from jr.data import OUTCOMES
 from jr.run import PLAN_SETS, PRIMARY_MODEL, cluster_diff, safe_auc, save, scores
 from jr.within import boot_diff, per_project, within
@@ -74,7 +75,7 @@ def issue_frame():
         resolved = None if pd.isna(issue.resolution_date) else issue.resolution_date.value
         for sid in cand:
             t0 = start[sid]
-            if resolved is not None and resolved < t0: continue
+            if asof.before(issue.raw_issue_id, resolved, t0): continue  # replayed resolution state (18 Dec 2026)
             if not (sid in members(t0) and (created is None or created <= t0)): continue
             prior = set()
             entry = None
@@ -88,7 +89,7 @@ def issue_frame():
                          "n_prior": len(prior), "sp": sp0 if sp0 is not None else np.nan, "unest": int(sp0 is None),
                          "reest": int(any(e.change_date.value <= t0 and jd._story_before(e) is not None and jd._story_before(e) != jd._story_after(e) for e in st_ev)),
                          "hours_in_sprint": (t0 - entry) / DAY * 24 if entry is not None else np.nan,
-                         "done": int(resolved is not None and resolved <= end[sid])})
+                         "done": int(asof.by(issue.raw_issue_id, resolved, end[sid]))})
     # sorted, written and read back, so that every later number is a function of the stored file
     pd.DataFrame(rows).sort_values(["sprint_id", "issue"]).to_csv(jr.DATA / "issue_frame.csv", index=False)
     return pd.read_csv(jr.DATA / "issue_frame.csv")
