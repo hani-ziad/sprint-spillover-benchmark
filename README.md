@@ -78,6 +78,7 @@ python -m jr.theory_numbers       # theory numbers and calibration
 python -m jr.confirm              # confirmation set, about 20 minutes
 python -m jr.binomial             # binomial and beta-binomial predictors
 python -m jr.binomial confirm     # the same on the confirmation set
+python -m jr.decision_fixed       # cross-stage break-even under a fixed warning cost (supplement S3), about 2 minutes
 python -m jr.robust               # tuned model, calendar cut, warning budgets, net benefit, about 40 minutes
 python -m jr.validate             # reconstruction consistency check and sprint-history coverage
 python -m jr.robust history       # main comparisons on projects with good sprint-history coverage

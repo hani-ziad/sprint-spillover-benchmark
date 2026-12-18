@@ -211,9 +211,9 @@ A warning raised at checkpoint $c$ costs $\kappa$ and, if the sprint would other
 \mathrm{NB}(p^{*}) = \frac{\mathrm{TP}}{N} - p^{*}\, \frac{\mathrm{TP} + \mathrm{FP}}{N},
 \label{eq:nb}
 \end{equation}
-which is the net benefit of decision-curve analysis \cite{vickers2006} up to a factor $1 - p^{*}$. With $\kappa$ and $F$ fixed, the threshold $p^{*}$ differs between stages because $e(c)$ does. The comparison below instead holds $p^{*}$ common across stages, which amounts to assuming that the cost of a warning falls in step with what it can still avert ($\kappa \propto e(c)$). Under that assumption a warning at checkpoint $c$ beats a warning at planning only if $e(c)\,\mathrm{NB}_c > e(0)\,\mathrm{NB}_0$; under a fixed warning cost the break-even shares below do not apply, and each stage would have to be scored at its own threshold.
+which is the net benefit of decision-curve analysis \cite{vickers2006} up to a factor $1 - p^{*}$. Table~\ref{tab:nb} reports (\ref{eq:nb}) at the same thresholds for every stage, which shows how well each stage's model separates sprints at a given cost ratio. It does not by itself say whether waiting pays, because with $\kappa$ and $F$ fixed the threshold differs between stages: if a later warning keeps a share $\rho = e(c)/e(0)$ of the effect of a planning-time warning, its threshold is $p^{*}_0/\rho$, and its saving per sprint, in units of $e(0)F$, is $\rho\,\mathrm{NB}_c(p^{*}_0/\rho)$ against $\mathrm{NB}_0(p^{*}_0)$ at planning. We evaluate that comparison on a grid of $\rho$ from 0.30 to 1.
 
-This is a scenario analysis. The cost of a warning and the share of a failure it averts are assumed, not estimated from interventions, so it shows under which assumptions a model could pay, not that acting on a warning improves a sprint. Table~\ref{tab:nb} applies (\ref{eq:nb}) on the \NbN{} sprints scored at all three stages. Never warning scores zero. For serious spillover, warning on every sprint is almost as good as any model unless warnings are costly: at $p^{*} = 0.5$ warning on all sprints gives \nbSsHalfAll{} against \nbSsHalfPlan{} at planning and \nbSsHalfB{} at 50\%. The model's margin grows with the threshold, and at $p^{*} = 0.9$ the gap is largest (\nbSsNinePlan{} at planning and \nbSsNineB{} at 50\%, against \nbSsNineAll{} for warning on all); there, waiting until 50\% of the sprint pays only if a warning at that point still averts at least \beSsNineB{} of what an early warning would. For late closure, warning on all sprints loses at any threshold above the base rate, the planning-time model gains a little (\nbLcThreePlan{} at $p^{*} = 0.3$, \nbLcHalfPlan{} at 0.5), and waiting gains at most 0.004 more.
+This is a scenario analysis. The cost of a warning and the share of a failure it averts are assumed, not estimated from interventions, so it shows under which assumptions a model could pay, not that acting on a warning improves a sprint. Table~\ref{tab:nb} applies (\ref{eq:nb}) on the \NbN{} sprints scored at all three stages. Never warning scores zero. For serious spillover, warning on every sprint is almost as good as any model unless warnings are costly: at $p^{*} = 0.5$ warning on all sprints gives \nbSsHalfAll{} against \nbSsHalfPlan{} at planning and \nbSsHalfB{} at 50\%. The model's margin grows with the threshold, and at $p^{*} = 0.9$ the gap is largest (\nbSsNinePlan{} at planning and \nbSsNineB{} at 50\%, against \nbSsNineAll{} for warning on all). Waiting is another matter. With a fixed warning cost, a warning at 25\% or 50\% of the sprint beats a planning-time warning for serious spillover only if it keeps at least 96\% to 99\% of the early warning's effect (planning thresholds 0.3, 0.5 and 0.7): the better ranking later in the sprint does not make up for even a small loss of effect. For late closure, warning on all sprints loses at any threshold above the base rate, the planning-time model gains a little (\nbLcThreePlan{} at $p^{*} = 0.3$, \nbLcHalfPlan{} at 0.5), and at a common threshold the later stages gain at most 0.004 more; under a fixed warning cost waiting needs at least 99\% of the early effect, where it pays at all.
 
 Table~\ref{tab:budgets} asks a concrete question: if someone can look into only 10\% or 20\% of the sprints, how many of the ones flagged are real problems? For serious spillover in its median form, the history-aware model raises the hit rate among the top 10\% from \bSmTenScope\% to \bSmTenNew\% (\bSmTenExtra{} more real problems among \bSmTenFlag{} flagged sprints), against a base rate of \bSmTenBase\%. Figure~\ref{fig:reliability} shows the calibration behind these numbers.
 
@@ -381,12 +381,12 @@ Variant & Sp & Ss & Lc & Sp & Ss & Lc \\
 \begin{table}[h]
 \centering
 \small
-\caption{Calibration on the time-split test set, gradient boosting. Ref.: Brier score of the test prevalence. ECE: expected calibration error, ten bins.}
+\caption{Calibration on the time-split test set, gradient boosting. Ref.: Brier score of the test prevalence. ECE: expected calibration error, ten bins. Slope and Int.: slope and intercept of a logistic recalibration of the predicted risk (1 and 0 are ideal; a slope near 1 with an intercept away from 0 means the risks are shifted as a whole).}
 \label{tab:calibration}
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}llrrrr@{}}
+\begin{tabular}{@{}llrrrrr@{}}
 \toprule
-Outcome & Stage & Brier & Ref. & ECE & Slope \\
+Outcome & Stage & Brier & Ref. & ECE & Slope & Int. \\
 \midrule
 \tabinput{tables/calibration.tex}
 \bottomrule

@@ -134,7 +134,8 @@ def calibration_table():
         for st, fs in keep:
             r = c[(c.outcome == o) & (c.stage == st) & (c.features == fs)].iloc[0]
             rows.append(f"{NAMES[o] if st == 'planning' else ''} & {st.replace('%', chr(92) + '%')} & "
-                        f"{r.brier:.3f} & {r.brier_reference:.3f} & {r.ece:.3f} & {r.slope:.2f} \\\\")
+                        f"{r.brier:.3f} & {r.brier_reference:.3f} & {r.ece:.3f} & {r.slope:.2f} & "
+                        + f"{r.intercept:+.2f}".replace("-", "$-$") + " \\\\")
     write("calibration", "\n".join(rows) + "\n")
 
 

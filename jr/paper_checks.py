@@ -234,7 +234,7 @@ if (R / "robust_net_benefit.csv").exists():
     check("warning on all sprints loses at any threshold above the base rate",
           (lcn[lcn.index > prev].nb_warn_all < 0).all() and (lcn[lcn.index < prev].nb_warn_all > 0).all())
     check("the planning-time model gains a little", (lcn.loc[[0.3, 0.5], "nb_planning"] > 0).all())
-    check('and waiting gains at most 0.004 more',
+    check('and at a common threshold the later stages gain at most 0.004 more',
           all(lcn.loc[p_, "nb_25"] <= lcn.loc[p_, "nb_planning"] + 0.0045 and lcn.loc[p_, "nb_50"] <= lcn.loc[p_, "nb_planning"] + 0.0045
               for p_ in lcn.index))
     ra = pd.read_csv(R / "robust_auc.csv")
@@ -470,6 +470,20 @@ check(r"changed the spillover label of 0.8\% of nonempty TAWOS sprints and 0.3\%
       [_chg(c, k) for k in ("label_spillover", "label_serious_spillover") for c in ("tawos_all_clean", "redhat_clean")] == [0.8, 0.3, 2.2, 1.3])
 check(r"the committed issue count of 4.5\% and 4.7\% of sprints", [_chg(c, "committed_issue_count") for c in ("tawos_all_clean", "redhat_clean")] == [4.5, 4.7])
 
+# cross-stage break-even under a fixed warning cost (jr/decision_fixed.py, 18 Dec 2026)
+_df = pd.read_csv(jr.RESULTS / "decision_fixed_summary.csv")
+_dss = _df[_df.outcome == "serious_spillover"]
+check(r"only if it keeps at least 96\% to 99\% of the early warning's effect (planning thresholds 0.3, 0.5 and 0.7)",
+      len(_dss) == 6 and round(float(_dss.breakeven_rho.min()), 2) == 0.96 and round(float(_dss.breakeven_rho.max()), 2) == 0.99)
+_dlc = _df[_df.outcome == "late_closure"]
+check(r"under a fixed warning cost waiting needs at least 99\% of the early effect, where it pays at all",
+      (_dlc.breakeven_rho.dropna() >= 0.99).all() and _dlc.breakeven_rho.isna().any())
+_cal = pd.read_csv(jr.RESULTS / "calibration.csv")
+check("Slope and Int.: slope and intercept of a logistic recalibration of the predicted risk", "intercept" in _cal.columns and _cal.intercept.notna().all())
+_cp = _cal[(_cal.stage == "planning") & (_cal.features == "strict+new")].set_index("outcome").intercept
+check("with intercepts of +0.23 and +0.32, so its risks also run somewhat low", round(float(_cp["spillover"]), 2) == 0.23 and round(float(_cp["serious_spillover"]), 2) == 0.32)
+_ci = _cal[_cal.outcome.isin(SPILL) & _cal.stage.str.startswith("in-sprint") & (_cal.features == "ours")]
+check("have calibration slopes near one, though they run somewhat low overall", _ci.slope.between(0.85, 1.05).all() and (_ci.intercept > 0).all())
 print(f"{n - len(fails)} of {n} checks pass")
 print("FAILS:", fails)
 
