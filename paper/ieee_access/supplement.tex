@@ -366,7 +366,7 @@ Issues & Sprints & Observed & Binomial & Beta-bin. \\
 \end{tabular}
 \end{table}
 
-\section*{S2. Late closure, seriously late and scope churn}
+\section*{S2. Further labels}
 \label{sec:late}
 
 The study scored three more labels on the same sprints: \emph{late closure} (the sprint was closed in Jira more than one day after its planned end), \emph{seriously late} (more than three days; seven as a sensitivity check) and \emph{scope churn} (issues added after the start and still in the sprint at its planned end make up at least 30\% of the committed count, for sprints with five or more committed issues; 50\% as a sensitivity check). Late closure and seriously late are defined on all sprints, so their time split is made over all \TestAll{} TAWOS test sprints. Table~\ref{tab:labels} gives every label's population and rate.
@@ -717,7 +717,7 @@ Scope churn & 5 & 0.440 $\pm$ 0.194 & 0.577 $\pm$ 0.099 & 0.631 $\pm$ 0.121 \\
 
 \section*{S6. The export rule and the rebuilt frames}
 
-An earlier version of this study decided whether an issue was resolved at a given time from its last resolution date in the export. That rule misjudges \TRoEnd\% of the committed TAWOS issue--sprint pairs at the planned end. The share varies by project, from none in \TRoProjNone{} projects to \TRoProjMax\% in \TRoProjMaxName{}. At mid-sprint the share was \TRoMid\%, and \TRoStart\% of committed issues were already resolved at the sprint start. On a random sample of 300 committed Red Hat issues the rule misjudged \RoEnd\% at the planned end (95\% interval \RoEndCI) and \RoMid\% at mid-sprint.
+A simpler rule decides whether an issue was resolved at a given time from its last resolution date in the export. That rule misjudges \TRoEnd\% of the committed TAWOS issue--sprint pairs at the planned end. The share varies by project, from none in \TRoProjNone{} projects to \TRoProjMax\% in \TRoProjMaxName{}. At mid-sprint the share was \TRoMid\%, and \TRoStart\% of committed issues were already resolved at the sprint start. On a random sample of 300 committed Red Hat issues the rule misjudged \RoEnd\% at the planned end (95\% interval \RoEndCI) and \RoMid\% at mid-sprint.
 
 The paper's frames replay the resolution events instead, for the committed set, the progress counts, the labels and the history features built from them. Table~\ref{tab:exportasof} gives the twelve main comparisons on both sets of frames. With the export rule \XeT{} of the twelve held on TAWOS and \XeR{} on Red Hat; on the rebuilt frames \XaT{} and \XaR{} hold. On TAWOS \XgainT{} comparisons became clear and \XlostT{} stopped being clear; on Red Hat \XgainR{} and \XlostR. The exploratory rounds of the later sections (text, further features, people features) were scored on the rebuilt labels and planning features, but their issue-level inputs were aggregated over the committed sets of the export rule and were not rebuilt.
 

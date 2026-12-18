@@ -461,12 +461,12 @@ _E = pd.read_csv(jr.RESULTS / "export_vs_asof.csv")
 check(r"With the export rule \XeT{} of the twelve held on TAWOS and \XeR{} on Red Hat; on the rebuilt frames \XaT{} and \XaR{} hold",
       [int(_hold(_E[_E.cohort == c][k]).sum()) for c in "TR" for k in ("e_lo", "lo")] == [9, 11, 5, 5])
 _claimed = _E[(_E.cohort == "R") & (_E.p_holm < 0.05)]
-check("No comparison we claim got weaker", bool((_claimed.delta >= _claimed.e_delta - 0.0005).all()) and bool(_hold(_claimed.lo).all()))
+check("No comparison we claim is weaker with the replay", bool((_claimed.delta >= _claimed.e_delta - 0.0005).all()) and bool(_hold(_claimed.lo).all()))
 def _chg(c, col):
     o = pd.read_csv(jr.ROOT / "data" / f"{c}_export" / "planning_frame.csv"); nw = pd.read_csv(jr.ROOT / "data" / c / "planning_frame.csv")
     m = o.merge(nw, on="sprint_id", suffixes=("_o", "_n")); m = m[m.nonempty_o & m.nonempty_n]
     return round(100 * float(((m[col + "_o"] != m[col + "_n"]) & ~(m[col + "_o"].isna() & m[col + "_n"].isna())).mean()), 1)
-check(r"changed the spillover label of 0.8\% of nonempty TAWOS sprints and 0.3\% on Red Hat (2.2\% and 1.3\% for serious spillover)",
+check(r"the replayed state changes the spillover label of 0.8\% of nonempty TAWOS sprints and 0.3\% on Red Hat (2.2\% and 1.3\% for serious spillover)",
       [_chg(c, k) for k in ("label_spillover", "label_serious_spillover") for c in ("tawos_all_clean", "redhat_clean")] == [0.8, 0.3, 2.2, 1.3])
 check(r"the committed issue count of 4.5\% and 4.7\% of sprints", [_chg(c, "committed_issue_count") for c in ("tawos_all_clean", "redhat_clean")] == [4.5, 4.7])
 
