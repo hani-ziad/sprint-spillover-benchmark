@@ -500,7 +500,7 @@ check("have calibration slopes near one, though they run somewhat low overall", 
 _nf = {c: pd.read_csv(jr.ROOT / "results" / d / "tv_nofallback.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
 def NF(c, rq, o, cp=None, col="delta"):
     q = _nf[c][(_nf[c].rq == rq) & (_nf[c].outcome == o)]; q = q[q.checkpoint.isna()] if cp is None else q[q.checkpoint == cp]; return float(q[col].iloc[0])
-check("still hold (+0.067 for the new features, +0.078 and +0.071 against the choet counts, +0.068 against scope; 583 sprints)",
+check("still have unadjusted intervals above zero (+0.067 for the new features, +0.078 and +0.071 against the choet counts, +0.068 against scope; 583 sprints)",
       [round(NF("R", "RQ1", "serious_spillover"), 3), round(NF("R", "RQ3", "serious_spillover", 0.25), 3), round(NF("R", "RQ3", "serious_spillover", 0.5), 3), round(NF("R", "RQ4", "serious_spillover"), 3)] == [0.067, 0.078, 0.071, 0.068]
       and all(v > 0 for v in (NF("R", "RQ1", "serious_spillover", col="lo"), NF("R", "RQ3", "serious_spillover", 0.25, "lo"), NF("R", "RQ3", "serious_spillover", 0.5, "lo"), NF("R", "RQ4", "serious_spillover", col="lo")))
       and int(_nf["R"].n.max()) == 583 and int(_nf["T"].n.max()) == 330)

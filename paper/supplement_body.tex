@@ -280,7 +280,7 @@ Source & Outcome & $n$ & Fresh & Age 1 & Age 2 & Age 3 & Age 3, same size \\
 
 \begin{table}[h]
 \centering
-\caption{Own model minus borrowed model: difference in AUC with 95\% intervals over projects, by the team's number of finished sprints at scoring time. $n$: sprints scored; $k$: projects. --: no project can be scored.}
+\caption{Own model minus borrowed model: difference in AUC with 95\% intervals over projects, by the team's number of finished sprints at scoring time. $n$: sprints scored; $k$: projects.}
 \label{tab:bands}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -320,7 +320,7 @@ A simpler rule decides whether an issue was resolved at a given time from its la
 
 The paper's frames replay the resolution events instead, for the committed set, the progress counts, the labels and the history features built from them. Table~\ref{tab:exportasof} gives the twelve main comparisons on both sets of frames. With the export rule \XeT{} of the twelve held on TAWOS and \XeR{} on Red Hat; on the rebuilt frames \XaT{} and \XaR{} hold. On TAWOS \XgainT{} comparisons became clear and \XlostT{} stopped being clear; on Red Hat \XgainR{} and \XlostR. The exploratory checks of the later sections are not all rebuilt. The second round was rebuilt in full. The text, issue-context and people checks were scored again on the rebuilt labels and planning features, but their issue-level inputs were aggregated over the committed sets of the export rule, which differ from the replayed ones in 4.5\% of TAWOS sprints. The third round (the twelve further ideas, with the Red Hat status features) was not run again, and its numbers come from the frames of the export rule. None of these checks carries a claim of the paper.
 
-\emph{Recorded histories only.} Where the log holds no history for an input, the replay uses the exported value. Table~\ref{tab:nofallback} scores the twelve main comparisons on the test sprints where no committed issue needs such a fallback for its sprint, its story points or its resolution (\NfT{} sprints on TAWOS, \NfR{} on Red Hat). The models are those of the paper; only the scored sprints change, and with them the population, so the intervals are wider and the result is a sensitivity analysis.
+\emph{Recorded histories only.} Where the log holds no history for an input, the replay uses the exported value. Table~\ref{tab:nofallback} scores the twelve main comparisons on the test sprints where no committed issue needs such a fallback for its sprint, its story points or its resolution (\NfT{} sprints on TAWOS, \NfR{} on Red Hat; on TAWOS three of the 333 fallback-free test sprints fall in early quarters where fewer than 150 training sprints had finished and are not scored). The models are those of the paper, trained on all earlier sprints with their fallbacks; only the scored sprints change, and with them the population. The intervals are unadjusted and wider, and the result is a sensitivity analysis on a selected subset, not a refit on complete histories.
 
 \begin{table}[h]
 \centering
@@ -456,7 +456,7 @@ Table~\ref{tab:paired} gives the paired tests across projects that the paper's R
 \begin{table}[h]
 \centering
 \small
-\caption{Paired tests across projects for the four new features (strict+new $-$ strict, per-project AUC; added after the main results). $n$: projects with both classes in the test set. $p_t$: two-sided paired $t$-test. $p_W$: Wilcoxon signed-rank test. Up and down: projects whose AUC rises or falls. Not adjusted for the six tests; the smallest Holm-adjusted value is given to two decimals as \PtHolmMin{} and is below 0.01 where it reads 0.00.}
+\caption{Paired tests across projects for the four new features (strict+new $-$ strict, per-project AUC; added after the main results). $n$: projects with both classes in the test set. $p_t$: two-sided paired $t$-test. $p_W$: Wilcoxon signed-rank test. Up and down: projects whose AUC rises or falls. Not adjusted for the six tests; the smallest Holm-adjusted value is below 0.01.}
 \label{tab:paired}
 \begin{tabular}{@{}llrrrrrr@{}}
 \toprule
