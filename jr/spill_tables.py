@@ -196,6 +196,50 @@ def export_vs_asof():
     return n
 
 
+def bands():
+    """Supplement: own model minus borrowed model by length of team history (jr/coldstart.py)."""
+    T_ = pd.read_csv(jr.ROOT / "results" / "tawos_all_clean" / "coldstart_diff.csv")
+    R_ = pd.read_csv(jr.ROOT / "results" / "redhat_clean" / "coldstart_diff.csv")
+    rows = []
+    for o in NAMES:
+        first = True
+        for k in ("20-39", "40-79", "80+", "all"):
+            cells = []
+            for d in (T_, R_):
+                q = d[(d.comparison == "own - borrowed") & (d.outcome == o) & (d.k == k)]
+                cells.append(f"{d3(q.delta.iloc[0])} {ci(q.low.iloc[0], q['high'].iloc[0])} & {int(q.n.iloc[0]):,} & {int(q.projects.iloc[0])}"
+                             if len(q) else "-- & -- & --")
+            rows.append(f"{NAMES[o] if first else ''} & {k} & " + " & ".join(cells) + " \\\\")
+            first = False
+    (T / "coldstart_bands.tex").write_text("\n".join(rows) + "\n")
+    w = (T / "within.tex").read_text().replace(" (H4)", "")
+    (T / "within_rq.tex").write_text(w)
+
+
+def nofallback():
+    """Supplement: the twelve main comparisons on test sprints that need no fallback (jr/timevalid_nofallback.py)."""
+    d = {c: pd.read_csv(jr.ROOT / "results" / f / "tv_nofallback.csv") for c, f in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+    m = {c: pd.read_csv(jr.ROOT / "results" / f / "tv_main.csv") for c, f in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+    rows, prev, n = [], None, {}
+    for xt, xr in zip(d["T"].itertuples(), d["R"].itertuples()):
+        assert (xt.rq, xt.outcome) == (xr.rq, xr.outcome)
+        if prev is not None and xt.rq != prev:
+            rows.append("\\midrule")
+        lab = NAMES[xt.outcome] + ("" if pd.isna(xt.checkpoint) else f", {int(xt.checkpoint * 100)}\\%")
+        rows.append(f"{xt.rq if xt.rq != prev else ''} & {lab} & {d3(xt.delta)} {ci(xt.lo, xt.hi)} & {d3(xr.delta)} {ci(xr.lo, xr.hi)} \\\\")
+        prev = xt.rq
+    (T / "nofallback.tex").write_text("\n".join(rows) + "\n")
+    for c in "TR":
+        k = ["rq", "outcome", "checkpoint"]
+        j = d[c].assign(ck=d[c].checkpoint.fillna(-1)).merge(m[c].assign(ck=m[c].checkpoint.fillna(-1))[["rq", "outcome", "ck", "p_holm"]], on=["rq", "outcome", "ck"])
+        surv = j[j.p_holm < 0.05]
+        n[f"Nf{c}"] = int(d[c].n.max()); n[f"NfHold{c}"] = int(d[c].lo.map(HOLD).sum())
+        n[f"NfSurv{c}"] = len(surv); n[f"NfSurvHold{c}"] = int(surv.lo.map(HOLD).sum())
+    with open(T / "answernums.tex", "a") as f:
+        f.write("\n".join(f"\\newcommand{{\\{k}}}{{{v}}}" for k, v in n.items()) + "\n")
+    return n
+
+
 def main():
     by_first("planning_auc_main", "planning_auc_sp")
     by_first("insprint_auc_main", "insprint_auc_sp")
@@ -207,6 +251,8 @@ def main():
     print(answers())
     print(matched())
     print(export_vs_asof())
+    bands()
+    print(nofallback())
 
 
 if __name__ == "__main__":

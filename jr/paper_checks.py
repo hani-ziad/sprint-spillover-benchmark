@@ -119,7 +119,7 @@ gaR = pd.read_csv(RHR / "decay_auc.csv"); gaT = pd.read_csv(jr.RESULTS / "decay_
 G = lambda df, o, k, feat="strict+new", col="delta": float(df[(df.outcome == o) & (df.features == feat) & (df.age == k)][col].iloc[0])
 AGED3 = ("spillover", "serious_spillover", "late_closure")
 check("On Red Hat a three-year-old model ranks serious spillover and late closure clearly worse", all(G(gR, o, 3, col="ci_high") < 0 for o in ("serious_spillover", "late_closure")) and G(gR, "spillover", 3, col="ci_high") >= 0)
-check("On TAWOS no interval excludes zero",
+check("On TAWOS, against the full fresh model, no interval excludes zero",
       all(G(gT, o, k, col="ci_low") < 0 < G(gT, o, k, col="ci_high") for o in ("serious_spillover", "late_closure") for k in (1, 2, 3)))
 check("plain spillover cannot be scored there",
       int(gaT[(gaT.outcome == "spillover") & (gaT.features == "strict+new") & (gaT.age == 0)].project_years.iloc[0]) < 5)
@@ -453,8 +453,22 @@ check("Its first is: scope carries plain spillover in both cohorts", (_H("H4").q
 _bd = {c: pd.read_csv(jr.ROOT / "results" / d / "coldstart_diff.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
 check("The own model is never clearly better than the borrowed one, in any band of team history and in either source",
       all((b[(b.comparison == "own - borrowed") & b.outcome.isin(SPILL)].low <= 0).all() for b in _bd.values()))
-check("one fitted on other teams, even another organisation's, was never clearly worse",
-      all((b[(b.comparison == "own - borrowed") & b.outcome.isin(SPILL) & (b.k == "all")].low <= 0).all() for b in _bd.values()))
+_ob = pd.concat([b[(b.comparison == "own - borrowed") & b.outcome.isin(SPILL) & (b.k == "all")] for b in _bd.values()])
+check("own minus borrowed, $-$0.091 to +0.015 AUC over all scored sprints",
+      round(float(_ob.delta.min()), 3) == -0.091 and round(float(_ob.delta.max()), 3) == 0.015 and (_ob.low <= 0).all())
+_fb = {c: _json.loads((jr.ROOT / "results" / d / "fallbacks_summary.json").read_text()) for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+_pc = lambda c, k: round(100 * _fb[c][k + "_pair_share"], 1)
+check(r"6.2\% on TAWOS and 7.0\% on Red Hat have no sprint history, 29.3\% and 12.0\% carry an estimate with no recorded story-point change, and none on TAWOS and 0.3\% on Red Hat carry a resolution date with no resolution event",
+      [_pc(c, k) for k in ("fb_sprint", "fb_sp", "fb_res") for c in "TR"] == [6.2, 7.0, 29.3, 12.0, 0.0, 0.3])
+check("(333 of 734 on TAWOS, 583 of 1,536 on Red Hat)",
+      [_fb[c][k] for c in "TR" for k in ("fb_any_test_sprints_free", "test_sprints")] == [333, 734, 583, 1536])
+_pt = pd.read_csv(jr.ROOT / "results" / "paired_tests" / "tests.csv"); _pt = _pt[_pt.features == "all four"].set_index(["source", "outcome"])
+check("on TAWOS 19 of 23 projects improve (paired $t$-test $p = 0.001$, Wilcoxon $p = 0.001$, both below 0.01 after a Holm adjustment over the six tests)",
+      int(_pt.loc[("TAWOS", "serious_spillover"), "improved"]) == 19 and int(_pt.loc[("TAWOS", "serious_spillover"), "projects"]) == 23
+      and round(float(_pt.loc[("TAWOS", "serious_spillover"), "p_t"]), 3) == 0.001 and round(float(_pt.loc[("TAWOS", "serious_spillover"), "p_wilcoxon"]), 3) == 0.001
+      and max(_pt.loc[("TAWOS", "serious_spillover"), "p_t_holm"], _pt.loc[("TAWOS", "serious_spillover"), "p_wilcoxon_holm"]) < 0.01)
+check("0.064 and 0.069 after adjustment",
+      round(float(_pt.loc[("Red Hat", "serious_spillover"), "p_t_holm"]), 3) == 0.064 and round(float(_pt.loc[("Red Hat", "serious_spillover"), "p_wilcoxon_holm"]), 3) == 0.069)
 _E = pd.read_csv(jr.RESULTS / "export_vs_asof.csv")
 check(r"With the export rule \XeT{} of the twelve held on TAWOS and \XeR{} on Red Hat; on the rebuilt frames \XaT{} and \XaR{} hold",
       [int(_hold(_E[_E.cohort == c][k]).sum()) for c in "TR" for k in ("e_lo", "lo")] == [9, 11, 5, 5])
@@ -482,6 +496,16 @@ _cp = _cal[(_cal.stage == "planning") & (_cal.features == "strict+new")].set_ind
 check("with intercepts of +0.23 and +0.32, so its risks also run somewhat low", round(float(_cp["spillover"]), 2) == 0.23 and round(float(_cp["serious_spillover"]), 2) == 0.32)
 _ci = _cal[_cal.outcome.isin(SPILL) & _cal.stage.str.startswith("in-sprint") & (_cal.features == "ours")]
 check("have calibration slopes near one, though they run somewhat low overall", _ci.slope.between(0.85, 1.05).all() and (_ci.intercept > 0).all())
+# recorded histories only (jr/timevalid_nofallback.py, 18 Dec 2026)
+_nf = {c: pd.read_csv(jr.ROOT / "results" / d / "tv_nofallback.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+def NF(c, rq, o, cp=None, col="delta"):
+    q = _nf[c][(_nf[c].rq == rq) & (_nf[c].outcome == o)]; q = q[q.checkpoint.isna()] if cp is None else q[q.checkpoint == cp]; return float(q[col].iloc[0])
+check("still hold (+0.067 for the new features, +0.078 and +0.071 against the choet counts, +0.068 against scope; 583 sprints)",
+      [round(NF("R", "RQ1", "serious_spillover"), 3), round(NF("R", "RQ3", "serious_spillover", 0.25), 3), round(NF("R", "RQ3", "serious_spillover", 0.5), 3), round(NF("R", "RQ4", "serious_spillover"), 3)] == [0.067, 0.078, 0.071, 0.068]
+      and all(v > 0 for v in (NF("R", "RQ1", "serious_spillover", col="lo"), NF("R", "RQ3", "serious_spillover", 0.25, "lo"), NF("R", "RQ3", "serious_spillover", 0.5, "lo"), NF("R", "RQ4", "serious_spillover", col="lo")))
+      and int(_nf["R"].n.max()) == 583 and int(_nf["T"].n.max()) == 330)
+check("The TAWOS serious-spillover gain of the new features is +0.031 [$-$0.005, +0.065] on this subset",
+      [round(NF("T", "RQ1", "serious_spillover", col=c), 3) for c in ("delta", "lo", "hi")] == [0.031, -0.005, 0.065])
 print(f"{n - len(fails)} of {n} checks pass")
 print("FAILS:", fails)
 

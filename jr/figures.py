@@ -47,7 +47,7 @@ def main():
         ax.plot([r.ci_low, r.ci_high], [y, y], color="black", lw=1)
         ax.plot([r.delta], [y], "o", ms=4, mfc="black" if holds else "white", mec="black")
         ticks.append(y)
-        labels.append(f"{h}  {lab}")
+        labels.append(f"{h.replace('H', 'RQ')}  {lab}")
         prev = h
         y += 1
     ax.axvline(0, color="0.4", lw=0.6, ls="--")

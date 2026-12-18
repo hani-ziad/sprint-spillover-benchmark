@@ -1991,36 +1991,36 @@
 \newcommand{\CsPoolCTLc}{[+0.034, +0.076]}
 \newcommand{\VrNT}{728}
 \newcommand{\CsNewNT}{295}
-\newcommand{\VrARSp}{0.834}
-\newcommand{\VrMRSp}{0.918}
-\newcommand{\VrDRSp}{+0.084}
-\newcommand{\VrCRSp}{[+0.004, +0.119]}
-\newcommand{\VrWRSp}{+0.080}
-\newcommand{\VrXRSp}{[$-$0.033, +0.100]}
+\newcommand{\VrARSp}{0.829}
+\newcommand{\VrMRSp}{0.924}
+\newcommand{\VrDRSp}{+0.094}
+\newcommand{\VrCRSp}{[+0.016, +0.128]}
+\newcommand{\VrWRSp}{+0.077}
+\newcommand{\VrXRSp}{[$-$0.009, +0.092]}
 \newcommand{\CsOwnDRSp}{$-$0.091}
 \newcommand{\CsOwnCRSp}{[$-$0.189, $-$0.047]}
 \newcommand{\CsNewDRSp}{+0.017}
 \newcommand{\CsNewCRSp}{[$-$0.069, +0.137]}
 \newcommand{\CsPoolDRSp}{+0.006}
 \newcommand{\CsPoolCRSp}{[$-$0.006, +0.017]}
-\newcommand{\VrARSs}{0.617}
-\newcommand{\VrMRSs}{0.753}
-\newcommand{\VrDRSs}{+0.135}
-\newcommand{\VrCRSs}{[+0.057, +0.187]}
-\newcommand{\VrWRSs}{+0.138}
-\newcommand{\VrXRSs}{[+0.072, +0.165]}
+\newcommand{\VrARSs}{0.602}
+\newcommand{\VrMRSs}{0.761}
+\newcommand{\VrDRSs}{+0.159}
+\newcommand{\VrCRSs}{[+0.091, +0.205]}
+\newcommand{\VrWRSs}{+0.157}
+\newcommand{\VrXRSs}{[+0.086, +0.182]}
 \newcommand{\CsOwnDRSs}{$-$0.039}
 \newcommand{\CsOwnCRSs}{[$-$0.094, $-$0.015]}
 \newcommand{\CsNewDRSs}{+0.069}
 \newcommand{\CsNewCRSs}{[$-$0.063, +0.220]}
 \newcommand{\CsPoolDRSs}{+0.023}
 \newcommand{\CsPoolCRSs}{[+0.008, +0.036]}
-\newcommand{\VrARLc}{0.463}
-\newcommand{\VrMRLc}{0.777}
+\newcommand{\VrARLc}{0.466}
+\newcommand{\VrMRLc}{0.781}
 \newcommand{\VrDRLc}{+0.314}
-\newcommand{\VrCRLc}{[+0.238, +0.366]}
-\newcommand{\VrWRLc}{+0.220}
-\newcommand{\VrXRLc}{[+0.180, +0.267]}
+\newcommand{\VrCRLc}{[+0.245, +0.358]}
+\newcommand{\VrWRLc}{+0.224}
+\newcommand{\VrXRLc}{[+0.182, +0.267]}
 \newcommand{\CsOwnDRLc}{$-$0.006}
 \newcommand{\CsOwnCRLc}{[$-$0.052, +0.013]}
 \newcommand{\CsNewDRLc}{+0.142}
@@ -2191,6 +2191,14 @@
 \newcommand{\XaR}{5}
 \newcommand{\XlostR}{1}
 \newcommand{\XgainR}{1}
+\newcommand{\NfT}{330}
+\newcommand{\NfHoldT}{9}
+\newcommand{\NfSurvT}{10}
+\newcommand{\NfSurvHoldT}{7}
+\newcommand{\NfR}{583}
+\newcommand{\NfHoldR}{6}
+\newcommand{\NfSurvR}{4}
+\newcommand{\NfSurvHoldR}{4}
 
 \begin{document}
 \history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
@@ -2212,7 +2220,7 @@
 \corresp{Corresponding author: Hani AbuSharkh (e-mail: habusharkh@hct.ac.ae).}
 
 \begin{abstract}
-Scrum teams want early warning that a sprint will leave committed work unfinished, but a Jira export records how a sprint finished, not what the team saw on day one. We rebuild, from the change log, the committed issues, their story points and their resolution state as they stood at each prediction time, and compare earlier feature families with four new planning-time features (carried-in, unestimated and re-estimated shares, median issue age). The method was developed on \NNonempty{} sprints from \NProj{} TAWOS projects and tested on \RHNonempty{} from \RHProj{} Red Hat projects, chosen by a rule fixed before any label was computed. Every model is trained only on sprints finished before each test sprint; twelve main comparisons are Holm-adjusted. Four survive the adjustment in both cohorts, all for serious spillover (at least 30\% of committed issues unresolved): the new features add 0.041 AUC on TAWOS and 0.083 on Red Hat at planning time; with team history they beat committed scope by 0.127 and 0.085; and during a sprint our full set beats the iteration counts of earlier work by 0.056 to 0.086. On Red Hat all four also hold within projects. Plain-spillover gains do not survive on Red Hat. Given the same planning context, progress counts beat burndown indicators on TAWOS only, and the indicators add no clear gain to them. A model trained on TAWOS ranks serious spillover better within Red Hat projects, and a team's own model was never clearly better than one trained on other teams.
+Scrum teams want early warning that a sprint will leave committed work unfinished, but a Jira export records how a sprint finished, not what the team saw on day one. From the change log we rebuild the committed issues, their story points and their resolution state as recorded at each prediction time, and compare earlier feature families with four new planning-time features (carried-in, unestimated and re-estimated shares, median issue age). The method was developed on \NNonempty{} sprints from \NProj{} TAWOS projects and evaluated on \RHNonempty{} from \RHProj{} Red Hat projects. In the primary analysis every model is trained only on sprints finished before each test sprint, and twelve main comparisons are Holm-adjusted. Four survive the adjustment in both cohorts, all for serious spillover (at least 30\% of committed issues unresolved): the new features add 0.041 AUC on TAWOS and 0.083 on Red Hat at planning time; with team history they beat committed scope by 0.127 and 0.085; and during a sprint our full set beats the iteration counts of earlier work by 0.056 to 0.086. On Red Hat all four also hold within projects. Plain-spillover gains do not survive on Red Hat. Given the same planning context, progress counts beat burndown indicators on TAWOS only, and the indicators add no clear gain to them. A model trained on TAWOS ranks serious spillover better within Red Hat projects, and a team's own model was never clearly better than one trained on other teams.
 \end{abstract}
 
 \begin{keywords}
@@ -2238,7 +2246,7 @@ We ask five research questions, all about spillover and serious spillover:
 \item \textbf{RQ5.} Can a model trained on one organisation's teams rank another organisation's sprints?
 \end{itemize}
 
-This paper makes three contributions. (1) A benchmark with a development cohort and an external cohort (Sections~\ref{sec:redhat} and \ref{sec:results}). Committed scope, team history, four new planning-time features, in-sprint progress counts, burndown-shape features after P\'erez Castillo et al.\ \cite{perez2024} and the iteration counts of Choetkiertikul et al.\ \cite{choet2018} are compared under one leakage-controlled protocol on \NProj{} TAWOS projects, where the code and every analysis choice were developed, and tested on \RHProj{} Red Hat projects with the same code and settings. We rest a claim on a comparison only if it survives a multiplicity adjustment on Red Hat. Three findings hold in both sources. During a sprint, burndown-shape indicators add no clear gain to simple progress counts. Team history tells teams apart but shows no clear gain in ranking one team's own sprints. And a model can be borrowed: a model trained on TAWOS ranks serious spillover better within Red Hat projects because of the new features, not team history, and a team's own model was never clearly better than one trained on other teams. We know of no earlier test of cross-source training for tabular sprint features. (2) Four planning-time features of the committed issues (Section~\ref{sec:protocol}): the carried-in share, the median issue age, and the unestimated and re-estimated shares. Earlier sprint-outcome models used iteration counts, issue metadata and team history \cite{choet2018,kula2021}, and story-point changes have been studied for single issues \cite{pasuksmit2022}, but to our knowledge none of these four has been used to predict sprint outcomes. They add to committed scope and team history for serious spillover in both cohorts, within projects too; for plain spillover they add on TAWOS only. (3) A stricter evaluation (Sections~\ref{sec:protocol} and \ref{sec:within}). The issue state behind every feature and label is rebuilt as of the prediction time, resolution state included; every model is trained only on sprints finished before each test sprint; and every comparison is scored within projects as well as pooled. A formal setting (Section~\ref{sec:theory}) explains the main patterns, and two data-quality checks bound what the labels measure.
+This paper makes three contributions. (1) A benchmark with a development cohort and an external cohort (Sections~\ref{sec:redhat} and \ref{sec:results}). Committed scope, team history, four new planning-time features, in-sprint progress counts, burndown-shape features after P\'erez Castillo et al.\ \cite{perez2024} and the iteration counts of Choetkiertikul et al.\ \cite{choet2018} are compared under one leakage-controlled protocol on \NProj{} TAWOS projects, where the code and every analysis choice were developed, and tested on \RHProj{} Red Hat projects with the same code and settings. We rest a claim on a comparison only if it survives a multiplicity adjustment on Red Hat. Three findings hold in both sources. During a sprint, burndown-shape indicators add no clear gain to simple progress counts. Team history tells teams apart but shows no clear gain in ranking one team's own sprints. And a model can be borrowed: a model trained on TAWOS ranks serious spillover better within Red Hat projects because of the new features, not team history, and a team's own model was never clearly better than one trained on other teams. We know of no earlier test of cross-source training for tabular sprint features. (2) Four planning-time features of the committed issues (Section~\ref{sec:protocol}): the carried-in share, the median issue age, and the unestimated and re-estimated shares. Earlier sprint-outcome models used iteration counts, issue metadata and team history \cite{choet2018,kula2021}, and story-point changes have been studied for single issues \cite{pasuksmit2022}, but to our knowledge none of these four has been used to predict sprint outcomes. They add to committed scope and team history for serious spillover in both cohorts, within projects too; for plain spillover they add on TAWOS only. (3) A stricter evaluation (Sections~\ref{sec:protocol} and \ref{sec:within}). The issue state behind the features and labels of the main analyses is rebuilt as of the prediction time from the recorded histories, resolution state included; every model is trained only on sprints finished before each test sprint; and every comparison is scored within projects as well as pooled. A formal setting (Section~\ref{sec:theory}) explains the main patterns, and two data-quality checks bound what the labels measure.
 
 Claude \cite{claude}, a large language model, was used as a coding and writing assistant under the first author's instructions, in every section; the Acknowledgment gives the details and how the numbers are checked.
 
@@ -2315,7 +2323,7 @@ Suppose each committed issue of sprint $s$ is finished by the planned end indepe
 \end{align}
 Two predictions follow. By (\ref{eq:any}) the ``any'' label is driven by $n_s$ and saturates fast: at the cohort's median carry ratio, \CarryMedian, $q_s \approx \Qhat$ and a sprint of three issues already spills with probability \PSpillThree. The median nonempty sprint commits \MedianIssues{} issues, and \NonemptySpill\% of nonempty sprints spill. So committed scope should carry most of what can be known about plain spillover. By (\ref{eq:ratio}) a threshold label on $\rho_s$ is driven by $1 - q_s$, the team's completion rate, with $n_s$ entering only through the variance. Serious spillover should therefore depend on planning-time history and capacity rather than on scope, and the gap between scope-only and history-aware models should be larger for it than for plain spillover. Section~\ref{sec:results} tests both. The timing matters. We wrote this model after earlier work had found that committed scope ranks plain spillover about as well as learned models \cite{abusharkh2027}, so the first prediction explains a known result. The second was written after the development run on eight TAWOS projects and before the full TAWOS and Red Hat runs; the history of the earlier repository shows the dates. Only the second, and both on Red Hat, are tests. The first holds in both cohorts; the second holds on TAWOS and fails on Red Hat (Section~\ref{sec:results}).
 
-The model also gives a predictor with no learning at all. Estimate $q_s$ from the team's last finished sprints, which is admissible, and read the risk of either label off the binomial distribution. If this one-number-per-team model ranks sprints nearly as well as a learned model, then most of what the learned model does is estimate $q_s$.
+The model also gives a predictor with no learning at all. Estimate $q_s$ from the team's last finished sprints, which is admissible, and read the risk of either label off the binomial distribution. If this one-number-per-team model ranks sprints nearly as well as a learned model, it is a competitive baseline, and a learned model has to earn its place by more than ranking. Similar ranking does not show what the learned model computes.
 
 \subsubsection{When issues do not finish independently}
 \label{sec:overdisp}
@@ -2381,6 +2389,8 @@ For every sprint we replay the Sprint and Story Points fields and the resolution
 
 \emph{Reconstruction check.} No public record shows the board as it stood at each sprint start, so the replay cannot be compared with ground truth. It can be checked for consistency: replaying an issue's log forward must end in the values the export shows. For story points it does in \RecPointsAgree\% of the \RecPointsN{} issues with a story-point history. For the sprint field it does in \RecSprintAgree\% of the \RecSprintBoth{} issues where both the log and the export name a sprint of the cohort. Of the issues ever placed in a sprint, \RecHistoryPct\% have a sprint history; for the rest the replay has to take the exported sprint as the sprint at the start. We repeat the main comparisons on projects where at least 85\% of such issues have a history (Section~\ref{sec:robust}).
 
+\emph{Fallbacks.} Where the log holds no history for an input, the replay uses the exported value, which is the historical value only if the field never changed. Of the committed issue--sprint pairs, 6.2\% on TAWOS and 7.0\% on Red Hat have no sprint history, 29.3\% and 12.0\% carry an estimate with no recorded story-point change, and none on TAWOS and 0.3\% on Red Hat carry a resolution date with no resolution event. An unrecorded history can mean an unchanged field or an incomplete log, and the export cannot tell the two apart. On the test sprints where no committed issue needs any of the three fallbacks (333 of 734 on TAWOS, 583 of 1,536 on Red Hat) we score the main comparisons again (Section~\ref{sec:robust}).
+
 \subsection{Outcomes, Features and Protocol}
 \label{sec:protocol}
 
@@ -2390,7 +2400,7 @@ For every sprint we replay the Sprint and Story Points fields and the resolution
 
 \subsubsection{Feature sets}
 
-Table~\ref{tab:families} lists the sets. Four of them are nested (scope within strict within strict+new within ours), so part of the benchmark is an ablation of one feature set. The two prior families, worki and choet, are partial versions: they keep what a public export supports. All features are admissible in the sense of Section~\ref{sec:theory}.
+Table~\ref{tab:families} lists the sets. Four of them are nested (scope within strict within strict+new within ours), so part of the benchmark is an ablation of one feature set. The two prior families, worki and choet, are partial versions: they keep what a public export supports. All features are computed from the replayed state. They are admissible in the sense of Section~\ref{sec:theory} wherever the log records the history; where it does not, the replay falls back on exported values (Section~\ref{sec:setup}).
 
 \begin{table}[t]
 \centering
@@ -2407,6 +2417,7 @@ strict+new & strict and the four new features below. \\
 choet & Iteration counts of \cite{choet2018} that the export supports: duration, issues and points at start, added and removed since start, done and to do at the checkpoint. \\
 choet+ctx & choet and everything in strict+new, including the project. \\
 worki & Burndown-shape indicators R1 to R11 after \cite{perez2024}, on issue counts. \\
+ctx+worki & strict+new and R1 to R11: burndown shape with the planning context of ours. \\
 ours & strict+new and 13 progress counts: elapsed share, days left, done and remaining issues and points, burn gap, required and observed rate, added and removed ratios. \\
 ours+worki & ours and R1 to R11. \\
 \bottomrule
@@ -2567,7 +2578,7 @@ Serious spillover & 25\% & $-$0.005 [$-$0.011, $-$0.001] & +0.050 [+0.010, +0.11
 
 \begin{table*}[t]
 \centering
-\caption{RQ2 with the same planning context in both arms (gradient boosting, time-valid protocol, pooled). ctx: strict+new. Differences in AUC with unadjusted 95\% intervals over projects.}
+\caption{RQ2 with the same planning context in both arms (gradient boosting, time-valid protocol, pooled). ctx: strict+new. Differences in AUC with unadjusted 95\% intervals over projects from 2,000 resamples; Table~\ref{tab:answers} uses 10,000, so its interval ends can differ in the third decimal.}
 \label{tab:matched}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -2629,7 +2640,7 @@ The per-project split lets a model learn from sprints of other projects that sta
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{The comparisons of Table~\ref{tab:within} under the time-valid protocol: every model is trained only on sprints whose planned end and closure came before the quarter of the test sprint began. Differences in AUC with 95\% intervals over projects, on the test sprints that can be scored this way.}
+\caption{The comparisons of Table~\ref{tab:within} under the time-valid protocol: every model is trained only on sprints whose planned end and closure came before the quarter of the test sprint began. Differences in AUC with 95\% intervals over projects from 2,000 resamples (Table~\ref{tab:answers} uses 10,000), on the test sprints that can be scored this way.}
 \label{tab:timevalid}
 \setlength{\tabcolsep}{2.0pt}
 \begin{tabular}{@{}llcccc@{}}
@@ -2653,7 +2664,7 @@ Burndown added & Spillover, 50\% & $-$0.004 [$-$0.010, 0.000] & $-$0.007 [$-$0.0
 
 The two protocols agree on what we claim. When the models of the per-project split score the same test sprints, the same \NSplitT{} of the \NMain{} main comparisons hold on TAWOS, and on Red Hat the \NHolmSplitR{} that survive hold under both. Two plain-spillover comparisons on Red Hat differ: the RQ4 gain holds only under the time-valid protocol and the RQ3 gain at 50\% only under the per-project split, each with an interval that ends within 0.006 of zero. At planning time the new features add \TvvdTNewSp{} \TvvcTNewSp{} for spillover on TAWOS (\TvvwTNewSp{} \TvvxTNewSp{} within projects) and \TvvdRNewSs{} \TvvcRNewSs{} for serious spillover on Red Hat (\TvvwRNewSs{} \TvvxRNewSs{} within). History alone shows no clear within-project gain for serious spillover (\TvvwTStrSs{} \TvvxTStrSs{} on TAWOS, \TvvwRStrSs{} \TvvxRStrSs{} on Red Hat). For plain spillover on Red Hat the gain of the new features is \TvvdRNewSp{} \TvvcRNewSp{} (\TvpdRNewSp{} \TvpcRNewSp{} under the per-project split), so we do not claim it.
 
-\emph{Organisations.} The \NProj{} TAWOS projects come from \TvOrgT{} organisations, and Red Hat is one, so projects are not independent draws. Resampling organisations instead of projects gives an interval of \TvoTNewSp{} for the TAWOS spillover gain; on Red Hat no such interval can be formed, and its project-level intervals describe that one organisation.
+\emph{Organisations.} The \NProj{} TAWOS projects come from \TvOrgT{} organisations, and Red Hat is one, so projects are not independent draws. Resampling organisations instead of projects gives an interval of \TvoTNewSp{} for the TAWOS spillover gain of the new features and \TvoTNewSs{} for their serious-spillover gain; on Red Hat no such interval can be formed, and its project-level intervals describe that one organisation.
 
 \subsection{Transfer and cold start}
 \label{sec:external}
@@ -2683,11 +2694,15 @@ A follow-up asks how long a team should borrow. All sprints of each source were 
 \subsection{Further checks}
 \label{sec:robust}
 
+The text and further-feature checks below use the rebuilt labels and planning features, but their issue-level inputs (issue text, issue context, the people behind the issues) were aggregated over committed sets formed with the export's last resolution date, which differ from the replayed ones in 4.5\% of sprints. They are exploratory, they may carry that hindsight, and no claim rests on them.
+
 \emph{Text.} Because issue text helped Sprint2Vec \cite{sprint2vec}, we added a simple text baseline on TAWOS (the Red Hat pull kept no text). Titles and descriptions of committed issues, as they stood at the sprint start (\TxReplayed\% changed at some point), became TF-IDF weights reduced to 50 components and averaged over the sprint, fitted only on the training sprints of each time-valid step. Text adds nothing to strict+new: \TxAddDSp{} \TxAddCSp{} for spillover and \TxAddDSs{} \TxAddCSs{} for serious spillover. Beside it the four features still add for spillover (\TxKeepDSp{} \TxKeepCSp{}, and \TxKeepWSp{} \TxKeepXSp{} within projects). A supervised variant, which scores each issue's risk of staying unfinished from its text, adds nothing clear either (\TrAddDSp{} \TrAddCSp{} for spillover), and beside it the four features keep their gain (\TrKeepDSp{} \TrKeepCSp{} for spillover, \TrKeepDSs{} \TrKeepCSs{} for serious spillover). Neither variant is Sprint2Vec's learned representation. Because the Red Hat pull kept no text, whether the Red Hat serious-spillover gain of the four features holds beside a text score is untested.
 
 \emph{More features.} Three further rounds of planning-time features, each with a success rule fixed before it was run (a gain had to hold pooled and within projects, in both sources), tried calendar features, the depth and haste of the committed issues, an issue-level model, twelve further ideas and, on TAWOS, five features of the people behind the committed issues. None met its rule. The supplementary material reports them.
 
-\emph{Robustness.} The main planning-time comparisons were repeated with a tuned model, a single calendar cut-off, without the two projects whose sprints mostly finish nothing, before the measurability check, on the projects with good sprint-history coverage and on sprints with no story-point fallback (supplementary material). In every one strict+new keeps a clear gain over scope for serious spillover. The new features keep a clear spillover gain on TAWOS in all but two, the projects with good sprint-history coverage and the sprints with no story-point fallback, where the interval includes zero. The paired tests across projects, a weaker test, point the same way: on TAWOS spillover \PtUpTSp{} of \PtNTSp{} projects improve and \PtDnTSp{} get worse (paired $t$-test $p = \PtTTSp$, Wilcoxon $p = \PtWTSp$), and on Red Hat serious spillover \PtUpRSs{} of \PtNRSs{} improve ($p = \PtTRSs$ and \PtWRSs); the supplementary material gives them with their Holm adjustment. The gain is not uniform across projects. With logistic regression and a random forest the TAWOS picture is the same: all three learners give the new features a clear gain for serious spillover (\LnLRSs{}, \LnRFSs{} and \LnGBSs{} for gradient boosting).
+\emph{Recorded histories only.} On the test sprints where no committed issue needs a fallback (Section~\ref{sec:setup}), all \NfSurvHoldR{} comparisons that survive on Red Hat still hold (+0.067 for the new features, +0.078 and +0.071 against the choet counts, +0.068 against scope; 583 sprints), and on TAWOS \NfSurvHoldT{} of the \NfSurvT{} survivors do (330 sprints). The TAWOS serious-spillover gain of the new features is +0.031 [$-$0.005, +0.065] on this subset, no longer clear on less than half the sprints. Restricting to these sprints changes the population, so this bounds the role of the fallbacks and does not remove it (supplementary material).
+
+\emph{Robustness.} The main planning-time comparisons were repeated with a tuned model, a single calendar cut-off, without the two projects whose sprints mostly finish nothing, before the measurability check, on the projects with good sprint-history coverage and on sprints with no story-point fallback (supplementary material). In every one strict+new keeps a clear gain over scope for serious spillover. The new features keep a clear spillover gain on TAWOS in all but two, the projects with good sprint-history coverage and the sprints with no story-point fallback, where the interval includes zero. The paired tests across projects, a weaker test, point the same way for serious spillover: on TAWOS 19 of 23 projects improve (paired $t$-test $p = 0.001$, Wilcoxon $p = 0.001$, both below 0.01 after a Holm adjustment over the six tests), and on Red Hat \PtUpRSs{} of \PtNRSs{} improve ($p = \PtTRSs$ and \PtWRSs, 0.064 and 0.069 after adjustment). For spillover on TAWOS \PtUpTSp{} of \PtNTSp{} improve and \PtDnTSp{} get worse ($p = \PtTTSp$ and \PtWTSp). The gain is not uniform across projects. With logistic regression and a random forest the TAWOS picture is the same: all three learners give the new features a clear gain for serious spillover (\LnLRSs{}, \LnRFSs{} and \LnGBSs{} for gradient boosting).
 
 
 \section{Discussion}
@@ -2718,7 +2733,7 @@ A threshold fitted on one group of teams encodes that group's prevalence and is 
 
 \section{Conclusion}
 
-Four cheap features of the committed issues, which earlier sprint-outcome studies did not use, improve planning-time ranking of serious spillover in both cohorts, within projects too, and when a model trained on TAWOS is used on Red Hat. For plain spillover they help on TAWOS only. These results come from frames in which the committed issues, their story points and their resolution state are all rebuilt as of each prediction time, from models trained only on sprints that had finished before the test sprint, and from twelve comparisons adjusted for multiplicity; four survive in both cohorts, all for serious spillover. During a sprint, what the tracker shows adds to planning context. Progress counts and burndown-shape features describe it about equally well on Red Hat, the counts somewhat better on TAWOS, and the shape features give no clear gain on top of the counts. Team history tells teams apart but shows no clear gain in ranking one team's own sprints, and a binomial model with one completion rate per team explains why. A team need not fit its own model: one fitted on other teams, even another organisation's, was never clearly worse. The borrowed model still reads the team's own last three sprints as inputs, so this is not a test of a team with no history at all. The gains are modest, the outcome is what the tracker records as unresolved and not a team's own judgement of a sprint, and both cohorts are public Jira projects. Because most AUCs in this literature are pooled over projects, results like ours should be reported within projects too, and on more than one source. The obvious next step is to ask teams whether the sprints these models flag are the ones they would have wanted to hear about.
+Four cheap features of the committed issues, which earlier sprint-outcome studies did not use, improve planning-time ranking of serious spillover in both cohorts, within projects too, and when a model trained on TAWOS is used on Red Hat. For plain spillover they help on TAWOS only. These results come from frames in which the committed issues, their story points and their resolution state are all rebuilt as of each prediction time, from models trained only on sprints that had finished before the test sprint, and from twelve comparisons adjusted for multiplicity; four survive in both cohorts, all for serious spillover. During a sprint, what the tracker shows adds to planning context. Progress counts and burndown-shape features describe it about equally well on Red Hat, the counts somewhat better on TAWOS, and the shape features give no clear gain on top of the counts. Team history tells teams apart but shows no clear gain in ranking one team's own sprints, and a binomial model with one completion rate per team explains why. A team's own model never ranked its sprints clearly better than one fitted on other teams (own minus borrowed, $-$0.091 to +0.015 AUC over all scored sprints); we did not test equivalence. The borrowed model still reads the team's own last three sprints as inputs, so this is not a test of a team with no history at all. The gains are modest, the outcome is what the tracker records as unresolved and not a team's own judgement of a sprint, and both cohorts are public Jira projects. Because most AUCs in this literature are pooled over projects, results like ours should be reported within projects too, and on more than one source. The obvious next step is to ask teams whether the sprints these models flag are the ones they would have wanted to hear about.
 
 \section*{Data Availability}
 
