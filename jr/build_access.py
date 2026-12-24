@@ -55,15 +55,15 @@ FRONT = r"""\begin{document}
 
 \title{What Predicts Sprint Spillover Without Hindsight? A Two-Source Benchmark of Feature Families on Public Jira Data}
 
-\author{\uppercase{Hani AbuSharkh}\authorrefmark{1,2} and \uppercase{Salah Bouktif}\authorrefmark{2}}
+\author{\uppercase{Hani AbuSharkh}\authorrefmark{1,2}}
 
 \address[1]{Higher Colleges of Technology, Al Ain, United Arab Emirates (e-mail: habusharkh@hct.ac.ae)}
 \address[2]{United Arab Emirates University, Al Ain, United Arab Emirates}
 \tfootnote{This work was supported by the Higher Colleges of Technology, United Arab Emirates.}
 
 \markboth
-{AbuSharkh and Bouktif: What Predicts Sprint Spillover Without Hindsight?}
-{AbuSharkh and Bouktif: What Predicts Sprint Spillover Without Hindsight?}
+{AbuSharkh: What Predicts Sprint Spillover Without Hindsight?}
+{AbuSharkh: What Predicts Sprint Spillover Without Hindsight?}
 
 \corresp{Corresponding author: Hani AbuSharkh (e-mail: habusharkh@hct.ac.ae).}
 
@@ -73,12 +73,12 @@ ACK = r"""\section*{Acknowledgment}
 %% IEEE requires the AI system, the sections that use AI-generated content and the level of use to be
 %% stated here. This paragraph describes how the work was actually done in the Claude project. Keep it
 %% accurate: if you rewrite sections yourself or review the code, change the wording to match.
-The sprint-start reconstruction code reused here was written for \cite{abusharkh2027}. The first author set the research question, approved the study
+The sprint-start reconstruction code reused here was written for \cite{abusharkh2027}. The author set the research question, approved the study
 design and every change to it, directed each analysis and checked all statements, numbers and references.
 Claude (Anthropic) \cite{claude}, a large language model, was used as an assistant that followed his
 instructions: it wrote and ran analysis code for Sections III-B, III-C and IV and the supplementary material, and
 helped draft and edit the text of all sections. Every number in the text and tables is written by scripts from the result files, and an
-automated test compares each verbal claim with those files; all are in the public repository. The authors reviewed the manuscript and take full
+automated test compares each verbal claim with those files; all are in the public repository. The author reviewed the manuscript and takes full
 responsibility for the content.
 %% After you rewrite the Introduction and Discussion yourself, add: "The author wrote the Introduction
 %% and Discussion."
@@ -104,20 +104,6 @@ learning for software project management.
 
 %% Drafted 29 Nov 2026 from each author's public UAEU or IEEE profile and titles given by Hani;
 %% each author must check and approve their own text. Photos supplied by Hani.
-\vspace{-1.5\baselineskip}%% closes part of the class's gap before a biography so the three fit on one page
-\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{salah_bouktif.jpg}}]{Salah Bouktif}
-received the engineering degree in computer science in 1994 and the master's degree in industrial
-computing in 1996 from the University of Tunis, Tunisia, and the Ph.D. degree in computer science from
-the University of Montreal, Canada, in 2005. He was a Postdoctoral Scholar at Polytechnique Montr\'eal,
-Canada, from 2005 to 2007. He joined the College of Information Technology, United Arab Emirates
-University, Al Ain, in 2007, where he is a Professor of software engineering and coordinates
-the M.Sc. program in software engineering. Before his doctoral studies, he worked as a senior software
-engineer and project manager at the Tunisian national railway company (SNCFT). His research interests
-include search-based software engineering, software quality and testing, machine learning and data
-mining.
-\end{IEEEbiography}
-
-
 \vspace{0pt plus 1filll}%% IEEEtran puts stretchable space (plus 1fil) before each biography; this stronger glue takes it, so the last biographies are not spread down the page
 
 \EOD
@@ -154,7 +140,7 @@ SUP_FRONT = r"""\begin{document}
 \medskip
 {\large What Predicts Sprint Spillover Without Hindsight? A Two-Source Benchmark of Feature Families on Public Jira Data\par}
 \medskip
-Hani AbuSharkh and Salah Bouktif
+Hani AbuSharkh
 \end{center}
 
 \noindent This file gives the formal results behind the paper's methodology section, the results for three further labels (late closure, seriously late, and scope churn) with a wider family of 22 comparisons under the per-project split, the decision analysis, model aging, the outside projects, the comparison of the export's resolution rule with the replayed resolution state, the single-feature table, robustness and calibration, and the three exploratory rounds of planning-time features, the paired tests and the three-learner table. Feature sets, outcomes, and intervals are as defined in the paper. As in the paper, Claude (Anthropic), a large language model, was used as a coding and writing assistant under the first author's instructions.

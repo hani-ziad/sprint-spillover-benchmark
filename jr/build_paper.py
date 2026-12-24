@@ -94,10 +94,9 @@ PRE = r"""% Journal draft (spillover paper), assembled by jr/build_paper.py from
 
 \title{What Predicts Sprint Spillover Without Hindsight? A Two-Source Benchmark of Feature Families on Public Jira Data}
 
-% Authors (14 Dec 2026): Hani AbuSharkh, Salah Bouktif.
-\author{Hani~AbuSharkh and Salah~Bouktif%
-\thanks{H. AbuSharkh is with the Higher Colleges of Technology, Al Ain, UAE, and also with United Arab Emirates University, Al Ain, UAE (e-mail: habusharkh@hct.ac.ae).}%
-\thanks{S. Bouktif is with United Arab Emirates University, Al Ain, UAE.}}
+% Author (24 Dec 2026): Hani AbuSharkh (S. Bouktif asked to come off the paper).
+\author{Hani~AbuSharkh%
+\thanks{H. AbuSharkh is with the Higher Colleges of Technology, Al Ain, UAE, and also with United Arab Emirates University, Al Ain, UAE (e-mail: habusharkh@hct.ac.ae).}}
 
 \maketitle
 
