@@ -68,7 +68,7 @@ GENAI = r"""
 \subsection{Use of Generative AI}
 \label{sec:genai}
 
-Claude (Anthropic) \cite{claude}, a large language model, was used as a coding and writing assistant under the author's instructions. It wrote and ran analysis code for Sections~\ref{sec:setup}, \ref{sec:protocol} and \ref{sec:results} and for the supplementary material, and it helped draft and edit the text of all sections. The author set the research question, approved the study design and every change to it, directed each analysis, and checked all statements, numbers, and references. Every number in the text and tables is written by scripts from the result files, and an automated test compares each verbal claim with those files; the scripts, the result files, and the test are in the public repository.
+The author set the research question, decided the study design, directed each analysis, and checked all statements, numbers, and references. Claude (Anthropic) \cite{claude}, a large language model, was used under the author's instructions to write and run analysis code and to help draft and edit the text. Every number in the text and tables is written by scripts from the result files, and an automated test compares each verbal claim with those files; both are in the public repository.
 
 """
 
@@ -85,7 +85,7 @@ BACK = r"""
 
 \dataavailability{DATA}
 
-\acknowledgments{The sprint-start reconstruction code reused here was written for \cite{abusharkh2027}. During the preparation of this manuscript, the author used Claude (Anthropic) \cite{claude} to write and run analysis code and to help draft and edit the text of all sections, as described in Section~\ref{sec:genai}. The author has reviewed and edited the output and takes full responsibility for the content of this publication.}
+\acknowledgments{The sprint-start reconstruction code reused here was written for \cite{abusharkh2027}. During the preparation of this manuscript, the author used Claude (Anthropic) as described in Section~\ref{sec:genai}. The author has reviewed and edited the output and takes full responsibility for the content of this publication.}
 
 \conflictsofinterest{The author declares no conflicts of interest.}
 
