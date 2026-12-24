@@ -81,6 +81,7 @@ python -m jr.binomial confirm     # the same on the confirmation set
 python -m jr.decision_fixed       # cross-stage break-even under a fixed warning cost (supplement S3), about 2 minutes
 python -m jr.fallbacks            # how often the replay falls back on an exported value (both cohorts)
 python -m jr.timevalid_nofallback # the twelve main comparisons on fallback-free test sprints (both cohorts)
+python -m jr.timevalid_learners   # the twelve main comparisons with logistic regression and a random forest (both cohorts)
 python -m jr.robust               # tuned model, calendar cut, warning budgets, net benefit, about 40 minutes
 python -m jr.validate             # reconstruction consistency check and sprint-history coverage
 python -m jr.robust history       # main comparisons on projects with good sprint-history coverage
@@ -133,3 +134,5 @@ Then compile `paper/main.tex` (pdflatex twice). Edit `paper/main_body.tex`, not 
 Install with `pip install -r requirements.txt` (pinned to the versions of our run, Python 3.13). Seed 42.
 
 A full step-by-step rebuild manual and an animated explainer of the paper are in `guide/`.
+
+The MDPI (Information) version of the paper is built by `python -m jr.build_mdpi` into `paper/mdpi/`; it compiles in an Overleaf project made from the MDPI Article Template.
