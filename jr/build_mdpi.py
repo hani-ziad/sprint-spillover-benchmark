@@ -127,6 +127,8 @@ def main():
     body = re.sub(r"\\tabinput\{([^}]*)\}", lambda m: inline(m.group(1)), body)
     body = re.sub(r"\\IEEEPARstart\{(\w)\}\{(\w*)\}", r"\1\2", body)
     body = body.replace(r"\section{Methodology}", r"\section{Materials and Methods}")
+    for env in ("definition", "proposition"):  # the MDPI class names these environments with a capital
+        body = body.replace("{%s}" % env, "{%s}" % env.capitalize())
     body = body.replace(r"\section{Conclusion}", r"\section{Conclusions}")
     assert body.count(r"\section{Results}") == 1
     body = body.replace(r"\section{Results}", GENAI.lstrip("\n") + r"\section{Results}")

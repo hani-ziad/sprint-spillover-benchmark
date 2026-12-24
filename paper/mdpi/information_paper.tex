@@ -98,17 +98,17 @@ spillover is $y^{\mathrm{sp}}_s = \mathbf{1}[\rho_s > 0]$ and serious spillover 
 
 \subsubsection{Admissible features}
 
-\begin{definition}[Admissible feature]
+\begin{Definition}[Admissible feature]
 A feature $x(s, t)$ for sprint $s$ at prediction time $t$ is admissible if it is a function of $\mathcal{F}_t$ alone, that is, of $\mathcal{E}_{\le t}$ and the sprint calendar.
-\end{definition}
+\end{Definition}
 
 Two common practices break this rule. First, a history feature that summarizes an earlier sprint $u$ of the same project is admissible at $a_s$ only if $u$'s outcome was known by then, $\max(b_u, c_u) \le a_s$, where $c_u$ is the time the sprint was closed. A ``previous sprint'' picked by start date alone breaks this whenever sprints overlap, which happens for 57\% of the sprints in our cohort. Second, a field read from the static export is $\mathcal{F}_\infty$-measurable, not $\mathcal{F}_{a_s}$-measurable. Wherever the log records no change for a field, the replay has to fall back on a value that may postdate planning. We record the share of committed issues affected, $\phi_s$, and repeat the main comparisons on sprints with $\phi_s = 0$. Issue type, priority, and assignee are left out altogether, because the export only holds their final values.
 
 The outcomes need a rule of their own. The carry ratio uses each committed issue's resolution state. The log records a resolution event when the issue is resolved, but a tracker can also move an issue into a closed state without recording a resolution time.
 
-\begin{definition}[Measurable outcome]
+\begin{Definition}[Measurable outcome]
 An outcome of sprint $s$ that depends on $\{r_i : i \in C_s\}$ is measurable if, for every $i \in C_s$, either $r_i$ is recorded or the issue is in an open state at the time of export.
-\end{definition}
+\end{Definition}
 
 An issue that is closed but has no $r_i$ was finished at an unknown time. Counting it as never finished, which is what a rule that reads only $r_i$ does, makes $\rho_s$ too large and turns a recording habit into spillover. We check this per project (Section~\ref{sec:setup}).
 
