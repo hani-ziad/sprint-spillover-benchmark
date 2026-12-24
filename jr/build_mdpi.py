@@ -77,7 +77,7 @@ BACK = r"""
 
 \supplementary{The following supporting information is submitted with the manuscript: Supplementary Material (PDF) with the formal results and their proofs, the results for three further labels, the decision analysis, model aging, the outside projects, the comparison of the export's resolution rule with the replayed state, the single-feature table, robustness and calibration, the exploratory feature rounds, the paired tests, and the three-learner table.}
 
-\funding{This work was supported by the Higher Colleges of Technology, United Arab Emirates.}
+\funding{This research received no external funding. The APC was funded by the Higher Colleges of Technology, United Arab Emirates.}
 
 \institutionalreview{Not applicable.}
 
