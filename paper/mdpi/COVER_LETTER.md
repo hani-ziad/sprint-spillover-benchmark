@@ -9,7 +9,7 @@ To the Editor-in-Chief, Information (MDPI)
 
 Dear Editor,
 
-I am submitting the manuscript "What Predicts Sprint Spillover Without Hindsight? A Two-Source Benchmark of Feature Families on Public Jira Data" for consideration as an Article in Information.
+On behalf of my co-authors, Aisha Saif Hamdan Hamood Alderei and Salama Rashed Nasser Saeed Alshamsi (Higher Colleges of Technology), I am submitting the manuscript "What Predicts Sprint Spillover Without Hindsight? A Two-Source Benchmark of Feature Families on Public Jira Data" for consideration as an Article in Information.
 
 Scrum teams want early warning that a sprint will leave committed work unfinished. Published models for this are hard to compare, because each uses its own features, labels, data, and protocol, and because a Jira export shows how a sprint ended, not what the team could see at the time. The manuscript replays the change log to rebuild what was known at each prediction time, and compares earlier feature families with four new planning-time features under one protocol, on 2,406 sprints from 26 TAWOS projects and 5,091 sprints from 17 Red Hat projects.
 
@@ -17,7 +17,7 @@ The main findings are these. The four new features improve the ranking of seriou
 
 Two points I would like to state openly:
 
-1. Related work by the author. A conference paper, "Predicting sprint outcomes from reconstructed Jira state: Count baselines and a leakage audit" (H. AbuSharkh, S. Bouktif, A. S. H. H. Alderei, and S. R. N. S. Alshamsi), is under review at IEEE CCECE 2027 and is cited in the manuscript. It is uploaded with this submission as a file for the editor and reviewers, so that the overlap can be judged directly. The two papers differ as follows.
+1. Related work by the authors. A conference paper, "Predicting sprint outcomes from reconstructed Jira state: Count baselines and a leakage audit" (H. AbuSharkh, S. Bouktif, A. S. H. H. Alderei, and S. R. N. S. Alshamsi), is under review at IEEE CCECE 2027 and is cited in the manuscript. It is uploaded with this submission as a file for the editor and reviewers, so that the overlap can be judged directly. The two papers differ as follows.
 
 | | Conference paper (under review) | This manuscript |
 |---|---|---|
@@ -32,9 +32,9 @@ The spillover label appears in both papers. The conference paper finds that coun
 
 2. Data and code. The code, the reconstructed data, and every result file are public at https://github.com/hani-ziad/sprint-spillover-benchmark.
 
-The manuscript is not under consideration by another journal. A Supplementary Material file is submitted with it. I have no conflicts of interest.
+The manuscript is not under consideration by another journal. A Supplementary Material file is submitted with it. The authors have no conflicts of interest, and all have read and approved the manuscript.
 
 Thank you for considering this work.
 
 Yours sincerely,  
-Hani AbuSharkh
+Hani AbuSharkh (corresponding author)
