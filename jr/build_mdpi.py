@@ -68,7 +68,7 @@ GENAI = r"""
 \subsection{Use of Generative AI}
 \label{sec:genai}
 
-H.A. set the research question, decided the study design, directed each analysis, and checked all statements, numbers, and references. Claude (Anthropic) \cite{claude}, a large language model, was used under H.A.'s instructions to write and run analysis code and to help draft and edit the text. Every number in the text and tables is written by scripts from the result files, and an automated test compares each verbal claim with those files; both are in the public repository.
+Claude (Anthropic) \cite{claude}, a large language model, was used under the direction of H.A. to write and run analysis code and to help draft and edit the text. H.A. set the research question and the study design and checked all statements, numbers, and references.
 
 """
 
@@ -85,7 +85,7 @@ BACK = r"""
 
 \informedconsent{Not applicable.}
 
-\dataavailability{DATA}
+\dataavailability{DATA Every number in the text and tables is written by scripts from the result files, and an automated test compares each verbal claim with those files.}
 
 \acknowledgments{The sprint-start reconstruction code reused here was written for \cite{abusharkh2027}. During the preparation of this manuscript, the authors used Claude (Anthropic) as described in Section~\ref{sec:genai}. The authors have reviewed and edited the output and take full responsibility for the content of this publication.}
 
