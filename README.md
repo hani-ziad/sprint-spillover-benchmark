@@ -83,6 +83,7 @@ python -m jr.fallbacks            # how often the replay falls back on an export
 python -m jr.timevalid_nofallback # the twelve main comparisons on fallback-free test sprints (both cohorts)
 python -m jr.timevalid_learners   # the twelve main comparisons with logistic regression and a random forest (both cohorts)
 python -m jr.timevalid_balanced   # RQ1 and RQ4 at other thresholds of the carry ratio (20%, 50%, median); add 'base' for the 30% positive rate
+python -m jr.timevalid_extra noest   # RQ1 without the two story-point features; 'median' for RQ2 and RQ3 on the median label
 python -m jr.tv_tables            # main-text tables under the time-valid protocol and the threshold table
 python -m jr.robust               # tuned model, calendar cut, warning budgets, net benefit, about 40 minutes
 python -m jr.validate             # reconstruction consistency check and sprint-history coverage

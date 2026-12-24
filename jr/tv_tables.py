@@ -135,6 +135,24 @@ def thresholds():
     print(open(T / "tv_thresholds.tex").read())
 
 
+def extra():
+    """tvextranums.tex: the median-label in-sprint comparisons and RQ1 without the story-point features
+    (results/<cohort>/tv_median.csv and tv_noest.csv from jr/timevalid_extra.py)."""
+    m = {}
+    for c, folder in COH:
+        md = pd.read_csv(ROOT / "results" / folder / "tv_median.csv")
+        for _, r in md.iterrows():
+            k = f"Tm{c}{'Two' if r.rq == 'RQ2' else 'Three'}{'A' if r.checkpoint == 0.25 else 'B'}"
+            m[k + "d"], m[k + "c"] = d(r.delta), ci(r.lo, r.hi)
+        ne = pd.read_csv(ROOT / "results" / folder / "tv_noest.csv")
+        for _, r in ne.iterrows():
+            k = f"Tn{c}{'Two' if r.comparison.startswith('strict+2') else 'Est'}{'Ss' if r.outcome == 'serious_spillover' else 'Sp'}"
+            m[k + "d"], m[k + "c"] = d(r.delta), ci(r.lo, r.hi)
+    (T / "tvextranums.tex").write_text("".join(f"\\newcommand{{\\{k}}}{{{v}}}\n" for k, v in m.items()))
+    print("wrote tvextranums.tex", len(m), "macros")
+
+
 if __name__ == "__main__":
     main()
     thresholds()
+    extra()

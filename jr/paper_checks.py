@@ -284,6 +284,17 @@ check("The gains do not shrink as the share of positive sprints falls",
       all(_pr[s_][0] > _pr[s_][1] > _pr[s_][2] for s_ in "TR")
       and all(tb[s_].loc[("serious_spillover_median", r), "delta"] >= tb[s_].loc[("serious_spillover_20", r), "delta"] for s_ in "TR" for r in ("RQ1", "RQ4")))
 
+# median label in-sprint and RQ1 without the story-point features (added 24 Dec 2026, jr/timevalid_extra.py)
+tm = {s_: pd.read_csv(jr.ROOT / "results" / d / "tv_median.csv").set_index(["rq", "checkpoint"]) for s_, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+tn = {s_: pd.read_csv(jr.ROOT / "results" / d / "tv_noest.csv").set_index(["outcome", "comparison"]) for s_, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+check("RQ3 clears zero at both checkpoints in both cohorts", all(tm[s_].loc[("RQ3", cp), "lo"] > 0 for s_ in "TR" for cp in (0.25, 0.5)))
+check(r"RQ2 clears zero at both checkpoints on TAWOS (\TmTTwoAd{} and \TmTTwoBd) and at 50\% on Red Hat (\TmRTwoBd{} \TmRTwoBc), but not at 25\% there",
+      all(tm["T"].loc[("RQ2", cp), "lo"] > 0 for cp in (0.25, 0.5)) and tm["R"].loc[("RQ2", 0.5), "lo"] > 0 and tm["R"].loc[("RQ2", 0.25), "lo"] <= 0)
+check("which is not a clear gain in either cohort", all(tn[s_].loc[("serious_spillover", "strict+new - strict+2"), "lo"] <= 0 for s_ in "TR"))
+check("the Red Hat gain comes from the two features that need no estimates", tn["R"].loc[("serious_spillover", "strict+2 - strict"), "lo"] > 0)
+check("The gain comes from the first two; the two shares built on story points add no clear gain beyond them",
+      all(tn[s_].loc[("serious_spillover", "strict+2 - strict"), "lo"] > 0 for s_ in "TR"))
+
 # balanced label and single features (added 29 Nov 2026, after the third-party review)
 check(r"the new features add \dPTNewSm{} \cPTNewSm",
       P("serious_spillover_median", "strict+new - strict", col="ci_low") > 0)
