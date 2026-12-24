@@ -779,5 +779,13 @@ drawMeas();drawRates();initProp1();drawThresh();drawBinom();drawVar();drawForest
 <p>After an outside review, the paper now shows that the main results do not depend on the learning method: the same comparisons run with logistic regression and a random forest give the same picture (new table in the Appendix). With those two methods the new features also help serious spillover on TAWOS, which gradient boosting alone did not show clearly.</p>
 <p>The paper also cites Claude where it is used, as IEEE asks, and explains that every number is written by scripts from the result files and checked automatically.</p>
 </section>
+<section style="max-width:760px;margin:24px auto;padding:12px 16px;border-left:4px solid #888">
+<h3>Update, 24 Dec 2026 (evening)</h3>
+<p>A second outside review asked for four things, and all four are now in the paper.</p>
+<p><b>The main tables match the main method.</b> The paper's claims rest on the strict "train only on the past" test, but several tables still showed the older split. The main tables now show the strict test in both data sources; the older split moved to the supplement.</p>
+<p><b>The 30% line is not special.</b> "Serious spillover" means at least 30% of the planned issues were left unfinished. We repeated the two planning-time questions with the line at 20%, at 50%, and at the typical (median) level. The answer about beating scope alone held in every case in both sources. The answer about the new features held in seven of eight cases; the one miss is Red Hat at 20%, where 93% of sprints count as serious, so there is little left to tell apart.</p>
+<p><b>Limits are stated.</b> The paper now says that the Red Hat projects were picked because they use story points (which helps two of the new features), that the uncertainty ranges are a little too narrow because the models are not retrained in each resample, and that all feature sets use one fixed model setting.</p>
+<p><b>The related conference paper is shown openly.</b> The cover letter has a side-by-side table of the two papers, and the conference paper goes to the editor with the submission.</p>
+</section>
 </body>
 </html>
