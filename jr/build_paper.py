@@ -120,6 +120,9 @@ def main():
             k = k.strip()
             if k not in order:
                 order.append(k)
+    for k in ("claude",):  # cited in the acknowledgment / generative-AI statement that the venue builders add
+        if k not in order:
+            order.append(k)
     missing = [k for k in order if k not in BIB]
     assert not missing, missing
     bib = ("\n\\begin{thebibliography}{99}\n\n" + "\n\n".join(f"\\bibitem{{{k}}} {fmt(BIB[k])}" for k in order)

@@ -507,6 +507,12 @@ check("still have unadjusted intervals above zero (+0.067 for the new features, 
       and int(_nf["R"].n.max()) == 583 and int(_nf["T"].n.max()) == 330)
 check("The TAWOS serious-spillover gain of the new features is +0.031 [$-$0.005, +0.065] on this subset",
       [round(NF("T", "RQ1", "serious_spillover", col=c), 3) for c in ("delta", "lo", "hi")] == [0.031, -0.005, 0.065])
+# average precision for the sprints that do not spill (24 Dec 2026, after an outside review)
+_ap = pd.read_csv(jr.RESULTS / "planning_auc.csv")
+_ap = _ap[(_ap.model == "Gradient boosting") & (_ap.protocol == "time")].set_index(["outcome", "features"]).ap_negative
+check("strict+new scores 0.448 against 0.452 for strict on spillover, and 0.400 against 0.414 on serious spillover",
+      f"{_ap[('spillover','strict+new')]:.3f}" == "0.448" and f"{_ap[('spillover','strict')]:.3f}" == "0.452"
+      and f"{_ap[('serious_spillover','strict+new')]:.3f}" == "0.400" and f"{_ap[('serious_spillover','strict')]:.3f}" == "0.414")
 print(f"{n - len(fails)} of {n} checks pass")
 print("FAILS:", fails)
 

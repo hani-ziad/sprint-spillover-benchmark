@@ -143,7 +143,7 @@ SUP_FRONT = r"""\begin{document}
 Hani AbuSharkh
 \end{center}
 
-\noindent This file gives the formal results behind the paper's methodology section, the results for three further labels (late closure, seriously late, and scope churn) with a wider family of 22 comparisons under the per-project split, the decision analysis, model aging, the outside projects, the comparison of the export's resolution rule with the replayed resolution state, the single-feature table, robustness and calibration, and the three exploratory rounds of planning-time features, the paired tests and the three-learner table. Feature sets, outcomes, and intervals are as defined in the paper. As in the paper, Claude (Anthropic), a large language model, was used as a coding and writing assistant under the first author's instructions.
+\noindent This file gives the formal results behind the paper's methodology section, the results for three further labels (late closure, seriously late, and scope churn) with a wider family of 22 comparisons under the per-project split, the decision analysis, model aging, the outside projects, the comparison of the export's resolution rule with the replayed resolution state, the single-feature table, robustness and calibration, and the three exploratory rounds of planning-time features, the paired tests and the three-learner table. Feature sets, outcomes, and intervals are as defined in the paper. As in the paper, Claude (Anthropic), a large language model, was used as a coding and writing assistant under the author's instructions.
 
 """
 

@@ -17,7 +17,7 @@ where $A_0$ is the probability that a random positive outscores a random structu
 AUC is the probability that a random positive outscores a random negative, plus half the probability of a tie. Conditioning on which kind of negative is drawn gives (\ref{eq:aucmix}).
 \end{proof}
 
-The decomposition is elementary and holds exactly. Its use is that it puts a number on the inflation. To show its size we score spillover on all sprints, empty ones included, with the time split made over all sprints. Its test set has \NegAll{} negatives, and \NegStruct{} of them commit nothing, so $\pi_0 = \PiZero$. The model (strict+new, gradient boosting) has an AUC of \AucNonempty{} on the \TestFullNonempty{} nonempty sprints of this test set. The measured $A_0$ is \AZero, so (\ref{eq:aucmix}) gives \AucPred{} for the full population, which is the AUC observed there. The gap of \Inflation{} is entirely the empty sprints.
+The decomposition is elementary and holds exactly. Its use is that it puts a number on the inflation. To show its size we score spillover on all sprints, empty ones included, with the per-project split made over all sprints. Its test set has \NegAll{} negatives, and \NegStruct{} of them commit nothing, so $\pi_0 = \PiZero$. The model (strict+new, gradient boosting) has an AUC of \AucNonempty{} on the \TestFullNonempty{} nonempty sprints of this test set. The measured $A_0$ is \AZero, so (\ref{eq:aucmix}) gives \AucPred{} for the full population, which is the AUC observed there. The gap of \Inflation{} is entirely the empty sprints.
 
 \emph{Why a fitted threshold does not travel.} Youden's index picks the threshold that maximizes sensitivity plus specificity, which is the same as minimizing $\mathrm{FNR} + \mathrm{FPR}$. With prevalence $\pi$, a miss cost $c_{\mathrm{FN}}$ and a false-alarm cost $c_{\mathrm{FP}}$, the expected cost per sprint is $\pi c_{\mathrm{FN}} \mathrm{FNR} + (1 - \pi) c_{\mathrm{FP}} \mathrm{FPR}$. This is proportional to $\mathrm{FNR} + \mathrm{FPR}$ exactly when
 \begin{equation}
@@ -65,7 +65,7 @@ Issues & Sprints & Observed & Binomial & Beta-bin. \\
 \section*{S2. Further labels}
 \label{sec:late}
 
-The study scored three more labels on the same sprints: \emph{late closure} (the sprint was closed in Jira more than one day after its planned end), \emph{seriously late} (more than three days; seven as a sensitivity check) and \emph{scope churn} (issues added after the start and still in the sprint at its planned end make up at least 30\% of the committed count, for sprints with five or more committed issues; 50\% as a sensitivity check). Late closure and seriously late are defined on all sprints, so their time split is made over all \TestAll{} TAWOS test sprints. Table~\ref{tab:labels} gives every label's population and rate.
+The study scored three more labels on the same sprints: \emph{late closure} (the sprint was closed in Jira more than one day after its planned end), \emph{seriously late} (more than three days; seven as a sensitivity check) and \emph{scope churn} (issues added after the start and still in the sprint at its planned end make up at least 30\% of the committed count, for sprints with five or more committed issues; 50\% as a sensitivity check). Late closure and seriously late are defined on all sprints, so their per-project split is made over all \TestAll{} TAWOS test sprints. Table~\ref{tab:labels} gives every label's population and rate.
 
 \begin{table}[h]
 \centering
@@ -85,7 +85,7 @@ Table~\ref{tab:allcomp} gives a wider family of \NAll{} comparisons under the pe
 
 \begin{table*}[h]
 \centering
-\caption{All \NAll{} comparisons (gradient boosting, per-project time split). RQ1: strict+new $-$ strict. RQ2: ours $-$ worki. RQ3: ours $-$ choet. RQ4: strict+new $-$ scope. $\Delta$: difference in AUC with its 95\% interval over projects. $p_{\mathrm{Holm}}$: bootstrap $p$-value from 10,000 project-level resamples, adjusted over all \NAll. Held-out: the \ConfProj{} TAWOS projects not used in the development run. $\checkmark$: interval above zero.}
+\caption{All \NAll{} comparisons (gradient boosting, per-project split). RQ1: strict+new $-$ strict. RQ2: ours $-$ worki. RQ3: ours $-$ choet. RQ4: strict+new $-$ scope. $\Delta$: difference in AUC with its 95\% interval over projects. $p_{\mathrm{Holm}}$: bootstrap $p$-value from 10,000 project-level resamples, adjusted over all \NAll. Held-out: the \ConfProj{} TAWOS projects not used in the development run. $\checkmark$: interval above zero.}
 \label{tab:allcomp}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -113,12 +113,12 @@ Table~\ref{tab:allcomp} gives a wider family of \NAll{} comparisons under the pe
 \begin{table}[h]
 \centering
 \small
-\caption{Planning-time ROC-AUC, all labels (gradient boosting). Time: per-project time split. LOPO: leave one project out (no project feature).}
+\caption{Planning-time ROC-AUC, all labels (gradient boosting). LOPO: leave one project out (no project feature).}
 \label{tab:planaucall}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
-& \multicolumn{3}{c}{Time split} & \multicolumn{3}{c}{LOPO} \\
+& \multicolumn{3}{c}{Per-project split} & \multicolumn{3}{c}{LOPO} \\
 Outcome & scope & strict & +new & scope & strict & +new \\
 \midrule
 \tabinput{tables/planning_auc.tex}
@@ -259,7 +259,7 @@ Outcome & Flag & Base & scope & strict & +new \\
 
 Sprint2Vec leaves the effect of time open \cite{sprint2vec}. For a test year $Y$ and an age of $k$ years, the model is trained on every sprint whose planned end and closure came before 1 January of year $Y-k$ and scored on the sprints that start in $Y$, so every age is scored on the same sprints. Test years are 2017 to 2019 for TAWOS and 2023 to 2026 for Red Hat. AUC is computed inside each project and year, and there is no project feature. Table~\ref{tab:decay} gives the loss against a fresh model for strict+new. On Red Hat, a three-year-old model ranks serious spillover and late closure clearly worse (\dGRSsThree{} \cGRSsThree{} and \dGRLcThree{} \cGRLcThree); for spillover the loss is \dGRSpThree{} \cGRSpThree, which is not clear. On TAWOS, against the full fresh model, no interval excludes zero (\dGTSsThree{} \cGTSsThree{} for serious spillover), and plain spillover cannot be scored there because only \GUnitsTSp{} project-years have five sprints in each class.
 
-An older model also had less to learn from: on Red Hat the fresh models saw at least \GTrainRFresh{} sprints and the three-year-old ones as few as \GTrainRThree. Against a fresh model trained on the same number of sprints, the most recent ones, the three-year-old one still loses \dGMRLcThree{} \cGMRLcThree{} for late closure, while for the two spillover labels the loss is no longer clear (\dGMRSpThree{} \cGMRSpThree{} and \dGMRSsThree{} \cGMRSsThree). The early Red Hat years also hold fewer projects, which the control does not remove, so this compares training windows rather than isolating age. The gain of the new features survives aging: at three years they still add \dGNRSsThree{} \cGNRSsThree{} for serious spillover on Red Hat.
+An older model also had less to learn from: on Red Hat the fresh models saw at least \GTrainRFresh{} sprints and the three-year-old ones as few as \GTrainRThree. Against a fresh model trained on the same number of sprints, the most recent ones, the three-year-old one still loses \dGMRLcThree{} \cGMRLcThree{} for late closure, while for the two spillover labels the loss is no longer clear (\dGMRSpThree{} \cGMRSpThree{} and \dGMRSsThree{} \cGMRSsThree). The early Red Hat years also hold fewer projects, which the control does not remove, so this compares training windows rather than isolating age. The gain of the new features survives aging: at three years they still raise AUC by \dGNRSsThree{} \cGNRSsThree{} for serious spillover on Red Hat.
 
 \begin{table}[h]
 \centering
@@ -357,12 +357,12 @@ The paper's frames replay the resolution events instead, for the committed set, 
 
 \section*{S7. Each new feature on its own}
 
-Table~\ref{tab:perfeature} gives the gain from each of the four new features alone and the loss when it is dropped from the group, for the label on which the group helps in each source. Only the median issue age has a clear gain of its own for spillover on TAWOS, and it is the only one still needed once the other three are present. For serious spillover on Red Hat the carried-in share, the issue age, and the unestimated share each add on their own, and only the carried-in share is still needed given the others. The re-estimated share shows no clear gain on its own in either source. These single-feature results are descriptive; the paper tests the group of four.
+Table~\ref{tab:perfeature} gives the gain from each of the four new features alone and the loss when it is dropped from the group, for the label on which the group helps in each source. Only the median issue age has a clear gain of its own for spillover on TAWOS, and it is the only one still needed once the other three are present. For serious spillover on Red Hat the carried-in share, the issue age, and the unestimated share each help on their own, and only the carried-in share is still needed given the others. The re-estimated share shows no clear gain on its own in either source. These single-feature results are descriptive; the paper tests the group of four.
 
 \begin{table}[h]
 \centering
 \small
-\caption{Gain in AUC from each new feature (gradient boosting, per-project time split). Add: strict plus this feature minus strict. Drop: all four minus all four without this feature. $^{\ast}$: 95\% project-level interval above zero.}
+\caption{Gain in AUC from each new feature (gradient boosting, per-project split). Add: strict plus this feature minus strict. Drop: all four minus all four without this feature. $^{\ast}$: 95\% project-level interval above zero.}
 \label{tab:perfeature}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrr@{}}
@@ -377,7 +377,7 @@ Feature & Add & Drop & Add & Drop \\
 
 \section*{S8. Robustness and calibration}
 
-Table~\ref{tab:robust} gives four variants and two further checks. \emph{Tuning:} with a small grid chosen on a time-ordered validation slice, the new features add \dPUNewSp{} \cPUNewSp{} for spillover and strict+new beats scope for serious spillover by \dPUHistSs{} \cPUHistSs. \emph{A single calendar cut} in early 2018 (\CutProj{} projects): \dPKNewSp{} \cPKNewSp{} and \dPKHistSs{} \cPKHistSs. \emph{Without \RestrictedProj}, two projects whose sprints mostly finish nothing: \dPRNewSp{} \cPRNewSp{} and \dPRHistSs{} \cPRHistSs. \emph{Sprint-history coverage:} on the \HistProj{} projects where at least 85\% of issues ever placed in a sprint have a sprint history, the new features add \dPHNewSp{} \cPHNewSp{} for spillover and strict+new beats scope for serious spillover by \dPHHistSs{} \cPHHistSs; planning context added to the choet counts gains more than on the full cohort (\dIHCtxSpA{} \cIHCtxSpA{} for spillover at 25\%). \emph{Story-point provenance:} on test sprints with no story-point fallback, the new features add \dPFNewSp{} \cPFNewSp{} for spillover and strict+new beats scope for serious spillover by \dPFHistSs{} \cPFHistSs. The five time-ordered repeats agree with the time split (strict+new scores \repSp{} for spillover and \repSs{} for serious spillover). Calibration is in Table~\ref{tab:calibration}: slopes from \SlopeSpMin{} to \SlopeSpMax{} for the spillover labels and from \SlopeLateMin{} to \SlopeLateMax{} for the late labels, which are overconfident. Table~\ref{tab:apneg} gives average precision for finding the sprints that do not spill.
+Table~\ref{tab:robust} gives four variants and two further checks. \emph{Tuning:} with a small grid chosen on a time-ordered validation slice, the new features add \dPUNewSp{} \cPUNewSp{} for spillover and strict+new beats scope for serious spillover by \dPUHistSs{} \cPUHistSs. \emph{A single calendar cut} in early 2018 (\CutProj{} projects): \dPKNewSp{} \cPKNewSp{} and \dPKHistSs{} \cPKHistSs. \emph{Without \RestrictedProj}, two projects whose sprints mostly finish nothing: \dPRNewSp{} \cPRNewSp{} and \dPRHistSs{} \cPRHistSs. \emph{Sprint-history coverage:} on the \HistProj{} projects where at least 85\% of issues ever placed in a sprint have a sprint history, the new features add \dPHNewSp{} \cPHNewSp{} for spillover and strict+new beats scope for serious spillover by \dPHHistSs{} \cPHHistSs; planning context added to the choet counts gains more than on the full cohort (\dIHCtxSpA{} \cIHCtxSpA{} for spillover at 25\%). \emph{Story-point provenance:} on test sprints with no story-point fallback, the new features add \dPFNewSp{} \cPFNewSp{} for spillover and strict+new beats scope for serious spillover by \dPFHistSs{} \cPFHistSs. The five time-ordered repeats agree with the per-project split (strict+new scores \repSp{} for spillover and \repSs{} for serious spillover). Calibration is in Table~\ref{tab:calibration}: slopes from \SlopeSpMin{} to \SlopeSpMax{} for the spillover labels and from \SlopeLateMin{} to \SlopeLateMax{} for the late labels, which are overconfident. Table~\ref{tab:apneg} gives average precision for finding the sprints that do not spill. There the new features do not help: strict+new scores 0.448 against 0.452 for strict on spillover, and 0.400 against 0.414 on serious spillover. The gain of the new features is in ranking the sprints that spill, not in picking out the few that finish everything.
 
 \begin{table}[h]
 \centering
@@ -413,7 +413,7 @@ Outcome & Stage & Brier & Ref. & ECE & Slope & Int. \\
 \begin{table}[h]
 \centering
 \small
-\caption{Average precision for finding the sprints that do \emph{not} spill (planning time, gradient boosting, time split). Base: share of such sprints among the nonempty test sprints.}
+\caption{Average precision for finding the sprints that do \emph{not} spill (planning time, gradient boosting, per-project split). Base: share of such sprints among the nonempty test sprints.}
 \label{tab:apneg}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
@@ -480,7 +480,7 @@ Table~\ref{tab:learners} repeats the main TAWOS comparisons with logistic regres
 \begin{table}[h]
 \centering
 \small
-\caption{The main TAWOS comparisons under all three learners: differences in AUC, per-project time split, pooled. $^{\ast}$: 95\% project-level interval excludes zero. strict carries the project as a feature, so ``history and project'' mixes the two.}
+\caption{The main TAWOS comparisons under all three learners: differences in AUC, per-project split, pooled. $^{\ast}$: 95\% project-level interval excludes zero. strict carries the project as a feature, so ``history and project'' mixes the two.}
 \label{tab:learners}
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrr@{}}
