@@ -36,18 +36,39 @@
 \newcommand{\TestAll}{1,118}
 \newcommand{\TestFullNonempty}{688}
 \newcommand{\ConfProj}{19}
+\newcommand{\dPTStrSp}{0.012}
+\newcommand{\dPTStrSs}{0.081}
+\newcommand{\dPTNewSm}{0.036}
+\newcommand{\cPTNewSm}{[0.010, 0.060]}
+\newcommand{\dPLStrSp}{0.015}
+\newcommand{\dPLStrSs}{0.098}
 \newcommand{\dPFNewSp}{0.016}
 \newcommand{\cPFNewSp}{[$-$0.006, 0.034]}
 \newcommand{\dPFHistSs}{0.119}
 \newcommand{\cPFHistSs}{[0.040, 0.193]}
+\newcommand{\dITCtxSpA}{0.025}
+\newcommand{\dITCtxSpB}{0.011}
 \newcommand{\dITWsLcA}{$-$0.101}
 \newcommand{\cITWsLcA}{[$-$0.166, $-$0.023]}
+\newcommand{\dITCtxSsA}{0.050}
+\newcommand{\dITCtxSsB}{0.017}
+\newcommand{\dITProgSsB}{0.032}
+\newcommand{\cITProgSsB}{[0.009, 0.058]}
+\newcommand{\dILCtxSsA}{0.045}
+\newcommand{\cILCtxSsA}{[0.023, 0.066]}
 \newcommand{\aPTLcScope}{0.686}
 \newcommand{\aPTLcNew}{0.723}
+\newcommand{\aPTSsNew}{0.755}
+\newcommand{\aPTSmScope}{0.565}
+\newcommand{\aPTSmNew}{0.710}
 \newcommand{\aITLcAScope}{0.684}
 \newcommand{\aITLcAOurs}{0.718}
 \newcommand{\aITLcBScope}{0.679}
 \newcommand{\aITLcBOurs}{0.730}
+\newcommand{\aITSsAOurs}{0.848}
+\newcommand{\aITSsBOurs}{0.889}
+\newcommand{\InTestA}{732}
+\newcommand{\InTestB}{728}
 \newcommand{\SlopeSpMin}{0.78}
 \newcommand{\SlopeSpMax}{1.01}
 \newcommand{\SlopeLateMin}{0.65}
@@ -61,13 +82,32 @@
 \newcommand{\repSs}{0.752 $\pm$ 0.035}
 \newcommand{\dPWStrLc}{$-$0.053}
 \newcommand{\cPWStrLc}{[$-$0.072, $-$0.027]}
+\newcommand{\dPWNewSp}{0.033}
+\newcommand{\cPWNewSp}{[0.016, 0.056]}
+\newcommand{\dPWNewSs}{0.047}
+\newcommand{\cPWNewSs}{[0.026, 0.090]}
+\newcommand{\dPWStrSs}{$-$0.008}
+\newcommand{\cPWStrSs}{[$-$0.071, 0.051]}
 \newcommand{\dPXStrLc}{0.043}
 \newcommand{\cPXStrLc}{[0.006, 0.088]}
+\newcommand{\dPXStrSp}{0.010}
+\newcommand{\dPXStrSs}{0.000}
+\newcommand{\cPXStrSs}{[$-$0.043, 0.028]}
 \newcommand{\dPXNewSc}{0.038}
 \newcommand{\cPXNewSc}{[$-$0.001, 0.076]}
 \newcommand{\dPXHistSc}{0.084}
 \newcommand{\cPXHistSc}{[0.032, 0.152]}
+\newcommand{\dIXCtxSsA}{0.077}
+\newcommand{\cIXCtxSsA}{[0.045, 0.124]}
+\newcommand{\dIXProgSsB}{0.028}
+\newcommand{\cIXProgSsB}{[0.008, 0.052]}
 \newcommand{\dPYStrLc}{0.000}
+\newcommand{\dPYNewSp}{0.017}
+\newcommand{\cPYNewSp}{[$-$0.032, 0.028]}
+\newcommand{\dPYNewSs}{0.091}
+\newcommand{\cPYNewSs}{[0.026, 0.136]}
+\newcommand{\dPYStrSs}{$-$0.011}
+\newcommand{\cPYStrSs}{[$-$0.066, 0.008]}
 \newcommand{\dGTSsThree}{0.016}
 \newcommand{\cGTSsThree}{[$-$0.089, 0.106]}
 \newcommand{\GUnitsTSp}{2}
@@ -996,6 +1036,102 @@ RQ4 & Serious spillover & +0.116$^{\ast}$ & +0.105$^{\ast}$$^{\dagger}$ & +0.127
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section*{The per-project split (secondary analysis)}
+
+The paper's main tables use the time-valid protocol. This section gives the same tables under the per-project split, in which a model can learn from sprints of other projects that started after the test sprint, and under leave-one-project-out testing. It is the text and the tables of the secondary analysis; the numbers are for TAWOS unless a table says otherwise.
+
+Table~\ref{tab:ppplanauc} gives the AUC of the planning-time sets under the per-project split, which this subsection uses unless it says otherwise. The binomial model of the paper predicts that history should beat scope by more for serious spillover than for plain spillover. It does on TAWOS: strict minus scope, which on the per-project split adds the project identifier as well as history, is \dPTStrSp{} for spillover against \dPTStrSs{} for serious spillover on the per-project split, and \dPLStrSp{} against \dPLStrSs{} under leave-one-project-out testing. Plain spillover is mostly a matter of how many issues were committed; serious spillover is mostly a matter of which team committed them. On Red Hat, it does not: history alone adds \dPXStrSp{} for spillover and \dPXStrSs{} \cPXStrSs{} for serious spillover, and the gain over scope comes from the new features. The model's second prediction is therefore not confirmed on Red Hat. Its first is: scope carries plain spillover in both cohorts. The same model also limits what history can do. If $q_s$ is a property of the team and changes slowly, history separates teams but not the sprints of one team; the paper's within-project analysis checks this. The balanced, median-based serious-spillover label shows the same pattern more clearly: strict+new scores \aPTSmNew{} against \aPTSmScope{} for scope, and the new features add \dPTNewSm{} \cPTNewSm.
+
+\begin{table}[H]
+\centering
+\small
+\caption{Planning-time ROC-AUC on TAWOS, gradient boosting. LOPO: leave one project out (no project feature).}
+\label{tab:ppplanauc}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Per-project split} & \multicolumn{3}{c}{LOPO} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Outcome & scope & strict & +new & scope & strict & +new \\
+\midrule
+Spillover & 0.822 & 0.834 & 0.854 & 0.818 & 0.833 & 0.852 \\
+Serious spillover & 0.642 & 0.723 & 0.755 & 0.589 & 0.687 & 0.717 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ppinauc} gives the in-sprint AUC under the per-project split, on the nonempty sprints still open at the checkpoint (\InTestA{} test sprints at 25\%, \InTestB{} at 50\%). Table~\ref{tab:ppfair} gives the fair comparisons.
+
+\begin{table}[H]
+\centering
+\small
+\caption{In-sprint ROC-AUC on TAWOS at 25\% and 50\% of the planned duration, gradient boosting, per-project split.}
+\label{tab:ppinauc}
+\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Outcome & At & scope & worki & choet & +ctx & ours & +worki \\
+\midrule
+Spillover & 25\% & 0.823 & 0.725 & 0.866 & 0.891 & 0.910 & 0.910 \\
+ & 50\% & 0.821 & 0.734 & 0.902 & 0.913 & 0.936 & 0.934 \\
+Serious spillover & 25\% & 0.654 & 0.650 & 0.786 & 0.836 & 0.848 & 0.843 \\
+ & 50\% & 0.653 & 0.729 & 0.840 & 0.857 & 0.889 & 0.885 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{What each family adds to the others during the sprint on TAWOS: differences in AUC with 95\% intervals over projects (gradient boosting, per-project split).}
+\label{tab:ppfair}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Outcome & At & Burndown shape added & Planning context added & Our progress counts \\
+& & ours+worki $-$ ours & choet+ctx $-$ choet & ours $-$ choet+ctx \\
+\midrule
+Spillover & 25\% & 0.000 [$-$0.005, +0.004] & +0.025 [$-$0.004, +0.058] & +0.019 [$-$0.009, +0.055] \\
+ & 50\% & $-$0.003 [$-$0.007, +0.002] & +0.011 [$-$0.011, +0.039] & +0.023 [$-$0.001, +0.054] \\
+Serious spillover & 25\% & $-$0.005 [$-$0.011, $-$0.001] & +0.050 [+0.010, +0.112] & +0.012 [$-$0.013, +0.033] \\
+ & 50\% & $-$0.004 [$-$0.007, $-$0.001] & +0.017 [$-$0.022, +0.078] & +0.032 [+0.009, +0.058] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Which part accounts for the RQ3 gain.} On TAWOS, added to the choet counts, planning context changes AUC by \dITCtxSpA{} and \dITCtxSpB{} for spillover and \dITCtxSsA{} and \dITCtxSsB{} for serious spillover under the per-project split (Table~\ref{tab:ppfair} gives the intervals). Under leave-one-project-out testing it helps serious spillover (\dILCtxSsA{} \cILCtxSsA{} at 25\%), and on Red Hat it helps serious spillover at 25\% (\dIXCtxSsA{} \cIXCtxSsA). Our progress counts add a little beyond theirs for serious spillover at 50\% (\dITProgSsB{} \cITProgSsB) and on Red Hat (\dIXProgSsB{} \cIXProgSsB). The RQ3 gap is therefore partly progress counts and partly context, and neither part is large.
+
+\emph{The signal grows as the sprint goes on.} Serious spillover goes from \aPTSsNew{} at planning time to \aITSsAOurs{} at 25\% and \aITSsBOurs{} at 50\%.
+
+Table~\ref{tab:ppwithin} therefore repeats the main comparisons on the same models and test sprints, counting only pairs of sprints from the same project, with the same project-level bootstrap.
+
+\begin{table}[H]
+\centering
+\footnotesize
+\caption{Pooled and within-project differences in AUC with 95\% intervals over projects (gradient boosting, per-project split), in both sources. Pooled: all test sprints, as in the rest of the paper. Within: only pairs of sprints from the same project. New features: strict+new $-$ strict. History alone: strict $-$ scope (strict also carries the project as a feature; the within-project column does not credit ranking between projects, though the fitted model still contains the feature). Both: strict+new $-$ scope. Planning time unless a checkpoint is given.}
+\label{tab:ppwithin}
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+& & \multicolumn{2}{c}{TAWOS} & \multicolumn{2}{c}{Red Hat} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Comparison & Outcome & Pooled & Within & Pooled & Within \\
+\midrule
+New features & Spillover & +0.020 [+0.009, +0.034] & +0.033 [+0.016, +0.056] & +0.010 [$-$0.013, +0.021] & +0.017 [$-$0.032, +0.028] \\
+ & Serious spillover & +0.032 [+0.013, +0.067] & +0.047 [+0.026, +0.090] & +0.085 [+0.058, +0.156] & +0.091 [+0.026, +0.136] \\
+History alone & Spillover & +0.012 [$-$0.030, +0.058] & $-$0.021 [$-$0.046, +0.022] & +0.010 [$-$0.001, +0.033] & $-$0.008 [$-$0.014, +0.030] \\
+ & Serious spillover & +0.081 [+0.008, +0.131] & $-$0.008 [$-$0.071, +0.051] & 0.000 [$-$0.043, +0.028] & $-$0.011 [$-$0.066, +0.008] \\
+Both & Serious spillover & +0.113 [+0.056, +0.165] & +0.040 [$-$0.009, +0.110] & +0.085 [+0.050, +0.136] & +0.080 [+0.015, +0.113] \\
+Progress over burndown & Spillover, 50\% & +0.203 [+0.135, +0.263] & +0.193 [+0.123, +0.286] & +0.119 [+0.048, +0.150] & +0.139 [+0.053, +0.163] \\
+ & Serious spillover, 50\% & +0.160 [+0.079, +0.254] & +0.166 [+0.074, +0.327] & +0.078 [+0.027, +0.110] & +0.102 [+0.015, +0.122] \\
+Burndown added & Serious spillover, 50\% & $-$0.004 [$-$0.007, $-$0.001] & $-$0.005 [$-$0.009, +0.002] & +0.001 [$-$0.006, +0.005] & +0.001 [$-$0.009, +0.004] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ppwithin} uses the per-project split, and its in-sprint rows the unmatched contrast with burndown shape alone; the paper's main table marks the within-project result of each main comparison under the time-valid protocol. The new features keep their serious-spillover gain within projects in both cohorts: \dPWNewSs{} \cPWNewSs{} on TAWOS and \dPYNewSs{} \cPYNewSs{} on Red Hat. Their plain-spillover gain holds within projects on TAWOS (\dPWNewSp{} \cPWNewSp) and not on Red Hat (\dPYNewSp{} \cPYNewSp). Team history keeps none: within projects, history alone adds \dPWStrSs{} \cPWStrSs{} for serious spillover on TAWOS and \dPYStrSs{} \cPYStrSs{} on Red Hat. This is the binomial reading again. The last three sprints estimate a team's completion rate, which separates teams well, but a rate that changes slowly says little about which of the team's next sprints will go badly.
 
 \section*{Two further checks: supervised text and spillover in story points (exploratory)}
 \label{sec:further}

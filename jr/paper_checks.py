@@ -274,6 +274,16 @@ tvt = pd.read_csv(jr.ROOT / "results" / "redhat_clean" / "timevalid_transfer.csv
 check("still ranks serious spillover better inside Red Hat projects", tvt.loc[("serious_spillover", NS), "ci_low"] > 0)
 wkd = {s: pd.read_csv(jr.ROOT / "results" / d / "timevalid_weekday.csv").iloc[0] for s, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
 
+# other thresholds of the carry ratio under the time-valid protocol (added 24 Dec 2026, after the second outside review)
+tb = {s_: pd.read_csv(jr.ROOT / "results" / d / "tv_balanced.csv").set_index(["outcome", "rq"]) for s_, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
+check("RQ4 clears zero at every threshold in both cohorts", all(tb[s_].xs("RQ4", level="rq").lo.gt(0).all() for s_ in "TR"))
+check("RQ1 clears zero in seven of the eight cells",
+      sum(int(tb[s_].xs("RQ1", level="rq").lo.gt(0).sum()) for s_ in "TR") + 2 == 7 and tb["R"].loc[("serious_spillover_20", "RQ1"), "lo"] < 0)
+_pr = {s_: [tb[s_].loc[(o, "RQ1"), "positive_rate"] for o in ("serious_spillover_20", "serious_spillover_50", "serious_spillover_median")] for s_ in "TR"}
+check("The gains do not shrink as the share of positive sprints falls",
+      all(_pr[s_][0] > _pr[s_][1] > _pr[s_][2] for s_ in "TR")
+      and all(tb[s_].loc[("serious_spillover_median", r), "delta"] >= tb[s_].loc[("serious_spillover_20", r), "delta"] for s_ in "TR" for r in ("RQ1", "RQ4")))
+
 # balanced label and single features (added 29 Nov 2026, after the third-party review)
 check(r"the new features add \dPTNewSm{} \cPTNewSm",
       P("serious_spillover_median", "strict+new - strict", col="ci_low") > 0)
@@ -435,7 +445,7 @@ check("On Red Hat, the RQ4 gain comes from the new features, not from history",
 _s4 = _A[_sr]
 check("The four that survive in both cohorts are between 0.041 and 0.127 AUC on TAWOS and between 0.064 and 0.086 on Red Hat",
       round(_s4.delta.min(), 3) == 0.041 and round(_s4.delta.max(), 3) == 0.127 and round(_s4.delta_r.min(), 3) == 0.064 and round(_s4.delta_r.max(), 3) == 0.086)
-check("the new features add 0.041 AUC on TAWOS and 0.083 on Red Hat; with team history, they beat committed scope by 0.127 and 0.085. During a sprint, the full set beats earlier iteration counts by 0.056 to 0.086",
+check("The new features add 0.041 AUC on TAWOS and 0.083 on Red Hat at planning; with team history, they beat scope by 0.127 and 0.085. During a sprint, the full set beats earlier iteration counts by 0.056 to 0.086",
       sorted(round(x, 3) for x in list(_A[(_A.rq == "RQ3") & (_A.outcome == "serious_spillover")].delta) + list(_A[(_A.rq == "RQ3") & (_A.outcome == "serious_spillover")].delta_r))[0] == 0.056)
 # matched RQ2 parts
 _q2 = {c: pd.read_csv(jr.ROOT / "results" / d / "timevalid_rq2_diff.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
@@ -444,9 +454,26 @@ def Q2(c, comp, prot="time-valid"):
 check("Burndown shape added to the planning context helps in both cohorts", int(_hold(Q2("R", "ctx+worki - ctx").p_low).sum()) == 3 and int(_hold(Q2("T", "ctx+worki - ctx").p_low).sum()) == 4)
 check("burndown indicators add no clear gain to progress counts", all((Q2(c, "ours+worki - ours").p_low.round(3) <= 0).all() for c in "TR"))
 check("So what is known during the sprint adds to planning context in both cohorts", int(_hold(Q2("T", "ours - ctx").p_low).sum()) == 4 and int(_hold(Q2("R", "ours - ctx").p_low).sum()) >= 3)
-_h2 = pd.concat([_H("H2").delta, _H("H2").r_delta])
-check("On its own, the worki set ranks far below ours (by 0.08 to 0.22 AUC in the two cohorts under the per-project split)",
-      round(float(_h2.min()), 2) == 0.08 and round(float(_h2.max()), 2) == 0.22 and (_H("H2")[["lo", "r_lo"]] > 0).all().all())
+def _ow(c):
+    d = pd.read_csv((jr.RESULTS if c == "T" else RHR) / "timevalid_diff.csv")
+    return d[(d.protocol == "time-valid") & (d.comparison == "ours - worki") & d.outcome.isin(SPILL)]
+_owg = pd.concat([_ow("T"), _ow("R")])
+check(r"On its own, the worki set ranks far below ours (by \TtOwMin{} to \TtOwMax{} AUC across the two cohorts)",
+      f"{_owg.pooled_delta.min():.2f}" == "0.06" and f"{_owg.pooled_delta.max():.2f}" == "0.20" and (_owg.p_low > 0).all())
+# main-text statements on the time-valid tables (24 Dec 2026)
+def _r3(c, comp, cp, o="serious_spillover"):
+    d = pd.read_csv((jr.RESULTS if c == "T" else RHR) / "timevalid_rq3_diff.csv")
+    return d[(d.protocol == "time-valid") & (d.comparison == comp) & (d.outcome == o) & (d.checkpoint == cp)].iloc[0]
+check("context is the larger part at 25\\% in both cohorts, and the counts are the larger part at 50\\% on TAWOS",
+      all(_r3(c, "choet+ctx - choet", 0.25).pooled_delta > _r3(c, "ours - choet+ctx", 0.25).pooled_delta for c in "TR")
+      and _r3("T", "ours - choet+ctx", 0.5).pooled_delta > _r3("T", "choet+ctx - choet", 0.5).pooled_delta)
+check("For plain spillover neither part is clear in either cohort",
+      all(round(_r3(c, comp, cp, "spillover").p_low, 3) <= 0 for c in "TR" for comp in ("choet+ctx - choet", "ours - choet+ctx") for cp in (0.25, 0.5)))
+def _ss(c, o):
+    d = pd.read_csv((jr.RESULTS if c == "T" else RHR) / "timevalid_diff.csv")
+    return d[(d.protocol == "time-valid") & (d.comparison == "strict - scope") & (d.outcome == o) & (d.stage == "planning")].iloc[0]
+check("It does on TAWOS: strict minus scope is", _ss("T", "serious_spillover").pooled_delta > _ss("T", "spillover").pooled_delta and _ss("T", "serious_spillover").p_low > 0 and _ss("T", "spillover").p_low <= 0)
+check("On Red Hat, it does not: history alone adds", _ss("R", "serious_spillover").p_low <= 0 and _ss("R", "spillover").p_low <= 0)
 # the binomial predictions, the borrowed model, the rebuild
 check("The model's second prediction is therefore not confirmed on Red Hat",
       X("planning", "serious_spillover", "strict - scope", col="ci_low") <= 0 and X("planning", "serious_spillover", "strict - scope") <= X("planning", "spillover", "strict - scope"))
