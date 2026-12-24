@@ -118,7 +118,7 @@ gR = pd.read_csv(RHR / "decay_differences.csv"); gT = pd.read_csv(jr.RESULTS / "
 gaR = pd.read_csv(RHR / "decay_auc.csv"); gaT = pd.read_csv(jr.RESULTS / "decay_auc.csv")
 G = lambda df, o, k, feat="strict+new", col="delta": float(df[(df.outcome == o) & (df.features == feat) & (df.age == k)][col].iloc[0])
 AGED3 = ("spillover", "serious_spillover", "late_closure")
-check("On Red Hat a three-year-old model ranks serious spillover and late closure clearly worse", all(G(gR, o, 3, col="ci_high") < 0 for o in ("serious_spillover", "late_closure")) and G(gR, "spillover", 3, col="ci_high") >= 0)
+check("On Red Hat, a three-year-old model ranks serious spillover and late closure clearly worse", all(G(gR, o, 3, col="ci_high") < 0 for o in ("serious_spillover", "late_closure")) and G(gR, "spillover", 3, col="ci_high") >= 0)
 check("On TAWOS, against the full fresh model, no interval excludes zero",
       all(G(gT, o, k, col="ci_low") < 0 < G(gT, o, k, col="ci_high") for o in ("serious_spillover", "late_closure") for k in (1, 2, 3)))
 check("plain spillover cannot be scored there",
@@ -127,7 +127,7 @@ check("as few as", int(gaR[(gaR.features == "strict+new") & (gaR.age == 3)].n_tr
       and int(gaR[(gaR.features == "strict+new") & (gaR.age == 0)].n_train_min.min()) == 904)
 MS = "strict+new (size-matched)"
 check('the three-year-old one still loses', G(gR, "late_closure", 3, MS, "ci_high") < 0 and G(gR, "spillover", 3, MS, "ci_high") >= 0 and G(gR, "serious_spillover", 3, MS, "ci_high") >= 0)
-check("The gain of the new features survives ageing", G(gR, "serious_spillover", 3, "new gain", "ci_low") > 0)
+check("The gain of the new features survives aging", G(gR, "serious_spillover", 3, "new gain", "ci_low") > 0)
 check("the features that carry across are the new ones",
       Z("serious_spillover", "strict+new - strict", "ci_low") > 0 and Z("serious_spillover", "strict - scope", "ci_low") < 0)
 # second feature round (jr/round2.py)
@@ -167,7 +167,7 @@ check('on Red Hat it helps when pooled',
       X("planning", "late_closure", "strict - scope", col="ci_low") > 0 and Y("planning", "late_closure", "strict - scope", col="ci_low") < 0)
 check('The models transfer', Z("serious_spillover", "strict+new - scope", "ci_low") > 0)
 check("The gain comes from the new features", Z("serious_spillover", "strict+new - strict", "ci_low") > 0 and Z("serious_spillover", "strict - scope", "ci_low") < 0)
-check("For a single team we found no clear gain from its own history beyond the size of the sprint",
+check("For a single team, we found no clear gain from its own history beyond the size of the sprint",
       all(W("planning", o, "strict - scope", col="ci_low") < 0 and Y("planning", o, "strict - scope", col="ci_low") < 0
           for o in ("spillover", "serious_spillover", "late_closure")))
 rh_rc = pd.read_csv(jr.ROOT / "data" / "redhat_clean" / "recording_check.csv")
@@ -207,7 +207,7 @@ check("Neither is as well calibrated as gradient boosting",
 e = pd.read_csv(R / "external_summary.csv"); e = e[e.model == GB].set_index(["outcome", "features"])["mean"]
 check("and the history-aware sets score lower", all(e[(o, fs)] < e[(o, "scope")] for o in SPILL for fs in ("strict", "strict+new")))
 lc = [e[("late_closure", fs)] for fs in ("scope", "strict", "strict+new")]
-check("For late closure all three sets sit between", min(lc) == e[("late_closure", "strict")] and max(lc) == e[("late_closure", "scope")])
+check("For late closure, all three sets sit between", min(lc) == e[("late_closure", "strict")] and max(lc) == e[("late_closure", "scope")])
 
 # robustness narrative
 od = pd.read_csv(jr.ROOT / "results" / "tawos_all" / "planning_differences.csv")
@@ -255,7 +255,7 @@ r3 = pd.read_csv(jr.ROOT / "results" / "round3" / "r3_rh_diff.csv")
 r5 = pd.read_csv(jr.ROOT / "results" / "round3" / "r5_sonar.csv")
 check("every interval included zero", (r3.w_lo <= 0).all() and (r3.p_lo <= 0).all() and r3[["within_d"]].abs().max().iloc[0] <= 0.01)
 sn = r5[r5.comparison == "strict+new - strict"].set_index("outcome").pooled_d
-check("(pooled AUC) $+0.016$, $+0.046$ and $+0.006$ for spillover, serious spillover and late closure, all intervals including zero",
+check("(pooled AUC) $+0.016$, $+0.046$, and $+0.006$ for spillover, serious spillover, and late closure, all intervals including zero",
       abs(sn["spillover"] - 0.016) < 0.001 and abs(sn["serious_spillover"] - 0.046) < 0.001 and abs(sn["late_closure"] - 0.006) < 0.001
       and (r5[r5.comparison == "strict+new - strict"].p_lo <= 0).all())
 
@@ -285,7 +285,7 @@ F4 = ["carried_in_share", "log_median_issue_age", "unestimated_share", "reestima
 check('Only the median issue age has a clear gain of its own for spillover on TAWOS, and it is the only one still needed once the other three are present',
       [f for f in F4 if PF("TAWOS", "spillover", ADD, f).lo > 0] == ["log_median_issue_age"]
       and [f for f in F4 if PF("TAWOS", "spillover", DROP, f).lo > 0] == ["log_median_issue_age"])
-check("For serious spillover on Red Hat the carried-in share, the issue age and the unestimated share each add on their own, and only the carried-in share is still needed given the others",
+check("For serious spillover on Red Hat the carried-in share, the issue age, and the unestimated share each add on their own, and only the carried-in share is still needed given the others",
       [f for f in F4 if PF("Red Hat", "serious_spillover", ADD, f).lo > 0] == F4[:3]
       and [f for f in F4 if PF("Red Hat", "serious_spillover", DROP, f).lo > 0] == ["carried_in_share"])
 check("The re-estimated share shows no clear gain on its own in either source",
@@ -344,7 +344,7 @@ _tx = pd.read_csv(jr.ROOT / "results" / "tawos_all_clean" / "text_diff.csv").set
 check("Text adds nothing to strict+new", all(_tx.loc[(o, "strict+new+text - strict+new"), "p_low"] < 0 and _tx.loc[(o, "strict+new+text - strict+new"), "pooled_delta"] < 0
                                              for o in ("spillover", "serious_spillover", "late_closure")))
 _k = _tx.loc[("spillover", "strict+new+text - strict+text")]
-check("Beside it the four features still add for spillover", _k.p_low > 0 and _k.w_low > 0)
+check("Alongside it, the four features still add for spillover", _k.p_low > 0 and _k.w_low > 0)
 
 # supervised text and points label (added 4 Dec 2026)
 _trk = pd.read_csv(jr.ROOT / "results" / "tawos_all_clean" / "text_risk_diff.csv").set_index(["outcome", "comparison"])
@@ -361,7 +361,7 @@ _m = dict(_re.findall(r"\\newcommand\{\\(\w+)\}\{(.*)\}", "".join((jr.ROOT / "pa
 _lo = lambda k: float(_m[k].strip("[]").split(",")[0].replace("$-$", "-"))
 _rb = (jr.ROOT / "paper" / "tables" / "robust.tex").read_text()
 _unc = [l for l in _rb.splitlines() if l.startswith("Uncleaned")][0].split("&")
-check("In every one strict+new keeps a clear gain over scope for serious spillover",
+check("In every one, strict+new keeps a clear gain over scope for serious spillover",
       all(_lo(f"cP{v}HistSs") > 0 for v in "UKRHF"))
 check("The new features keep a clear spillover gain on TAWOS in all but two, the projects with good sprint-history coverage and the sprints with no story-point fallback",
       [v for v in "UKRHF" if _lo(f"cP{v}NewSp") <= 0] == ["H", "F"])
@@ -399,11 +399,11 @@ def _a(rq, o, cp=None):
     return (q[q.checkpoint.isna()] if cp is None else q[q.checkpoint == cp]).iloc[0]
 _ht, _hr, _st, _sr = _hold(_A.lo), _hold(_A.lo_r), _A.p_holm < 0.05, _A.p_holm_r < 0.05
 check(r"On TAWOS, the development cohort, \NHoldMainT{} hold and \NHoldMainHolmT{} survive the Holm adjustment", int(_ht.sum()) == 11 and int(_st.sum()) == 10)
-check(r"On Red Hat \NHoldMainR{} hold and \NHoldMainHolmR{} survive", int(_hr.sum()) == 5 and int(_sr.sum()) == 4)
+check(r"On Red Hat, \NHoldMainR{} hold and \NHoldMainHolmR{} survive", int(_hr.sum()) == 5 and int(_sr.sum()) == 4)
 check(r"The \NHolmBoth{} that survive on Red Hat also survive on TAWOS, and all are for serious spillover",
       bool((_st[_sr]).all()) and set(_A[_sr].outcome) == {"serious_spillover"}
       and set(zip(_A[_sr].rq, _A[_sr].checkpoint.fillna(0))) == {("RQ1", 0), ("RQ3", 0.25), ("RQ3", 0.5), ("RQ4", 0)})
-check(r"On Red Hat all \NHolmWithinR{} also hold within projects", bool(_hold(_A.w_lo_r)[_sr].all()))
+check(r"On Red Hat, all \NHolmWithinR{} also hold within projects", bool(_hold(_A.w_lo_r)[_sr].all()))
 check("on TAWOS the RQ1 and RQ2 gains hold within projects and the RQ3 and RQ4 gains do not",
       bool(_hold(_A[_A.rq.isin(["RQ1", "RQ2"])].w_lo).all()) and not _hold(_A[_A.rq.isin(["RQ3", "RQ4"])].w_lo).any())
 check(r"Under the per-project split the same \NSplitT{} hold on TAWOS, and on Red Hat the \NHolmSplitR{} survivors hold as well; only two plain-spillover intervals that end near zero change sides there",
@@ -413,7 +413,7 @@ check(r"Under the per-project split the same \NSplitT{} hold on TAWOS, and on Re
 check("the new features add for serious spillover in both cohorts (+0.041 on TAWOS, +0.083 on Red Hat), within projects too",
       round(_a("RQ1", "serious_spillover").delta, 3) == 0.041 and round(_a("RQ1", "serious_spillover").delta_r, 3) == 0.083
       and _a("RQ1", "serious_spillover").w_lo > 0 and _a("RQ1", "serious_spillover").w_lo_r > 0)
-check("For plain spillover they add +0.019 on TAWOS, which survives, and +0.013 on Red Hat, which does not hold",
+check("For plain spillover, they add +0.019 on TAWOS, which survives, and +0.013 on Red Hat, which does not hold",
       round(_a("RQ1", "spillover").delta, 3) == 0.019 and _a("RQ1", "spillover").p_holm < 0.05
       and round(_a("RQ1", "spillover").delta_r, 3) == 0.013 and _a("RQ1", "spillover").lo_r <= 0)
 _r2 = _A[_A.rq == "RQ2"]
@@ -428,9 +428,9 @@ check("for plain spillover the gain holds on TAWOS at both checkpoints and survi
       and _a("RQ3", "spillover", 0.5).p_holm >= 0.05 and not _hold(_A[(_A.rq == "RQ3") & (_A.outcome == "spillover")].lo_r).any())
 check("beat scope alone for serious spillover in both cohorts (+0.127 on TAWOS, +0.085 on Red Hat)",
       round(_a("RQ4", "serious_spillover").delta, 3) == 0.127 and round(_a("RQ4", "serious_spillover").delta_r, 3) == 0.085)
-check("For plain spillover the gain is +0.021 on Red Hat, where it holds but does not survive, and it does not hold on TAWOS",
+check("For plain spillover, the gain is +0.021 on Red Hat, where it holds but does not survive, and it does not hold on TAWOS",
       round(_a("RQ4", "spillover").delta_r, 3) == 0.021 and _a("RQ4", "spillover").lo_r > 0 and _a("RQ4", "spillover").p_holm_r >= 0.05 and _a("RQ4", "spillover").lo <= 0)
-check("On Red Hat the RQ4 gain comes from the new features, not from history",
+check("On Red Hat, the RQ4 gain comes from the new features, not from history",
       TV("R", "time-valid", "planning", "serious_spillover", "strict - scope", "p_low") <= 0 and _a("RQ1", "serious_spillover").lo_r > 0)
 _s4 = _A[_sr]
 check("The four that survive in both cohorts are between 0.041 and 0.127 AUC on TAWOS and between 0.064 and 0.086 on Red Hat",
@@ -445,7 +445,7 @@ check("Burndown shape added to the planning context helps in both cohorts", int(
 check("and the indicators add no clear gain to them", all((Q2(c, "ours+worki - ours").p_low.round(3) <= 0).all() for c in "TR"))
 check("So what is known during the sprint adds to planning context in both cohorts", int(_hold(Q2("T", "ours - ctx").p_low).sum()) == 4 and int(_hold(Q2("R", "ours - ctx").p_low).sum()) >= 3)
 _h2 = pd.concat([_H("H2").delta, _H("H2").r_delta])
-check("On its own the worki set ranks far below ours (by 0.08 to 0.22 AUC in the two cohorts under the per-project split)",
+check("On its own, the worki set ranks far below ours (by 0.08 to 0.22 AUC in the two cohorts under the per-project split)",
       round(float(_h2.min()), 2) == 0.08 and round(float(_h2.max()), 2) == 0.22 and (_H("H2")[["lo", "r_lo"]] > 0).all().all())
 # the binomial predictions, the borrowed model, the rebuild
 check("The model's second prediction is therefore not confirmed on Red Hat",
@@ -471,7 +471,7 @@ check("on TAWOS 19 of 23 projects improve (paired $t$-test $p = 0.001$, Wilcoxon
 check("0.064 and 0.069 after adjustment",
       round(float(_pt.loc[("Red Hat", "serious_spillover"), "p_t_holm"]), 3) == 0.064 and round(float(_pt.loc[("Red Hat", "serious_spillover"), "p_wilcoxon_holm"]), 3) == 0.069)
 _E = pd.read_csv(jr.RESULTS / "export_vs_asof.csv")
-check(r"With the export rule \XeT{} of the twelve held on TAWOS and \XeR{} on Red Hat; on the rebuilt frames \XaT{} and \XaR{} hold",
+check(r"With the export rule, \XeT{} of the twelve held on TAWOS and \XeR{} on Red Hat; on the rebuilt frames \XaT{} and \XaR{} hold",
       [int(_hold(_E[_E.cohort == c][k]).sum()) for c in "TR" for k in ("e_lo", "lo")] == [9, 11, 5, 5])
 _claimed = _E[(_E.cohort == "R") & (_E.p_holm < 0.05)]
 check("No comparison we claim is weaker with the replay", bool((_claimed.delta >= _claimed.e_delta - 0.0005).all()) and bool(_hold(_claimed.lo).all()))
