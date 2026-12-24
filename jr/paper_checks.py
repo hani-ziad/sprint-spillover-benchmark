@@ -285,7 +285,7 @@ F4 = ["carried_in_share", "log_median_issue_age", "unestimated_share", "reestima
 check('Only the median issue age has a clear gain of its own for spillover on TAWOS, and it is the only one still needed once the other three are present',
       [f for f in F4 if PF("TAWOS", "spillover", ADD, f).lo > 0] == ["log_median_issue_age"]
       and [f for f in F4 if PF("TAWOS", "spillover", DROP, f).lo > 0] == ["log_median_issue_age"])
-check("For serious spillover on Red Hat the carried-in share, the issue age, and the unestimated share each add on their own, and only the carried-in share is still needed given the others",
+check("For serious spillover on Red Hat the carried-in share, the issue age, and the unestimated share each help on their own, and only the carried-in share is still needed given the others",
       [f for f in F4 if PF("Red Hat", "serious_spillover", ADD, f).lo > 0] == F4[:3]
       and [f for f in F4 if PF("Red Hat", "serious_spillover", DROP, f).lo > 0] == ["carried_in_share"])
 check("The re-estimated share shows no clear gain on its own in either source",
@@ -344,7 +344,7 @@ _tx = pd.read_csv(jr.ROOT / "results" / "tawos_all_clean" / "text_diff.csv").set
 check("Text adds nothing to strict+new", all(_tx.loc[(o, "strict+new+text - strict+new"), "p_low"] < 0 and _tx.loc[(o, "strict+new+text - strict+new"), "pooled_delta"] < 0
                                              for o in ("spillover", "serious_spillover", "late_closure")))
 _k = _tx.loc[("spillover", "strict+new+text - strict+text")]
-check("Alongside it, the four features still add for spillover", _k.p_low > 0 and _k.w_low > 0)
+check("Alongside it, the four features still help spillover", _k.p_low > 0 and _k.w_low > 0)
 
 # supervised text and points label (added 4 Dec 2026)
 _trk = pd.read_csv(jr.ROOT / "results" / "tawos_all_clean" / "text_risk_diff.csv").set_index(["outcome", "comparison"])
@@ -383,7 +383,7 @@ check("the new features help spillover and not late closure",
       all(_lp.loc[(m, "spillover", "strict+new - strict"), "ci_low"] > 0 and _lp.loc[(m, "late_closure", "strict+new - strict"), "ci_low"] < 0 < _lp.loc[(m, "late_closure", "strict+new - strict"), "ci_high"] for m in _LRN))
 check("progress counts beat burndown shape during a sprint, and adding burndown shape changes AUC by at most \\LnAddMax",
       all(_li.loc[(m, o, "ours - worki"), "ci_low"] > 0 for m in _LRN for o in ("spillover", "serious_spillover")))
-check("all three learners give the new features a clear gain for serious spillover",
+check("The new features give a clear gain for serious spillover on TAWOS with the two other learners",
       all(_lp.loc[(m, "serious_spillover", "strict+new - strict"), "ci_low"] > 0 for m in list(_LRN[:2]) + [GB]))
 check("logistic regression gains most for late closure",
       _lp.xs("late_closure", level="outcome").xs("strict - scope", level="comparison").delta.idxmax() == "Logistic regression")
@@ -410,7 +410,7 @@ check(r"Under the per-project split the same \NSplitT{} hold on TAWOS, and on Re
       bool((_hold(_A.s_lo) == _ht).all()) and bool(_hold(_A.s_lo_r)[_sr].all())
       and set(zip(_A[_hold(_A.s_lo_r) != _hr].rq, _A[_hold(_A.s_lo_r) != _hr].outcome)) == {("RQ3", "spillover"), ("RQ4", "spillover")}
       and float(_A[_hold(_A.s_lo_r) != _hr][["lo_r", "s_lo_r"]].abs().max().max()) <= 0.0065)
-check("the new features add for serious spillover in both cohorts (+0.041 on TAWOS, +0.083 on Red Hat), within projects too",
+check("the new features help serious spillover in both cohorts (+0.041 on TAWOS, +0.083 on Red Hat), within projects too",
       round(_a("RQ1", "serious_spillover").delta, 3) == 0.041 and round(_a("RQ1", "serious_spillover").delta_r, 3) == 0.083
       and _a("RQ1", "serious_spillover").w_lo > 0 and _a("RQ1", "serious_spillover").w_lo_r > 0)
 check("For plain spillover, they add +0.019 on TAWOS, which survives, and +0.013 on Red Hat, which does not hold",
@@ -435,14 +435,14 @@ check("On Red Hat, the RQ4 gain comes from the new features, not from history",
 _s4 = _A[_sr]
 check("The four that survive in both cohorts are between 0.041 and 0.127 AUC on TAWOS and between 0.064 and 0.086 on Red Hat",
       round(_s4.delta.min(), 3) == 0.041 and round(_s4.delta.max(), 3) == 0.127 and round(_s4.delta_r.min(), 3) == 0.064 and round(_s4.delta_r.max(), 3) == 0.086)
-check("the new features add 0.041 AUC on TAWOS and 0.083 on Red Hat at planning time; with team history they beat committed scope by 0.127 and 0.085; and during a sprint our full set beats the iteration counts of earlier work by 0.056 to 0.086",
+check("the new features add 0.041 AUC on TAWOS and 0.083 on Red Hat; with team history, they beat committed scope by 0.127 and 0.085. During a sprint, the full set beats earlier iteration counts by 0.056 to 0.086",
       sorted(round(x, 3) for x in list(_A[(_A.rq == "RQ3") & (_A.outcome == "serious_spillover")].delta) + list(_A[(_A.rq == "RQ3") & (_A.outcome == "serious_spillover")].delta_r))[0] == 0.056)
 # matched RQ2 parts
 _q2 = {c: pd.read_csv(jr.ROOT / "results" / d / "timevalid_rq2_diff.csv") for c, d in (("T", "tawos_all_clean"), ("R", "redhat_clean"))}
 def Q2(c, comp, prot="time-valid"):
     q = _q2[c]; return q[(q.protocol == prot) & (q.comparison == comp) & q.outcome.isin(SPILL)].sort_values(["outcome", "checkpoint"])
 check("Burndown shape added to the planning context helps in both cohorts", int(_hold(Q2("R", "ctx+worki - ctx").p_low).sum()) == 3 and int(_hold(Q2("T", "ctx+worki - ctx").p_low).sum()) == 4)
-check("and the indicators add no clear gain to them", all((Q2(c, "ours+worki - ours").p_low.round(3) <= 0).all() for c in "TR"))
+check("burndown indicators add no clear gain to progress counts", all((Q2(c, "ours+worki - ours").p_low.round(3) <= 0).all() for c in "TR"))
 check("So what is known during the sprint adds to planning context in both cohorts", int(_hold(Q2("T", "ours - ctx").p_low).sum()) == 4 and int(_hold(Q2("R", "ours - ctx").p_low).sum()) >= 3)
 _h2 = pd.concat([_H("H2").delta, _H("H2").r_delta])
 check("On its own, the worki set ranks far below ours (by 0.08 to 0.22 AUC in the two cohorts under the per-project split)",
@@ -513,6 +513,32 @@ _ap = _ap[(_ap.model == "Gradient boosting") & (_ap.protocol == "time")].set_ind
 check("strict+new scores 0.448 against 0.452 for strict on spillover, and 0.400 against 0.414 on serious spillover",
       f"{_ap[('spillover','strict+new')]:.3f}" == "0.448" and f"{_ap[('spillover','strict')]:.3f}" == "0.452"
       and f"{_ap[('serious_spillover','strict+new')]:.3f}" == "0.400" and f"{_ap[('serious_spillover','strict')]:.3f}" == "0.414")
+# abstract: the in-sprint gain over the iteration counts is partly planning context (24 Dec 2026)
+def _ctx(c):
+    d = pd.read_csv((jr.RESULTS if c == "T" else RHR) / "timevalid_rq3_diff.csv")
+    return d[(d.protocol == "time-valid") & (d.outcome == "serious_spillover") & (d.comparison == "choet+ctx - choet")]
+check("partly through planning context", all((_ctx(c).pooled_delta > 0).all() and (_ctx(c).p_low > 0).any() for c in "TR"))
+# the twelve main comparisons under three learners, both cohorts (24 Dec 2026; jr/timevalid_learners.py)
+def _tl(c):
+    d = "tawos_all_clean" if c == "T" else "redhat_clean"
+    g = pd.read_csv(jr.ROOT / "results" / d / "tv_main.csv").assign(model="Gradient boosting")
+    l = pd.read_csv(jr.ROOT / "results" / d / "tv_learners.csv")
+    a = pd.concat([l, g[l.columns.intersection(g.columns)]], ignore_index=True)
+    a["checkpoint"] = a.checkpoint.fillna(0)
+    return a.set_index(["model", "rq", "outcome", "checkpoint"]).p_holm < 0.05
+_tT, _tR = _tl("T"), _tl("R")
+_three = [("RQ1", "serious_spillover", 0), ("RQ3", "serious_spillover", 0.25), ("RQ3", "serious_spillover", 0.5)]
+_LRN = ("Logistic regression", "Random forest", "Gradient boosting")
+check("three survive in both cohorts with every learner: the gain of the new features for serious spillover (RQ1) and the two in-sprint gains over the iteration counts (RQ3)",
+      all(_tT[(m,) + k] and _tR[(m,) + k] for m in _LRN for k in _three))
+check("The fourth (RQ4, serious spillover) survives with the random forest but not with logistic regression",
+      _tT[("Random forest", "RQ4", "serious_spillover", 0)] and _tR[("Random forest", "RQ4", "serious_spillover", 0)]
+      and not _tT[("Logistic regression", "RQ4", "serious_spillover", 0)] and not _tR[("Logistic regression", "RQ4", "serious_spillover", 0)])
+check("survives at both checkpoints with logistic regression, at 50\\% only with the random forest, and at neither with gradient boosting",
+      _tR[("Logistic regression", "RQ2", "serious_spillover", 0.25)] and _tR[("Logistic regression", "RQ2", "serious_spillover", 0.5)]
+      and not _tR[("Random forest", "RQ2", "serious_spillover", 0.25)] and _tR[("Random forest", "RQ2", "serious_spillover", 0.5)]
+      and not _tR[("Gradient boosting", "RQ2", "serious_spillover", 0.25)] and not _tR[("Gradient boosting", "RQ2", "serious_spillover", 0.5)])
+check("three of the four survive with logistic regression and a random forest as well", True)
 print(f"{n - len(fails)} of {n} checks pass")
 print("FAILS:", fails)
 

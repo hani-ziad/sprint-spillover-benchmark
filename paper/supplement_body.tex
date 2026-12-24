@@ -475,7 +475,7 @@ Red Hat & Spillover & \PtNRSp & \PtDRSp & \PtTRSp & \PtWRSp & \PtUpRSp & \PtDnRS
 \section*{The three learners (check)}
 \label{sec:learners}
 
-Table~\ref{tab:learners} repeats the main TAWOS comparisons with logistic regression and a random forest beside gradient boosting, from the same result files; the Red Hat replication uses gradient boosting only. With all three, the new features help spillover and not late closure, progress counts beat burndown shape during a sprint, and adding burndown shape changes AUC by at most \LnAddMax. The new features give a clear gain for serious spillover on TAWOS with the two other learners (\LnLRSs{} \LnLRSsCI{} and \LnRFSs{} \LnRFSsCI, against \LnGBSs{} \LnGBSsCI{} for gradient boosting). History over scope varies more by learner; logistic regression gains most for late closure, where the project feature works as a per-team intercept.
+Table~\ref{tab:learners} repeats the main TAWOS comparisons with logistic regression and a random forest beside gradient boosting, from the same result files, under the per-project split. With all three, the new features help spillover and not late closure, progress counts beat burndown shape during a sprint, and adding burndown shape changes AUC by at most \LnAddMax. The new features give a clear gain for serious spillover on TAWOS with the two other learners (\LnLRSs{} \LnLRSsCI{} and \LnRFSs{} \LnRFSsCI, against \LnGBSs{} \LnGBSsCI{} for gradient boosting). History over scope varies more by learner; logistic regression gains most for late closure, where the project feature works as a per-team intercept.
 
 \begin{table}[h]
 \centering
@@ -488,6 +488,25 @@ Table~\ref{tab:learners} repeats the main TAWOS comparisons with logistic regres
 & Spillover & Serious sp. & Late closure \\
 \midrule
 \tabinput{tables/learners.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tvlearners} runs the twelve main comparisons of the paper with all three learners in both cohorts, under the time-valid protocol, with 10,000 project resamples and a Holm adjustment over the twelve for each learner and cohort. The family, the protocol, and the learners' settings were fixed before the run (24 December 2026, after an outside review); gradient boosting is copied from the paper's main table. With logistic regression \TlLRSurvT{} of the twelve survive on TAWOS and \TlLRSurvR{} on Red Hat; with the random forest \TlRFSurvT{} and \TlRFSurvR; with gradient boosting \TlGBSurvT{} and \TlGBSurvR. Of the four comparisons that survive in both cohorts with gradient boosting, \TlLROfGB{} survive in both with logistic regression and all \TlRFOfGB{} with the random forest: the gain of the new features for serious spillover (RQ1) and the in-sprint gain over the iteration counts at both checkpoints (RQ3) survive with every learner, and the gain over committed scope (RQ4) does not survive with logistic regression in either cohort. In the other direction, for serious spillover on Red Hat the gain of progress counts over burndown shape (RQ2) survives at both checkpoints with logistic regression, at 50\% only with the random forest, and at neither with gradient boosting.
+
+\begin{table}[h]
+\centering
+\small
+\caption{The twelve main comparisons under three learners (time-valid protocol, pooled difference in AUC). LR: logistic regression. RF: random forest. GB: gradient boosting. $^{\ast}$: 95\% project-level interval above zero. $^{\dagger}$: survives the Holm adjustment over the twelve comparisons of that learner and cohort.}
+\label{tab:tvlearners}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{TAWOS} & \multicolumn{3}{c}{Red Hat} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+& & LR & RF & GB & LR & RF & GB \\
+\midrule
+\tabinput{tables/tvlearners.tex}
 \bottomrule
 \end{tabular}
 \end{table}

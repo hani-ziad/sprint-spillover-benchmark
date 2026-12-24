@@ -112,7 +112,7 @@ def wide(m):
 def main():
     src = (PAPER / "main.tex").read_text()
     rest = src.split(r"\begin{document}", 1)[1]
-    names = ["numbers", "textnums", "tvnums", "reopennums", "peoplenums", "extranums", "learnernums", "answernums"]
+    names = ["numbers", "textnums", "tvnums", "reopennums", "peoplenums", "extranums", "learnernums", "answernums", "tvlearnernums"]
     macros = "\n".join(inline(f"tables/{n}.tex") for n in names if (PAPER / "tables" / f"{n}.tex").exists())
     abstract = rest[rest.index(r"\begin{abstract}") + len(r"\begin{abstract}"):rest.index(r"\end{abstract}")].strip()
     kw = rest[rest.index(r"\begin{IEEEkeywords}") + len(r"\begin{IEEEkeywords}"):rest.index(r"\end{IEEEkeywords}")].strip()

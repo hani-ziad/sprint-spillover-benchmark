@@ -290,6 +290,14 @@
 \newcommand{\XgainR}{1}
 \newcommand{\NfT}{330}
 \newcommand{\NfR}{583}
+\newcommand{\TlLRSurvT}{7}
+\newcommand{\TlRFSurvT}{10}
+\newcommand{\TlGBSurvT}{10}
+\newcommand{\TlLRSurvR}{6}
+\newcommand{\TlRFSurvR}{5}
+\newcommand{\TlGBSurvR}{4}
+\newcommand{\TlLROfGB}{3}
+\newcommand{\TlRFOfGB}{4}
 \begin{document}
 \begin{center}
 {\Large\bfseries Supplementary Material\par}
@@ -927,7 +935,7 @@ Red Hat & Spillover & \PtNRSp & \PtDRSp & \PtTRSp & \PtWRSp & \PtUpRSp & \PtDnRS
 \section*{The three learners (check)}
 \label{sec:learners}
 
-Table~\ref{tab:learners} repeats the main TAWOS comparisons with logistic regression and a random forest beside gradient boosting, from the same result files; the Red Hat replication uses gradient boosting only. With all three, the new features help spillover and not late closure, progress counts beat burndown shape during a sprint, and adding burndown shape changes AUC by at most \LnAddMax. The new features give a clear gain for serious spillover on TAWOS with the two other learners (\LnLRSs{} \LnLRSsCI{} and \LnRFSs{} \LnRFSsCI, against \LnGBSs{} \LnGBSsCI{} for gradient boosting). History over scope varies more by learner; logistic regression gains most for late closure, where the project feature works as a per-team intercept.
+Table~\ref{tab:learners} repeats the main TAWOS comparisons with logistic regression and a random forest beside gradient boosting, from the same result files, under the per-project split. With all three, the new features help spillover and not late closure, progress counts beat burndown shape during a sprint, and adding burndown shape changes AUC by at most \LnAddMax. The new features give a clear gain for serious spillover on TAWOS with the two other learners (\LnLRSs{} \LnLRSsCI{} and \LnRFSs{} \LnRFSsCI, against \LnGBSs{} \LnGBSsCI{} for gradient boosting). History over scope varies more by learner; logistic regression gains most for late closure, where the project feature works as a per-team intercept.
 
 \begin{table}[H]
 \centering
@@ -955,6 +963,36 @@ Table~\ref{tab:learners} repeats the main TAWOS comparisons with logistic regres
 \quad Logistic regression & +0.002 & +0.001 & --- \\
 \quad Random forest & $-$0.007$^{\ast}$ & $-$0.001 & --- \\
 \quad Gradient boosting & $-$0.003 & $-$0.004$^{\ast}$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:tvlearners} runs the twelve main comparisons of the paper with all three learners in both cohorts, under the time-valid protocol, with 10,000 project resamples and a Holm adjustment over the twelve for each learner and cohort. The family, the protocol, and the learners' settings were fixed before the run (24 December 2026, after an outside review); gradient boosting is copied from the paper's main table. With logistic regression \TlLRSurvT{} of the twelve survive on TAWOS and \TlLRSurvR{} on Red Hat; with the random forest \TlRFSurvT{} and \TlRFSurvR; with gradient boosting \TlGBSurvT{} and \TlGBSurvR. Of the four comparisons that survive in both cohorts with gradient boosting, \TlLROfGB{} survive in both with logistic regression and all \TlRFOfGB{} with the random forest: the gain of the new features for serious spillover (RQ1) and the in-sprint gain over the iteration counts at both checkpoints (RQ3) survive with every learner, and the gain over committed scope (RQ4) does not survive with logistic regression in either cohort. In the other direction, for serious spillover on Red Hat the gain of progress counts over burndown shape (RQ2) survives at both checkpoints with logistic regression, at 50\% only with the random forest, and at neither with gradient boosting.
+
+\begin{table}[H]
+\centering
+\small
+\caption{The twelve main comparisons under three learners (time-valid protocol, pooled difference in AUC). LR: logistic regression. RF: random forest. GB: gradient boosting. $^{\ast}$: 95\% project-level interval above zero. $^{\dagger}$: survives the Holm adjustment over the twelve comparisons of that learner and cohort.}
+\label{tab:tvlearners}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{TAWOS} & \multicolumn{3}{c}{Red Hat} \\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+& & LR & RF & GB & LR & RF & GB \\
+\midrule
+RQ1 & Spillover & +0.034$^{\ast}$$^{\dagger}$ & +0.019$^{\ast}$$^{\dagger}$ & +0.019$^{\ast}$$^{\dagger}$ & $-$0.001 & +0.007 & +0.013 \\
+RQ1 & Serious spillover & +0.033$^{\ast}$$^{\dagger}$ & +0.029$^{\ast}$$^{\dagger}$ & +0.041$^{\ast}$$^{\dagger}$ & +0.057$^{\ast}$$^{\dagger}$ & +0.069$^{\ast}$$^{\dagger}$ & +0.083$^{\ast}$$^{\dagger}$ \\
+RQ2 & Spillover, 25\% & +0.033$^{\ast}$ & +0.041$^{\ast}$$^{\dagger}$ & +0.039$^{\ast}$$^{\dagger}$ & +0.008$^{\ast}$ & +0.002 & +0.001 \\
+RQ2 & Spillover, 50\% & +0.053$^{\ast}$$^{\dagger}$ & +0.062$^{\ast}$$^{\dagger}$ & +0.057$^{\ast}$$^{\dagger}$ & +0.010$^{\ast}$$^{\dagger}$ & +0.010 & $-$0.001 \\
+RQ2 & Serious spillover, 25\% & +0.073$^{\ast}$$^{\dagger}$ & +0.055$^{\ast}$$^{\dagger}$ & +0.037$^{\ast}$$^{\dagger}$ & +0.027$^{\ast}$$^{\dagger}$ & +0.014 & +0.006 \\
+RQ2 & Serious spillover, 50\% & +0.076$^{\ast}$$^{\dagger}$ & +0.054$^{\ast}$$^{\dagger}$ & +0.063$^{\ast}$$^{\dagger}$ & +0.029$^{\ast}$$^{\dagger}$ & +0.027$^{\ast}$$^{\dagger}$ & +0.010 \\
+RQ3 & Spillover, 25\% & +0.035 & +0.031 & +0.054$^{\ast}$$^{\dagger}$ & +0.023 & +0.017$^{\ast}$ & +0.010 \\
+RQ3 & Spillover, 50\% & +0.044$^{\ast}$ & +0.043$^{\ast}$$^{\dagger}$ & +0.032$^{\ast}$ & +0.026$^{\ast}$ & +0.026$^{\ast}$ & +0.015 \\
+RQ3 & Serious spillover, 25\% & +0.110$^{\ast}$$^{\dagger}$ & +0.068$^{\ast}$$^{\dagger}$ & +0.065$^{\ast}$$^{\dagger}$ & +0.073$^{\ast}$$^{\dagger}$ & +0.087$^{\ast}$$^{\dagger}$ & +0.086$^{\ast}$$^{\dagger}$ \\
+RQ3 & Serious spillover, 50\% & +0.088$^{\ast}$$^{\dagger}$ & +0.057$^{\ast}$$^{\dagger}$ & +0.056$^{\ast}$$^{\dagger}$ & +0.056$^{\ast}$$^{\dagger}$ & +0.092$^{\ast}$$^{\dagger}$ & +0.064$^{\ast}$$^{\dagger}$ \\
+RQ4 & Spillover & +0.029 & +0.032$^{\ast}$ & +0.024 & +0.004 & +0.015$^{\ast}$ & +0.021$^{\ast}$ \\
+RQ4 & Serious spillover & +0.116$^{\ast}$ & +0.105$^{\ast}$$^{\dagger}$ & +0.127$^{\ast}$$^{\dagger}$ & +0.068 & +0.078$^{\ast}$$^{\dagger}$ & +0.085$^{\ast}$$^{\dagger}$ \\
 \bottomrule
 \end{tabular}
 \end{table}
