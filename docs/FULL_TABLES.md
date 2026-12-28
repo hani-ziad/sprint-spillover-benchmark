@@ -102,3 +102,7 @@ Model trained on TAWOS and Red Hat only. Pooled ROC-AUC lead of the model over e
 | rollover | 25% | open share | 350 | 0.853 | 0.402 | +0.450 | +0.385 |  |
 | rollover | 50% | open count | 350 | 0.893 | 0.948 | -0.055 | -0.057 |  |
 | rollover | 50% | open share | 350 | 0.893 | 0.492 | +0.400 | +0.323 |  |
+
+## Hidden issues, MongoDB
+
+Counted on jira.mongodb.org on 29 Dec 2026 with the definition of `jr/visibility.py` (first issue number that entered a sprint to the highest number). File: `results/mongodb_clean/visibility_gaps.csv`. Median 17%, range 9% to 34%.
