@@ -1,13 +1,13 @@
 outcome,checkpoint,score,n,list_size,base_safe,safe_precision,gb_minus_rule,lo,hi
-serious_spillover,0.25,GB ours,242,48,0.3264,0.8333,,,
-serious_spillover,0.25,rule open count,242,48,0.3264,0.7083,0.125,-0.0968,0.1702
-serious_spillover,0.25,rule open share,242,48,0.3264,0.8333,0.0,-0.0952,0.1515
-serious_spillover,0.5,GB ours,242,48,0.3264,0.9792,,,
-serious_spillover,0.5,rule open count,242,48,0.3264,0.9167,0.0625,-0.0385,0.16
-serious_spillover,0.5,rule open share,242,48,0.3264,1.0,-0.0208,-0.1333,0.0294
-serious_rollover,0.25,GB ours,242,48,0.4711,0.9167,,,
-serious_rollover,0.25,rule open count,242,48,0.4711,0.8125,0.1042,-0.2609,0.1522
-serious_rollover,0.25,rule open share,242,48,0.4711,0.8958,0.0208,-0.1538,0.1071
-serious_rollover,0.5,GB ours,242,48,0.4711,1.0,,,
-serious_rollover,0.5,rule open count,242,48,0.4711,0.9167,0.0833,-0.3571,0.1304
-serious_rollover,0.5,rule open share,242,48,0.4711,1.0,0.0,-0.2857,0.0222
+serious_spillover,0.25,GB ours,241,48,0.3361,0.875,,,
+serious_spillover,0.25,rule open count,241,48,0.3361,0.75,0.125,-0.0741,0.125
+serious_spillover,0.25,rule open share,241,48,0.3361,0.875,0.0,-0.12,0.1379
+serious_spillover,0.5,GB ours,241,48,0.3361,0.9792,,,
+serious_spillover,0.5,rule open count,241,48,0.3361,0.9583,0.0208,-0.0357,0.16
+serious_spillover,0.5,rule open share,241,48,0.3361,1.0,-0.0208,-0.1429,0.0
+serious_rollover,0.25,GB ours,241,48,0.473,0.9583,,,
+serious_rollover,0.25,rule open count,241,48,0.473,0.8125,0.1458,-0.24,0.1733
+serious_rollover,0.25,rule open share,241,48,0.473,0.9167,0.0417,-0.1876,0.1429
+serious_rollover,0.5,GB ours,241,48,0.473,1.0,,,
+serious_rollover,0.5,rule open count,241,48,0.473,0.9583,0.0417,-0.25,0.1579
+serious_rollover,0.5,rule open share,241,48,0.473,1.0,0.0,-0.2188,0.04

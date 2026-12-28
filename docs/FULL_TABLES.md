@@ -42,3 +42,17 @@ ctx+worki: planning context plus burndown-shape indicators. choet: iteration cou
 | Red Hat | insprint | serious_spillover | 50% | ours - choet | +0.064 [0.037, 0.091] | 0.001 | +0.075 [0.052, 0.090] |
 | Red Hat | planning | spillover | start | strict+new - scope | +0.021 [0.003, 0.037] | 0.241 | +0.017 [-0.019, 0.036] |
 | Red Hat | planning | serious_spillover | start | strict+new - scope | +0.085 [0.054, 0.130] | 0.001 | +0.087 [0.025, 0.117] |
+| Third | planning | spillover | start | strict+new - strict | +0.029 [-0.011, 0.080] | 0.922 | +0.054 [-0.031, 0.094] |
+| Third | planning | serious_spillover | start | strict+new - strict | +0.019 [0.004, 0.079] | 0.198 | +0.041 [-0.002, 0.130] |
+| Third | insprint | spillover | 25% | ours - ctx+worki | +0.038 [-0.007, 0.071] | 0.922 | +0.062 [-0.005, 0.085] |
+| Third | insprint | spillover | 50% | ours - ctx+worki | +0.063 [0.012, 0.096] | 0.006 | +0.093 [0.025, 0.096] |
+| Third | insprint | serious_spillover | 25% | ours - ctx+worki | +0.012 [-0.006, 0.078] | 0.922 | +0.018 [0.016, 0.060] |
+| Third | insprint | serious_spillover | 50% | ours - ctx+worki | +0.019 [0.006, 0.041] | 0.120 | +0.042 [0.013, 0.054] |
+| Third | insprint | spillover | 25% | ours - choet | +0.049 [0.001, 0.082] | 0.296 | +0.078 [-0.017, 0.083] |
+| Third | insprint | spillover | 50% | ours - choet | +0.041 [0.010, 0.053] | 0.037 | +0.052 [-0.018, 0.056] |
+| Third | insprint | serious_spillover | 25% | ours - choet | +0.069 [0.026, 0.149] | 0.023 | +0.064 [0.010, 0.067] |
+| Third | insprint | serious_spillover | 50% | ours - choet | +0.028 [-0.034, 0.079] | 0.922 | +0.035 [-0.066, 0.043] |
+| Third | planning | spillover | start | strict+new - scope | +0.009 [-0.045, 0.038] | 1.000 | -0.006 [-0.076, 0.012] |
+| Third | planning | serious_spillover | start | strict+new - scope | +0.029 [-0.074, 0.129] | 1.000 | -0.021 [-0.097, 0.112] |
+
+The third cohort was not part of the plan for these twelve; its rows are given for completeness.

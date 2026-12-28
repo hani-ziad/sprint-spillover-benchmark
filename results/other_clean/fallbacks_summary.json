@@ -1,0 +1,23 @@
+{
+ "pairs": 8269,
+ "sprints": 831,
+ "projects": 7,
+ "test_sprints": 253,
+ "fb_sprint_pair_share": 0.13181763211996614,
+ "fb_sprint_sprints_with_any": 228,
+ "fb_sprint_projects_with_any": 7,
+ "fb_sprint_test_sprints_free": 210,
+ "fb_sp_pair_share": 0.021768049340911838,
+ "fb_sp_sprints_with_any": 78,
+ "fb_sp_projects_with_any": 5,
+ "fb_sp_test_sprints_free": 220,
+ "fb_res_pair_share": 0.0026605393638892247,
+ "fb_res_sprints_with_any": 12,
+ "fb_res_projects_with_any": 1,
+ "fb_res_test_sprints_free": 253,
+ "fb_any_pair_share": 0.15237634538638287,
+ "fb_any_sprints_with_any": 269,
+ "fb_any_projects_with_any": 7,
+ "fb_any_test_sprints_free": 180,
+ "test_sprints_free_sprint_and_res": 210
+}

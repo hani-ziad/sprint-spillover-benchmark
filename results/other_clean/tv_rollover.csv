@@ -1,19 +1,19 @@
 outcome,n,positives,score,auc,within_auc,projects,delta,lo,hi,p,w_delta,w_lo,w_hi
-rollover,242,153,GB scope,0.8356,0.7314,6,,,,,,,
-rollover,242,153,GB strict,0.8239,0.7292,6,,,,,,,
-rollover,242,153,GB strict+new,0.8324,0.7463,6,,,,,,,
-rollover,242,153,strict+new - strict,,,6,0.0086,-0.0362,0.0406,0.4479,0.0171,-0.083,0.1447
-rollover,242,153,strict+new - scope,,,6,-0.0032,-0.0449,0.0624,0.9321,0.0149,-0.0917,0.2418
-rollover,242,153,strict - scope,,,6,-0.0118,-0.0301,0.0268,0.6503,-0.0022,-0.0154,0.0978
-rollover,242,153,rule committed_issue_count,0.7933,0.7424,6,0.0391,-0.0835,0.1031,0.3727,0.0038,-0.2391,0.1284
-rollover,242,153,rule carried_in_share,0.5937,0.5312,6,0.2387,0.03,0.3313,0.0171,0.2151,-0.1051,0.237
-rollover,242,153,rule median_issue_age_days,0.7107,0.6321,6,0.1217,-0.0487,0.2075,0.0989,0.1142,-0.2963,0.1758
-serious_rollover,242,128,GB scope,0.6032,0.602,6,,,,,,,
-serious_rollover,242,128,GB strict,0.6267,0.5667,6,,,,,,,
-serious_rollover,242,128,GB strict+new,0.6544,0.6141,6,,,,,,,
-serious_rollover,242,128,strict+new - strict,,,6,0.0277,-0.023,0.0497,0.2387,0.0475,-0.0492,0.054
-serious_rollover,242,128,strict+new - scope,,,6,0.0512,-0.0973,0.1699,0.4317,0.0121,-0.1224,0.1808
-serious_rollover,242,128,strict - scope,,,6,0.0235,-0.1111,0.152,0.7461,-0.0353,-0.0712,0.1495
-serious_rollover,242,128,rule committed_issue_count,0.6817,0.5837,6,-0.0273,-0.3104,0.1274,0.7723,0.0304,-0.3575,0.1454
-serious_rollover,242,128,rule carried_in_share,0.614,0.5805,6,0.0404,-0.2265,0.1434,0.7787,0.0336,-0.2951,0.0602
-serious_rollover,242,128,rule median_issue_age_days,0.709,0.6281,6,-0.0546,-0.3158,0.0784,0.6733,-0.0139,-0.4252,0.012
+rollover,241,153,GB scope,0.8109,0.7366,6,,,,,,,
+rollover,241,153,GB strict,0.8162,0.7326,6,,,,,,,
+rollover,241,153,GB strict+new,0.8271,0.7509,6,,,,,,,
+rollover,241,153,strict+new - strict,,,6,0.0109,-0.0599,0.0613,0.5711,0.0183,-0.1042,0.0692
+rollover,241,153,strict+new - scope,,,6,0.0162,-0.0175,0.0684,0.4109,0.0143,0.0103,0.0791
+rollover,241,153,strict - scope,,,6,0.0053,-0.0422,0.0637,0.7171,-0.004,-0.0132,0.1258
+rollover,241,153,rule committed_issue_count,0.7841,0.7444,6,0.043,-0.0231,0.1098,0.2559,0.0065,-0.0688,0.0523
+rollover,241,153,rule carried_in_share,0.6026,0.5271,6,0.2245,0.0213,0.3056,0.0191,0.2238,-0.0037,0.2382
+rollover,241,153,rule median_issue_age_days,0.6921,0.6272,6,0.135,0.0552,0.2049,0.0029,0.1237,-0.0406,0.1767
+serious_rollover,241,127,GB scope,0.6388,0.6302,6,,,,,,,
+serious_rollover,241,127,GB strict,0.6045,0.5541,6,,,,,,,
+serious_rollover,241,127,GB strict+new,0.639,0.6166,6,,,,,,,
+serious_rollover,241,127,strict+new - strict,,,6,0.0345,-0.031,0.0656,0.2383,0.0625,-0.14,0.0765
+serious_rollover,241,127,strict+new - scope,,,6,0.0002,-0.1405,0.0565,0.9001,-0.0136,-0.1686,0.0005
+serious_rollover,241,127,strict - scope,,,6,-0.0343,-0.1363,0.0301,0.2845,-0.0761,-0.0801,-0.0063
+serious_rollover,241,127,rule committed_issue_count,0.6704,0.5867,6,-0.0314,-0.3444,0.1542,0.7537,0.0299,-0.2995,0.0763
+serious_rollover,241,127,rule carried_in_share,0.6262,0.5781,6,0.0127,-0.3007,0.1279,0.9795,0.0385,-0.2667,0.0702
+serious_rollover,241,127,rule median_issue_age_days,0.7124,0.6316,6,-0.0734,-0.3443,0.0871,0.6319,-0.015,-0.3822,0.0158

@@ -57,5 +57,20 @@ def merge():
     b.to_csv(OUT / "blind_sheet.csv", index=False); print(len(b)); print(b.head())
 
 
+def rekey():
+    """Recompute the hidden status of the drawn pairs after the resolution log of a cohort was added (rows unchanged)."""
+    raw = jr.RAW; asof.load(raw); D.use_raw(raw)
+    k = pd.read_csv(OUT / "KEY_do_not_open_before_rating.csv")
+    f = pd.read_csv(jr.DATA / "planning_frame.csv", usecols=["sprint_id", "nonempty"]); f = f[f.nonempty.astype(bool)]
+    info = p2d.load_reconstructed_sprints()[["sprint_id", "start_date", "end_date"]]
+    pairs = []; ratios(raw, f[["sprint_id"]].merge(info, on="sprint_id"), pairs)
+    iss = pd.read_csv(raw / "tawos_issue.csv", usecols=["ID", "Issue_Key"]).astype({"ID": str}).set_index("ID").Issue_Key
+    m = {(a, iss.get(str(b))): c for a, b, c in pairs}
+    here = k.cohort == jr.DATA.name
+    new = [m.get((a, b), "not committed") for a, b in zip(k.sprint_id[here], k.key[here])]
+    print("changed", int((k.status[here] != new).sum()), "of", int(here.sum())); print(pd.crosstab(k.status[here], pd.Series(new, index=k.index[here])))
+    k.loc[here, "status"] = new; k.to_csv(OUT / "KEY_do_not_open_before_rating.csv", index=False)
+
+
 if __name__ == "__main__":
-    merge() if sys.argv[1:] == ["merge"] else draw()
+    {"merge": merge, "rekey": rekey}.get((sys.argv[1:] or [""])[0], draw)()
