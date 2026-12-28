@@ -1,0 +1,19 @@
+outcome,n,positives,score,auc,within_auc,projects,delta,lo,hi,p,w_delta,w_lo,w_hi
+rollover,121,102,GB scope,0.8756,0.8776,5,,,,,,,
+rollover,121,102,GB strict,0.8506,0.8215,5,,,,,,,
+rollover,121,102,GB strict+new,0.83,0.8068,5,,,,,,,
+rollover,121,102,strict+new - strict,,,5,-0.0206,-0.0672,0.0649,0.5417,-0.0147,-0.048,0.0769
+rollover,121,102,strict+new - scope,,,5,-0.0457,-0.1283,-0.0085,0.0343,-0.0708,-0.2403,-0.0184
+rollover,121,102,strict - scope,,,5,-0.025,-0.1623,0.0386,0.3507,-0.056,-0.3043,0.0224
+rollover,121,102,rule committed_issue_count,0.878,0.8982,5,-0.048,-0.2238,-0.0141,0.0089,-0.0914,-0.2759,-0.0665
+rollover,121,102,rule carried_in_share,0.6161,0.7242,5,0.2139,-0.1968,0.2973,0.1663,0.0826,-0.1532,0.166
+rollover,121,102,rule median_issue_age_days,0.5433,0.5988,5,0.2866,-0.002,0.4909,0.0613,0.208,-0.0343,0.3004
+serious_rollover,121,85,GB scope,0.727,0.6923,5,,,,,,,
+serious_rollover,121,85,GB strict,0.6732,0.5882,5,,,,,,,
+serious_rollover,121,85,GB strict+new,0.7675,0.7119,5,,,,,,,
+serious_rollover,121,85,strict+new - strict,,,5,0.0943,0.0519,0.2727,0.0001,0.1236,0.0747,0.3043
+serious_rollover,121,85,strict+new - scope,,,5,0.0405,-0.061,0.2208,0.3965,0.0196,-0.1469,0.1087
+serious_rollover,121,85,strict - scope,,,5,-0.0538,-0.2693,0.0778,0.4341,-0.104,-0.4189,0.0021
+serious_rollover,121,85,rule committed_issue_count,0.7034,0.6476,5,0.0641,-0.0153,0.1473,0.1369,0.0643,-0.0472,0.0999
+serious_rollover,121,85,rule carried_in_share,0.6255,0.6285,5,0.142,-0.1941,0.2107,0.1709,0.0833,-0.1087,0.1382
+serious_rollover,121,85,rule median_issue_age_days,0.5912,0.598,5,0.1763,0.0083,0.2809,0.0335,0.1138,-0.0894,0.1827

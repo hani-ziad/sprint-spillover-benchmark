@@ -1,0 +1,18 @@
+{
+ "nonempty": 473,
+ "committed_matches_frame": 1.0,
+ "unresolved_ratio_matches_carry": 1.0,
+ "unresolved_pairs": 3838,
+ "rolled_pairs": 3406,
+ "share_unresolved_rolled": 0.887441375716519,
+ "share_unresolved_with_history": 0.9971339239187077,
+ "spillover_rate": 0.9217758985200846,
+ "rollover_rate": 0.8583509513742071,
+ "serious_spillover_rate": 0.7949260042283298,
+ "serious_rollover_rate": 0.7040169133192389,
+ "spearman_ratio": 0.7867633385823669,
+ "median_carry": 0.5,
+ "median_rollover": 0.4375,
+ "sprints_resolving_none": 0.08879492600422834,
+ "sprints_rolling_all": 0.05496828752642706
+}

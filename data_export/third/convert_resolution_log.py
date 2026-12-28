@@ -8,6 +8,9 @@ import json, sys
 from pathlib import Path
 import pandas as pd
 
+RAW = "data/raw/other"
+if sys.argv[1] == "--raw":      # another cohort folder, e.g. --raw data/raw/mongodb mongodb_res.json
+    RAW = sys.argv[2]; del sys.argv[1:3]
 rows = []
 for n, p in enumerate(sys.argv[1:]):
     d = json.loads(Path(p).read_text()); assert not d["errors"], d["errors"][:5]
@@ -15,9 +18,9 @@ for n, p in enumerate(sys.argv[1:]):
     print(d["origin"], d["issues"], "issues", len(d["log"]), "events")
 f = pd.DataFrame(rows, columns=["i", "f", "a", "b", "t"])
 f["t"] = pd.to_datetime(f.t, utc=True).dt.tz_convert(None).dt.strftime("%Y-%m-%d %H:%M:%S")
-iss = pd.read_csv("data/raw/other/tawos_issue.csv", usecols=["ID", "Resolution_Date"])
+iss = pd.read_csv(RAW + "/tawos_issue.csv", usecols=["ID", "Resolution_Date"])
 f = f[f.i.isin(set(iss.ID))].sort_values(["i", "t"], kind="stable")
-f.to_csv("data/raw/other/tawos_resolution_log.csv", index=False, header=False)
+f.to_csv(RAW + "/tawos_resolution_log.csv", index=False, header=False)
 last = f.groupby("i").last(); m = iss.set_index("ID").join(last)
 has = m.b.notna(); ok = (m.b[has].str.strip() != "") == m.Resolution_Date[has].notna()
 same = (pd.to_datetime(m.Resolution_Date) - pd.to_datetime(m.t)).abs().dt.total_seconds() < 120
