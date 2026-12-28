@@ -1,0 +1,15 @@
+org,cohort,projects,n,not_serious,d_open_count,d_open_share
+Apache,tawos_all_clean,2,51,7,-0.109,-0.131
+Appcelerator,tawos_all_clean,6,193,15,0.053,0.125
+Atlassian,tawos_all_clean,6,150,21,0.079,0.312
+Hyperledger,tawos_all_clean,4,75,16,0.1,0.147
+LSST,tawos_all_clean,1,91,6,-0.043,0.097
+Moodle,tawos_all_clean,1,17,2,,
+MuleSoft,tawos_all_clean,2,94,33,0.189,0.02
+Sonatype,tawos_all_clean,1,30,16,0.295,0.112
+Spring,tawos_all_clean,2,25,6,0.057,0.009
+Red Hat,redhat_clean,17,1530,214,0.148,0.145
+ONAP,other_clean,4,89,29,0.036,0.152
+Percona,other_clean,2,43,5,-0.061,0.168
+SonarSource,other_clean,1,121,49,0.112,0.055
+MongoDB,mongodb_clean,8,469,96,0.049,0.112

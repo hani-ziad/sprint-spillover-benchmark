@@ -138,3 +138,9 @@ B. Would a warning have helped? (`jr/warn_value.py`) A simulation on past sprint
 - TAWOS, Red Hat (own models), MongoDB (transferred model). 95% intervals from 10,000 project resamples, for the model
   against the best of the four other policies at each t and against each rule.
 - Reported whatever it shows. It says nothing about whether a team that is warned can change the outcome.
+
+## Addendum 5 (29 Dec 2026, exploratory, after review; fixed before running)
+
+Organisations (`jr/org_level.py`). Same saved scores at 25%, serious spillover. (a) The two leads on TAWOS with its nine
+organisations resampled instead of projects. (b) The two leads inside each of the 14 organisations that has at least
+five sprints of each class, and in how many of them the model leads. Reported whatever it shows.

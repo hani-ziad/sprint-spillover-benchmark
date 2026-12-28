@@ -165,3 +165,22 @@ Net benefit per 100 sprints (`results/warn_value.csv`):
 | mongodb_clean   | 0.7 |  469 |   0.8  |          0.71 |               41 |       79 |      42.29 |           32.91 |           37.67 |       31.77 |          0 | open share   |           9.38 |           -5.98 |           47.75 |     4.62 |     -3.5  |     19.01 |           4.62 |           -3.5  |           19.01 |      10.52 |       -5.18 |       51.48 |
 | mongodb_clean   | 0.8 |  469 |   0.8  |          0.55 |               23 |      139 |      30.28 |           30.92 |           17.27 |       -2.35 |          0 | open count   |          -0.64 |           -6.3  |           10.22 |    -0.64 |     -6.3  |     10.22 |          13.01 |            4.91 |           35.96 |      32.62 |        4.72 |      118.08 |
 | mongodb_clean   | 0.9 |  469 |   0.8  |          0.33 |               10 |      227 |      11.94 |            4.48 |           -9.17 |     -104.69 |          0 | open count   |           7.46 |          -16.83 |           24.32 |     7.46 |    -16.83 |     24.32 |          21.11 |           -1.04 |           38.3  |     116.63 |       52.45 |      322.28 |
+
+## Early lead by organisation (addendum 5)
+
+| org          | cohort          |   projects |    n |   not_serious |   d_open_count |   d_open_share |
+|:-------------|:----------------|-----------:|-----:|--------------:|---------------:|---------------:|
+| Apache       | tawos_all_clean |          2 |   51 |             7 |         -0.109 |         -0.131 |
+| Appcelerator | tawos_all_clean |          6 |  193 |            15 |          0.053 |          0.125 |
+| Atlassian    | tawos_all_clean |          6 |  150 |            21 |          0.079 |          0.312 |
+| Hyperledger  | tawos_all_clean |          4 |   75 |            16 |          0.1   |          0.147 |
+| LSST         | tawos_all_clean |          1 |   91 |             6 |         -0.043 |          0.097 |
+| Moodle       | tawos_all_clean |          1 |   17 |             2 |        nan     |        nan     |
+| MuleSoft     | tawos_all_clean |          2 |   94 |            33 |          0.189 |          0.02  |
+| Sonatype     | tawos_all_clean |          1 |   30 |            16 |          0.295 |          0.112 |
+| Spring       | tawos_all_clean |          2 |   25 |             6 |          0.057 |          0.009 |
+| Red Hat      | redhat_clean    |         17 | 1530 |           214 |          0.148 |          0.145 |
+| ONAP         | other_clean     |          4 |   89 |            29 |          0.036 |          0.152 |
+| Percona      | other_clean     |          2 |   43 |             5 |         -0.061 |          0.168 |
+| SonarSource  | other_clean     |          1 |  121 |            49 |          0.112 |          0.055 |
+| MongoDB      | mongodb_clean   |          8 |  469 |            96 |          0.049 |          0.112 |
