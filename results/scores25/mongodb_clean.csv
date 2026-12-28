@@ -1,0 +1,939 @@
+sprint_id,project,outcome,y,base,model,open_count,open_count_p,open_share,open_share_p
+MongoDB C Driver__62,MongoDB C Driver,serious_spillover,1,0.56383,0.760751,2.0,0.528889,1.0,0.726884
+MongoDB C Driver__113,MongoDB C Driver,serious_spillover,0,0.56383,0.605589,3.0,0.536785,0.6,0.368443
+MongoDB Java Driver__81,MongoDB Java Driver,serious_spillover,1,0.56383,0.941373,6.0,0.560347,1.0,0.726884
+MongoDB Java Driver__82,MongoDB Java Driver,serious_spillover,0,0.56383,0.753437,5.0,0.552518,0.625,0.390778
+MongoDB Java Driver__107,MongoDB Java Driver,serious_spillover,1,0.56383,0.853268,4.0,0.544663,0.666667,0.428998
+MongoDB C Driver__143,MongoDB C Driver,serious_spillover,0,0.579151,0.980191,22.0,0.706337,1.0,0.705139
+MongoDB Java Driver__123,MongoDB Java Driver,serious_spillover,0,0.579151,0.809923,9.0,0.60564,1.0,0.705139
+MongoDB Java Driver__161,MongoDB Java Driver,serious_spillover,1,0.579151,0.97915,9.0,0.60564,0.9,0.64035
+MongoDB Java Driver__202,MongoDB Java Driver,serious_spillover,1,0.579151,0.519468,8.0,0.597369,0.615385,0.434689
+MongoDB C Driver__205,MongoDB C Driver,serious_spillover,1,0.598765,0.506904,1.0,0.543986,1.0,0.717292
+MongoDB C Driver__286,MongoDB C Driver,serious_spillover,1,0.598765,0.620173,1.0,0.543986,1.0,0.717292
+MongoDB C Driver__304,MongoDB C Driver,serious_spillover,1,0.598765,0.773983,6.0,0.598187,0.75,0.546687
+MongoDB Java Driver__264,MongoDB Java Driver,serious_spillover,1,0.598765,0.262089,9.0,0.629677,0.642857,0.467181
+MongoDB Java Driver__265,MongoDB Java Driver,serious_spillover,1,0.598765,0.838412,9.0,0.629677,1.0,0.717292
+MongoDB Java Driver__298,MongoDB Java Driver,serious_spillover,0,0.598765,0.683842,22.0,0.751529,0.846154,0.616179
+MongoDB C Driver__342,MongoDB C Driver,serious_spillover,1,0.62406,0.961738,8.0,0.642883,1.0,0.749265
+MongoDB Java Driver__321,MongoDB Java Driver,serious_spillover,0,0.62406,0.905485,8.0,0.642883,1.0,0.749265
+MongoDB Java Driver__338,MongoDB Java Driver,serious_spillover,1,0.62406,0.594835,5.0,0.603681,0.833333,0.637954
+MongoDB Java Driver__351,MongoDB Java Driver,serious_spillover,0,0.62406,0.430761,6.0,0.616925,0.428571,0.328214
+MongoDB C Driver__374,MongoDB C Driver,serious_spillover,1,0.637317,0.893027,5.0,0.615639,1.0,0.762745
+MongoDB Java Driver__371,MongoDB Java Driver,serious_spillover,0,0.637317,0.043423,2.0,0.585278,0.2,0.191116
+MongoDB Java Driver__396,MongoDB Java Driver,serious_spillover,1,0.637317,0.709224,2.0,0.585278,0.666667,0.520003
+MongoDB Java Driver__440,MongoDB Java Driver,serious_spillover,1,0.637317,0.584999,3.0,0.595483,1.0,0.762745
+MongoDB Java Driver__454,MongoDB Java Driver,serious_spillover,1,0.637317,0.356549,3.0,0.595483,0.6,0.465681
+MongoDB C Driver__532,MongoDB C Driver,serious_spillover,1,0.659322,0.36603,4.0,0.621101,0.666667,0.528936
+MongoDB C Driver__557,MongoDB C Driver,serious_spillover,1,0.659322,0.745517,12.0,0.711204,0.8,0.641162
+MongoDB C++ Driver__476,MongoDB C++ Driver,serious_spillover,0,0.659322,0.71118,9.0,0.678876,0.75,0.600179
+MongoDB C++ Driver__501,MongoDB C++ Driver,serious_spillover,1,0.659322,0.774127,2.0,0.596877,1.0,0.781976
+MongoDB C++ Driver__548,MongoDB C++ Driver,serious_spillover,0,0.659322,0.071734,0.0,0.572172,0.0,0.09914
+MongoDB C++ Driver__567,MongoDB C++ Driver,serious_spillover,1,0.659322,0.421582,2.0,0.596877,0.666667,0.528936
+MongoDB C++ Driver__575,MongoDB C++ Driver,serious_spillover,0,0.659322,0.594165,1.0,0.584578,1.0,0.781976
+MongoDB Java Driver__485,MongoDB Java Driver,serious_spillover,0,0.659322,0.02546,1.0,0.584578,0.25,0.208201
+MongoDB Java Driver__522,MongoDB Java Driver,serious_spillover,1,0.659322,0.961794,6.0,0.644736,1.0,0.781976
+MongoDB C Driver__741,MongoDB C Driver,serious_spillover,0,0.670118,0.515136,10.0,0.702382,0.666667,0.542153
+MongoDB C++ Driver__632,MongoDB C++ Driver,serious_spillover,0,0.670118,0.61891,1.0,0.580529,1.0,0.789482
+MongoDB C++ Driver__628,MongoDB C++ Driver,serious_spillover,1,0.670118,0.706126,5.0,0.636951,0.714286,0.582659
+MongoDB C++ Driver__673,MongoDB C++ Driver,serious_spillover,1,0.670118,0.972265,7.0,0.663908,0.875,0.708789
+MongoDB C++ Driver__688,MongoDB C++ Driver,serious_spillover,1,0.670118,0.84124,8.0,0.67701,0.888889,0.718603
+MongoDB C Driver__760,MongoDB C Driver,serious_spillover,1,0.691099,0.29141,8.0,0.697208,0.4,0.356395
+MongoDB C Driver__781,MongoDB C Driver,serious_spillover,1,0.691099,0.653004,14.0,0.761504,0.823529,0.692904
+MongoDB C Driver__812,MongoDB C Driver,serious_spillover,0,0.691099,0.67115,13.0,0.751469,0.419355,0.371252
+MongoDB C Driver__836,MongoDB C Driver,serious_spillover,1,0.691099,0.595829,2.0,0.624133,0.5,0.435521
+MongoDB C++ Driver__722,MongoDB C++ Driver,serious_spillover,0,0.691099,0.522476,9.0,0.708585,0.529412,0.459636
+MongoDB C++ Driver__723,MongoDB C++ Driver,serious_spillover,1,0.691099,0.845451,14.0,0.761504,0.736842,0.628598
+MongoDB C++ Driver__756,MongoDB C++ Driver,serious_spillover,1,0.691099,0.893048,25.0,0.853245,0.925926,0.760125
+MongoDB C++ Driver__801,MongoDB C++ Driver,serious_spillover,1,0.691099,0.642738,23.0,0.839068,0.69697,0.597234
+MongoDB Java Driver__749,MongoDB Java Driver,serious_spillover,0,0.691099,0.725993,6.0,0.673722,0.545455,0.472878
+MongoDB Java Driver__779,MongoDB Java Driver,serious_spillover,1,0.691099,0.702931,3.0,0.636826,0.6,0.518073
+MongoDB Java Driver__835,MongoDB Java Driver,serious_spillover,1,0.691099,0.754545,2.0,0.624133,1.0,0.802034
+MongoDB C Driver__865,MongoDB C Driver,serious_spillover,1,0.692033,0.644494,10.0,0.725041,0.833333,0.702601
+MongoDB C Driver__894,MongoDB C Driver,serious_spillover,1,0.692033,0.778234,9.0,0.712459,0.75,0.639576
+MongoDB C Driver__918,MongoDB C Driver,serious_spillover,1,0.692033,0.546025,20.0,0.830917,0.666667,0.571343
+MongoDB C Driver__959,MongoDB C Driver,serious_spillover,1,0.692033,0.946933,16.0,0.793004,0.761905,0.648945
+MongoDB C++ Driver__842,MongoDB C++ Driver,serious_spillover,0,0.692033,0.767465,16.0,0.793004,0.666667,0.571343
+MongoDB C++ Driver__846,MongoDB C++ Driver,serious_spillover,1,0.692033,0.905694,3.0,0.630377,1.0,0.807228
+MongoDB C++ Driver__941,MongoDB C++ Driver,serious_spillover,0,0.692033,0.607989,2.0,0.615758,0.666667,0.571343
+MongoDB C++ Driver__978,MongoDB C++ Driver,serious_spillover,1,0.696653,0.727468,8.0,0.705836,1.0,0.817217
+MongoDB C++ Driver__1055,MongoDB C++ Driver,serious_spillover,1,0.696653,0.781788,9.0,0.719741,0.75,0.641399
+MongoDB C++ Driver__1063,MongoDB C++ Driver,serious_spillover,0,0.696653,0.852339,2.0,0.614832,0.5,0.417092
+MongoDB C++ Driver__1064,MongoDB C++ Driver,serious_spillover,1,0.696653,0.386285,1.0,0.598625,0.333333,0.279791
+MongoDB C++ Driver__1065,MongoDB C++ Driver,serious_spillover,1,0.696653,0.657994,4.0,0.646463,1.0,0.817217
+MongoDB C Driver__1164,MongoDB C Driver,serious_spillover,1,0.709894,0.888767,14.0,0.793013,0.666667,0.582272
+MongoDB C Driver__1255,MongoDB C Driver,serious_spillover,0,0.709894,0.798549,1.0,0.613989,1.0,0.829503
+MongoDB C++ Driver__1066,MongoDB C++ Driver,serious_spillover,1,0.709894,0.823244,4.0,0.660825,1.0,0.829503
+MongoDB C++ Driver__1244,MongoDB C++ Driver,serious_spillover,1,0.709894,0.889476,12.0,0.769934,1.0,0.829503
+MongoDB C Driver__1301,MongoDB C Driver,serious_spillover,1,0.727909,0.463241,4.0,0.679488,0.444444,0.391419
+WiredTiger__1361,WiredTiger,serious_spillover,1,0.727909,0.474235,9.0,0.74845,0.692308,0.623693
+WiredTiger__1395,WiredTiger,serious_spillover,1,0.727909,0.827466,14.0,0.806793,0.823529,0.732315
+WiredTiger__1411,WiredTiger,serious_spillover,1,0.727909,0.544876,14.0,0.806793,0.7,0.630563
+MongoDB C Driver__1481,MongoDB C Driver,serious_spillover,1,0.736717,0.764993,15.0,0.827316,0.6,0.537265
+MongoDB C Driver__1558,MongoDB C Driver,serious_spillover,0,0.736717,0.034697,5.0,0.703132,0.263158,0.230258
+MongoDB C Driver__1602,MongoDB C Driver,serious_spillover,1,0.736717,0.771132,19.0,0.863952,0.826087,0.742616
+MongoDB C Driver__1641,MongoDB C Driver,serious_spillover,1,0.736717,0.927156,21.0,0.87968,0.954545,0.828752
+MongoDB C Driver__1666,MongoDB C Driver,serious_spillover,1,0.736717,0.856487,14.0,0.817018,0.608696,0.545957
+WiredTiger__1467,WiredTiger,serious_spillover,1,0.736717,0.623323,12.0,0.795008,0.631579,0.568683
+WiredTiger__1565,WiredTiger,serious_spillover,1,0.736717,0.909269,15.0,0.827316,1.0,0.853187
+WiredTiger__1597,WiredTiger,serious_spillover,1,0.736717,0.9342,15.0,0.827316,1.0,0.853187
+WiredTiger__1634,WiredTiger,serious_spillover,1,0.736717,0.894778,17.0,0.846527,0.73913,0.670292
+WiredTiger__1670,WiredTiger,serious_spillover,1,0.749099,0.96785,27.0,0.921609,0.9,0.806514
+WiredTiger__1684,WiredTiger,serious_spillover,1,0.749099,0.954898,19.0,0.870367,0.95,0.836877
+WiredTiger__1685,WiredTiger,serious_spillover,1,0.749099,0.969712,22.0,0.892284,0.88,0.793222
+WiredTiger__1714,WiredTiger,serious_spillover,1,0.749099,0.967505,23.0,0.898832,0.958333,0.841546
+WiredTiger__1756,WiredTiger,serious_spillover,1,0.756539,0.969989,27.0,0.926624,0.870968,0.792581
+WiredTiger__1797,WiredTiger,serious_spillover,1,0.756539,0.915409,26.0,0.921586,0.928571,0.829021
+WiredTiger__1827,WiredTiger,serious_spillover,0,0.756539,0.739132,15.0,0.842061,0.625,0.580215
+WiredTiger__1888,WiredTiger,serious_spillover,1,0.756539,0.89472,28.0,0.931362,0.903226,0.813652
+WiredTiger__1925,WiredTiger,serious_spillover,1,0.756539,0.891163,11.0,0.799986,1.0,0.866921
+MongoDB C++ Driver__2030,MongoDB C++ Driver,serious_spillover,0,0.766332,0.012597,0.0,0.66001,0.0,0.093205
+WiredTiger__2033,WiredTiger,serious_spillover,1,0.766332,0.97403,6.0,0.743888,0.857143,0.791217
+WiredTiger__2049,WiredTiger,serious_spillover,1,0.766332,0.91735,23.0,0.90096,0.821429,0.765301
+MongoDB C++ Driver__2093,MongoDB C++ Driver,serious_spillover,0,0.769367,0.748938,3.0,0.710446,1.0,0.874572
+WiredTiger__2075,WiredTiger,serious_spillover,0,0.769367,0.953588,22.0,0.886944,0.916667,0.830577
+WiredTiger__2094,WiredTiger,serious_spillover,1,0.769367,0.943838,16.0,0.844597,0.888889,0.813406
+WiredTiger__2123,WiredTiger,serious_spillover,1,0.769367,0.874654,21.0,0.880663,0.807692,0.755662
+WiredTiger__2124,WiredTiger,serious_spillover,0,0.769367,0.721147,6.0,0.746698,0.857143,0.792176
+WiredTiger__2125,WiredTiger,serious_spillover,1,0.769367,0.775726,17.0,0.852459,0.73913,0.698298
+WiredTiger__2126,WiredTiger,serious_spillover,1,0.769367,0.803591,8.0,0.769135,1.0,0.874572
+WiredTiger__2127,WiredTiger,serious_spillover,1,0.769367,0.790456,17.0,0.852459,0.73913,0.698298
+WiredTiger__2249,WiredTiger,serious_spillover,1,0.777654,0.838191,14.0,0.831287,0.823529,0.774452
+WiredTiger__2250,WiredTiger,serious_spillover,1,0.777654,0.739526,11.0,0.805002,0.733333,0.698583
+WiredTiger__2305,WiredTiger,serious_spillover,1,0.777654,0.626044,8.0,0.775726,0.666667,0.634144
+WiredTiger__2349,WiredTiger,serious_spillover,1,0.777654,0.631878,11.0,0.805002,0.6875,0.65494
+WiredTiger__2350,WiredTiger,serious_spillover,1,0.777654,0.911296,14.0,0.831287,0.777778,0.737738
+WiredTiger__2366,WiredTiger,serious_spillover,1,0.777654,0.958968,17.0,0.854669,0.944444,0.853279
+WiredTiger__2397,WiredTiger,serious_spillover,1,0.786091,0.968368,17.0,0.862741,0.944444,0.859016
+WiredTiger__2436,WiredTiger,serious_spillover,1,0.786091,0.915673,15.0,0.847683,0.789474,0.75385
+WiredTiger__2437,WiredTiger,serious_spillover,1,0.786091,0.797414,11.0,0.813532,0.647059,0.619421
+WiredTiger__2438,WiredTiger,serious_spillover,1,0.786091,0.932388,21.0,0.889108,0.875,0.817409
+WiredTiger__2502,WiredTiger,serious_spillover,1,0.786091,0.884353,19.0,0.876528,0.863636,0.809759
+WiredTiger__2503,WiredTiger,serious_spillover,1,0.786091,0.858936,15.0,0.847683,0.789474,0.75385
+WiredTiger__2504,WiredTiger,serious_spillover,1,0.786091,0.960369,22.0,0.894968,0.956522,0.865385
+WiredTiger__2521,WiredTiger,serious_spillover,1,0.789262,0.864126,6.0,0.766238,1.0,0.885567
+WiredTiger__2522,WiredTiger,serious_spillover,1,0.789262,0.962075,15.0,0.848928,0.9375,0.855064
+WiredTiger__2623,WiredTiger,serious_spillover,1,0.789262,0.960364,20.0,0.883467,0.952381,0.862889
+WiredTiger__2675,WiredTiger,serious_spillover,1,0.789262,0.951991,26.0,0.915678,0.8125,0.774199
+WiredTiger__2676,WiredTiger,serious_spillover,1,0.789262,0.882143,6.0,0.766238,1.0,0.885567
+WiredTiger__2740,WiredTiger,serious_spillover,1,0.789262,0.814642,3.0,0.732533,1.0,0.885567
+WiredTiger__2741,WiredTiger,serious_spillover,1,0.792164,0.949573,19.0,0.878982,0.95,0.861587
+WiredTiger__2755,WiredTiger,serious_spillover,1,0.792164,0.959467,20.0,0.885209,0.833333,0.789765
+WiredTiger__2804,WiredTiger,serious_spillover,1,0.792164,0.964168,27.0,0.921432,0.9,0.833702
+WiredTiger__2805,WiredTiger,serious_spillover,1,0.792164,0.795231,16.0,0.858531,0.727273,0.703578
+WiredTiger__2847,WiredTiger,serious_spillover,1,0.792164,0.897699,23.0,0.902242,0.821429,0.781081
+WiredTiger__2860,WiredTiger,serious_spillover,1,0.792164,0.809318,17.0,0.865651,1.0,0.885439
+WiredTiger__2897,WiredTiger,serious_spillover,1,0.792164,0.710203,13.0,0.835273,0.8125,0.7744
+WiredTiger__2944,WiredTiger,serious_spillover,1,0.79602,0.459285,20.0,0.890352,0.625,0.607587
+WiredTiger__2945,WiredTiger,serious_spillover,1,0.79602,0.585112,23.0,0.90719,0.766667,0.740713
+WiredTiger__2963,WiredTiger,serious_spillover,1,0.79602,0.690916,15.0,0.856342,0.833333,0.792146
+WiredTiger__3007,WiredTiger,serious_spillover,1,0.79602,0.582769,14.0,0.848568,0.608696,0.590659
+WiredTiger__3039,WiredTiger,serious_spillover,1,0.79602,0.45286,16.0,0.863781,0.695652,0.677574
+WiredTiger__3058,WiredTiger,serious_spillover,0,0.79602,0.883812,16.0,0.863781,0.888889,0.828936
+WiredTiger__3059,WiredTiger,serious_spillover,0,0.797045,0.412592,16.0,0.867667,0.695652,0.677541
+WiredTiger__3084,WiredTiger,serious_spillover,1,0.797045,0.788359,6.0,0.774793,0.857143,0.808433
+WiredTiger__3115,WiredTiger,serious_spillover,1,0.797045,0.532494,10.0,0.816609,0.625,0.607639
+WiredTiger__3208,WiredTiger,serious_spillover,1,0.797045,0.730657,12.0,0.835142,0.75,0.726549
+WiredTiger__3235,WiredTiger,serious_spillover,1,0.797045,0.786161,14.0,0.852142,0.823529,0.784942
+WiredTiger__3257,WiredTiger,serious_spillover,1,0.797045,0.822376,12.0,0.835142,0.923077,0.848718
+WiredTiger__3258,WiredTiger,serious_spillover,1,0.797045,0.893702,19.0,0.888346,0.76,0.735044
+MongoDB Compass__3397,MongoDB Compass,serious_spillover,1,0.800251,0.983273,20.0,0.897864,1.0,0.888097
+MongoDB Compass__3413,MongoDB Compass,serious_spillover,1,0.800251,0.944315,13.0,0.847574,1.0,0.888097
+WiredTiger__3348,WiredTiger,serious_spillover,1,0.800251,0.846648,22.0,0.909255,0.814815,0.780435
+WiredTiger__3349,WiredTiger,serious_spillover,1,0.800251,0.785553,19.0,0.891706,0.678571,0.663123
+WiredTiger__3372,WiredTiger,serious_spillover,1,0.800251,0.829654,25.0,0.924203,0.806452,0.774156
+WiredTiger__3445,WiredTiger,serious_spillover,1,0.800251,0.68692,21.0,0.90371,0.7,0.683562
+WiredTiger__3479,WiredTiger,serious_spillover,1,0.800251,0.929334,41.0,0.972016,0.773585,0.748262
+WiredTiger__3520,WiredTiger,serious_spillover,1,0.800251,0.964987,29.0,0.94062,0.828571,0.790488
+WiredTiger__3546,WiredTiger,serious_spillover,0,0.800251,0.909504,33.0,0.95366,0.785714,0.758043
+MongoDB Compass__3544,MongoDB Compass,serious_spillover,1,0.804073,0.914146,8.0,0.803999,1.0,0.890632
+MongoDB Compass__3637,MongoDB Compass,serious_spillover,1,0.804073,0.899693,13.0,0.85091,0.928571,0.856691
+MongoDB Compass__3650,MongoDB Compass,serious_spillover,0,0.804073,0.86812,7.0,0.79338,1.0,0.890632
+MongoDB Compass__3685,MongoDB Compass,serious_spillover,1,0.804073,0.895727,11.0,0.833362,1.0,0.890632
+MongoDB Compass__3750,MongoDB Compass,serious_spillover,1,0.804073,0.729278,7.0,0.79338,0.777778,0.75684
+MongoDB Compass__3785,MongoDB Compass,serious_spillover,1,0.804073,0.905823,16.0,0.874344,1.0,0.890632
+WiredTiger__3567,WiredTiger,serious_spillover,1,0.804073,0.6468,29.0,0.942603,0.630435,0.621925
+WiredTiger__3598,WiredTiger,serious_spillover,0,0.804073,0.779914,36.0,0.963068,0.631579,0.623089
+WiredTiger__3641,WiredTiger,serious_spillover,1,0.804073,0.78157,33.0,0.955335,0.634615,0.62617
+WiredTiger__3642,WiredTiger,serious_spillover,0,0.804073,0.840512,19.0,0.894551,0.38,0.357515
+WiredTiger__3728,WiredTiger,serious_spillover,1,0.804073,0.798546,24.0,0.921895,0.685714,0.676335
+WiredTiger__3776,WiredTiger,serious_spillover,1,0.804073,0.806233,24.0,0.921895,0.705882,0.695141
+MongoDB Compass__3818,MongoDB Compass,serious_spillover,1,0.806528,0.879184,13.0,0.85488,1.0,0.891494
+MongoDB Compass__3886,MongoDB Compass,serious_spillover,1,0.806528,0.742474,8.0,0.806824,0.615385,0.612871
+MongoDB Compass__3911,MongoDB Compass,serious_spillover,1,0.806528,0.948084,8.0,0.806824,1.0,0.891494
+MongoDB Compass__3945,MongoDB Compass,serious_spillover,1,0.806528,0.953275,11.0,0.836968,0.916667,0.851865
+MongoDB Compass__4012,MongoDB Compass,serious_spillover,1,0.806528,0.974409,18.0,0.892573,1.0,0.891494
+MongoDB Compass__4041,MongoDB Compass,serious_spillover,1,0.806528,0.966173,13.0,0.85488,0.8125,0.786394
+MongoDB Compass__4055,MongoDB Compass,serious_spillover,1,0.806528,0.984026,13.0,0.85488,1.0,0.891494
+WiredTiger__3848,WiredTiger,serious_spillover,1,0.806528,0.610861,17.0,0.885798,0.708333,0.702106
+WiredTiger__3902,WiredTiger,serious_spillover,1,0.806528,0.532492,14.0,0.863206,0.636364,0.633953
+WiredTiger__3903,WiredTiger,serious_spillover,1,0.806528,0.433268,11.0,0.836968,0.647059,0.644513
+WiredTiger__3905,WiredTiger,serious_spillover,1,0.806528,0.783239,14.0,0.863206,0.736842,0.72699
+WiredTiger__3904,WiredTiger,serious_spillover,1,0.806528,0.447486,11.0,0.836968,0.611111,0.608521
+WiredTiger__3943,WiredTiger,serious_spillover,0,0.806528,0.507754,8.0,0.806824,0.421053,0.407908
+WiredTiger__4099,WiredTiger,serious_spillover,1,0.806528,0.234779,8.0,0.806824,0.571429,0.567388
+MongoDB Compass__4109,MongoDB Compass,serious_spillover,1,0.807573,0.973347,10.0,0.828064,1.0,0.892874
+MongoDB Compass__4159,MongoDB Compass,serious_spillover,1,0.807573,0.950489,9.0,0.817962,0.818182,0.792454
+MongoDB Compass__4187,MongoDB Compass,serious_spillover,1,0.807573,0.962263,13.0,0.855706,1.0,0.892874
+MongoDB Compass__4244,MongoDB Compass,serious_spillover,1,0.807573,0.948502,6.0,0.784908,1.0,0.892874
+MongoDB Compass__4316,MongoDB Compass,serious_spillover,0,0.807573,0.812684,6.0,0.784908,0.75,0.740206
+MongoDB Shell__4331,MongoDB Shell,serious_spillover,0,0.807573,0.338788,5.0,0.772965,0.555556,0.552844
+WiredTiger__4100,WiredTiger,serious_spillover,1,0.807573,0.548258,10.0,0.828064,0.625,0.624886
+WiredTiger__4146,WiredTiger,serious_spillover,1,0.807573,0.477616,13.0,0.855706,0.684211,0.682344
+WiredTiger__4147,WiredTiger,serious_spillover,0,0.807573,0.366324,13.0,0.855706,0.541667,0.53806
+WiredTiger__4172,WiredTiger,serious_spillover,1,0.807573,0.897743,18.0,0.893491,0.9,0.844366
+WiredTiger__4222,WiredTiger,serious_spillover,1,0.807573,0.50049,17.0,0.886707,0.809524,0.786274
+WiredTiger__4278,WiredTiger,serious_spillover,1,0.807573,0.880963,25.0,0.931661,0.862069,0.821745
+MongoDB Compass__4368,MongoDB Compass,serious_spillover,0,0.809578,0.404174,5.0,0.774475,0.714286,0.711824
+MongoDB Compass__4377,MongoDB Compass,serious_spillover,0,0.809578,0.711519,7.0,0.798045,0.875,0.83165
+MongoDB Shell__4453,MongoDB Shell,serious_spillover,1,0.809578,0.727947,6.0,0.786497,1.0,0.894395
+MongoDB Shell__4524,MongoDB Shell,serious_spillover,0,0.809578,0.670636,10.0,0.829864,0.833333,0.804973
+MongoDB Shell__4543,MongoDB Shell,serious_spillover,0,0.809578,0.713781,6.0,0.786497,0.857143,0.82059
+WiredTiger__4301,WiredTiger,serious_spillover,1,0.809578,0.928553,28.0,0.945212,0.823529,0.798249
+WiredTiger__4321,WiredTiger,serious_spillover,1,0.809578,0.690776,16.0,0.8814,0.695652,0.695064
+WiredTiger__4367,WiredTiger,serious_spillover,1,0.809578,0.719736,22.0,0.918852,0.709677,0.70773
+WiredTiger__4375,WiredTiger,serious_spillover,1,0.809578,0.952346,24.0,0.928721,0.888889,0.83987
+WiredTiger__4442,WiredTiger,serious_spillover,1,0.809578,0.968032,26.0,0.937472,0.896552,0.844265
+WiredTiger__4443,WiredTiger,serious_spillover,1,0.809578,0.946903,21.0,0.913462,0.913043,0.853389
+WiredTiger__4532,WiredTiger,serious_spillover,1,0.809578,0.919767,21.0,0.913462,0.954545,0.874398
+MongoDB Compass__4652,MongoDB Compass,serious_spillover,1,0.811165,0.835559,13.0,0.858881,1.0,0.894903
+MongoDB Compass__4744,MongoDB Compass,serious_spillover,1,0.811165,0.823463,15.0,0.875103,0.833333,0.806733
+MongoDB Shell__4620,MongoDB Shell,serious_spillover,0,0.811165,0.777799,8.0,0.810607,0.888889,0.841116
+MongoDB Shell__4752,MongoDB Shell,serious_spillover,0,0.811165,0.541618,7.0,0.799559,0.777778,0.76697
+MongoDB Shell__4819,MongoDB Shell,serious_spillover,0,0.811165,0.011461,2.0,0.737201,0.222222,0.234135
+MongoDB Shell__4849,MongoDB Shell,serious_spillover,0,0.811165,0.011167,2.0,0.737201,0.285714,0.28628
+WiredTiger__4544,WiredTiger,serious_spillover,1,0.811165,0.880416,27.0,0.942232,0.84375,0.813585
+WiredTiger__4616,WiredTiger,serious_spillover,1,0.811165,0.94928,7.0,0.799559,0.875,0.833015
+WiredTiger__4629,WiredTiger,serious_spillover,1,0.811165,0.889222,20.0,0.908788,0.833333,0.806733
+WiredTiger__4659,WiredTiger,serious_spillover,1,0.811165,0.89658,29.0,0.949437,0.828571,0.803537
+WiredTiger__4759,WiredTiger,serious_spillover,1,0.811165,0.715462,23.0,0.924851,0.821429,0.798669
+WiredTiger__4813,WiredTiger,serious_spillover,1,0.811165,0.50611,17.0,0.8897,0.708333,0.709762
+MongoDB Shell__4899,MongoDB Shell,serious_spillover,1,0.814039,0.265602,4.0,0.766189,0.5,0.505125
+MongoDB Shell__4963,MongoDB Shell,serious_spillover,1,0.814039,0.733383,6.0,0.790839,0.857143,0.825268
+MongoDB Shell__5000,MongoDB Shell,serious_spillover,1,0.814039,0.730801,1.0,0.72558,0.5,0.505125
+MongoDB Shell__5054,MongoDB Shell,serious_spillover,0,0.814039,0.594424,3.0,0.753131,1.0,0.897084
+MongoDB Shell__5115,MongoDB Shell,serious_spillover,0,0.814039,0.832676,4.0,0.766189,1.0,0.897084
+MongoDB Shell__5212,MongoDB Shell,serious_spillover,0,0.814039,0.643722,6.0,0.790839,0.857143,0.825268
+WiredTiger__4814,WiredTiger,serious_spillover,1,0.814039,0.707092,11.0,0.843918,0.916667,0.859093
+WiredTiger__4861,WiredTiger,serious_spillover,1,0.814039,0.544248,19.0,0.905506,0.655172,0.6651
+WiredTiger__4884,WiredTiger,serious_spillover,1,0.814039,0.630606,15.0,0.87802,0.625,0.635685
+WiredTiger__4973,WiredTiger,serious_spillover,1,0.814039,0.715664,25.0,0.936385,0.735294,0.736875
+WiredTiger__5053,WiredTiger,serious_spillover,1,0.814039,0.673935,21.0,0.917058,0.65625,0.666129
+WiredTiger__5096,WiredTiger,serious_spillover,1,0.814039,0.565604,21.0,0.917058,0.7,0.706489
+WiredTiger__5155,WiredTiger,serious_spillover,1,0.814039,0.607353,22.0,0.92234,0.536585,0.544242
+MongoDB Compass__5398,MongoDB Compass,serious_spillover,1,0.816643,0.895553,17.0,0.895177,0.85,0.823228
+MongoDB Compass__5437,MongoDB Compass,serious_spillover,1,0.816643,0.83184,11.0,0.846453,0.733333,0.738236
+MongoDB Compass__5448,MongoDB Compass,serious_spillover,1,0.816643,0.963122,18.0,0.901828,0.947368,0.876204
+MongoDB Compass__5487,MongoDB Compass,serious_spillover,1,0.816643,0.955428,24.0,0.934343,0.923077,0.864424
+MongoDB Shell__5260,MongoDB Shell,serious_spillover,1,0.816643,0.380994,1.0,0.72662,0.333333,0.335637
+MongoDB Shell__5314,MongoDB Shell,serious_spillover,0,0.816643,0.491637,1.0,0.72662,1.0,0.898733
+MongoDB Shell__5334,MongoDB Shell,serious_spillover,1,0.816643,0.837247,10.0,0.83673,0.909091,0.857222
+WiredTiger__5185,WiredTiger,serious_spillover,1,0.816643,0.67476,27.0,0.946559,0.675,0.686981
+WiredTiger__5247,WiredTiger,serious_spillover,1,0.816643,0.822366,25.0,0.938679,0.806452,0.794319
+WiredTiger__5302,WiredTiger,serious_spillover,1,0.816643,0.803433,30.0,0.956608,0.882353,0.842568
+WiredTiger__5303,WiredTiger,serious_spillover,1,0.816643,0.787774,24.0,0.934343,0.8,0.78975
+WiredTiger__5377,WiredTiger,serious_spillover,1,0.816643,0.718701,23.0,0.929724,0.766667,0.764969
+WiredTiger__5408,WiredTiger,serious_spillover,1,0.816643,0.725566,21.0,0.919573,0.724138,0.730525
+MongoDB Compass__5509,MongoDB Compass,serious_spillover,1,0.81895,0.903564,16.0,0.890445,0.941176,0.875307
+MongoDB Compass__5543,MongoDB Compass,serious_spillover,1,0.81895,0.962643,8.0,0.817798,1.0,0.900501
+MongoDB Compass__5593,MongoDB Compass,serious_spillover,1,0.81895,0.964265,18.0,0.904109,1.0,0.900501
+MongoDB Compass__5617,MongoDB Compass,serious_spillover,1,0.81895,0.968508,24.0,0.936379,0.923077,0.866521
+MongoDB Compass__5687,MongoDB Compass,serious_spillover,1,0.81895,0.965422,20.0,0.916229,0.909091,0.859378
+WiredTiger__5491,WiredTiger,serious_spillover,1,0.81895,0.770567,25.0,0.94066,0.641026,0.657515
+WiredTiger__5492,WiredTiger,serious_spillover,0,0.81895,0.752763,29.0,0.955221,0.783784,0.78055
+WiredTiger__5515,WiredTiger,serious_spillover,0,0.81895,0.424105,15.0,0.882991,0.714286,0.724857
+WiredTiger__5516,WiredTiger,serious_spillover,1,0.81895,0.547103,40.0,0.979701,0.833333,0.81501
+WiredTiger__5598,WiredTiger,serious_spillover,1,0.81895,0.769779,4.0,0.769344,0.8,0.792312
+WiredTiger__5599,WiredTiger,serious_spillover,0,0.81895,0.871619,19.0,0.910354,0.826087,0.810245
+MongoDB Compass__5694,MongoDB Compass,serious_spillover,1,0.821045,0.968036,26.0,0.945539,0.962963,0.887152
+MongoDB Compass__5793,MongoDB Compass,serious_spillover,1,0.821045,0.922579,13.0,0.868228,1.0,0.90238
+MongoDB Compass__5854,MongoDB Compass,serious_spillover,0,0.821045,0.932119,35.0,0.971392,0.921053,0.867459
+MongoDB Compass__5938,MongoDB Compass,serious_spillover,1,0.821045,0.936941,15.0,0.884366,0.789474,0.786372
+MongoDB Compass__5969,MongoDB Compass,serious_spillover,1,0.821045,0.200247,11.0,0.850219,0.55,0.563611
+MongoDB Compass__6015,MongoDB Compass,serious_spillover,1,0.821045,0.852646,23.0,0.932811,1.0,0.90238
+MongoDB Compass__6016,MongoDB Compass,serious_spillover,1,0.821045,0.834242,21.0,0.922844,0.954545,0.883413
+WiredTiger__5665,WiredTiger,serious_spillover,1,0.821045,0.984724,43.0,0.984036,0.914894,0.864331
+WiredTiger__5668,WiredTiger,serious_spillover,1,0.821045,0.985143,26.0,0.945539,0.962963,0.887152
+WiredTiger__5808,WiredTiger,serious_spillover,1,0.821045,0.940917,17.0,0.898758,0.944444,0.878785
+WiredTiger__5809,WiredTiger,serious_spillover,1,0.821045,0.894012,26.0,0.945539,0.83871,0.820323
+WiredTiger__5976,WiredTiger,serious_spillover,1,0.821045,0.921446,19.0,0.911538,0.791667,0.787979
+WiredTiger__5977,WiredTiger,serious_spillover,1,0.821045,0.360668,13.0,0.868228,0.65,0.666677
+MongoDB Compass__6067,MongoDB Compass,serious_spillover,1,0.822892,0.95896,19.0,0.911477,0.95,0.882932
+MongoDB Compass__6123,MongoDB Compass,serious_spillover,1,0.822892,0.872043,15.0,0.884628,0.75,0.758486
+MongoDB Compass__6194,MongoDB Compass,serious_spillover,1,0.822892,0.918149,14.0,0.876891,0.823529,0.812524
+MongoDB Compass__6264,MongoDB Compass,serious_spillover,1,0.822892,0.964264,20.0,0.917246,1.0,0.903743
+MongoDB Compass__6265,MongoDB Compass,serious_spillover,1,0.822892,0.977374,24.0,0.937044,1.0,0.903743
+MongoDB Compass__6308,MongoDB Compass,serious_spillover,1,0.822892,0.945629,15.0,0.884628,1.0,0.903743
+WiredTiger__6087,WiredTiger,serious_spillover,1,0.822892,0.845524,16.0,0.89194,0.842105,0.824605
+WiredTiger__6103,WiredTiger,serious_spillover,1,0.822892,0.599843,24.0,0.937044,0.705882,0.721344
+WiredTiger__6139,WiredTiger,serious_spillover,1,0.822892,0.576985,22.0,0.927768,0.647059,0.666737
+WiredTiger__6198,WiredTiger,serious_spillover,1,0.822892,0.677926,22.0,0.927768,0.733333,0.744861
+WiredTiger__6266,WiredTiger,serious_spillover,1,0.822892,0.722834,21.0,0.922671,0.724138,0.737131
+WiredTiger__6277,WiredTiger,serious_spillover,1,0.822892,0.970817,39.0,0.978242,0.829787,0.816664
+WiredTiger__6301,WiredTiger,serious_spillover,1,0.822892,0.913035,28.0,0.952351,0.875,0.844482
+MongoDB Compass__6309,MongoDB Compass,serious_spillover,1,0.825418,0.990656,20.0,0.919847,1.0,0.905893
+MongoDB Compass__6327,MongoDB Compass,serious_spillover,1,0.825418,0.941707,6.0,0.800063,1.0,0.905893
+MongoDB Compass__6379,MongoDB Compass,serious_spillover,1,0.825418,0.970841,16.0,0.89466,0.888889,0.85493
+MongoDB Compass__6435,MongoDB Compass,serious_spillover,1,0.825418,0.980407,24.0,0.93942,0.96,0.889716
+MongoDB Compass__6457,MongoDB Compass,serious_spillover,1,0.825418,0.940248,19.0,0.91412,0.95,0.885308
+MongoDB Compass__6458,MongoDB Compass,serious_spillover,0,0.825418,0.743673,18.0,0.908025,0.75,0.761414
+WiredTiger__6310,WiredTiger,serious_spillover,1,0.825418,0.572511,6.0,0.800063,0.75,0.761414
+WiredTiger__6382,WiredTiger,serious_spillover,1,0.825418,0.956071,30.0,0.960564,0.833333,0.821781
+WiredTiger__6394,WiredTiger,serious_spillover,1,0.825418,0.818917,2.0,0.747564,0.666667,0.688354
+WiredTiger__6428,WiredTiger,serious_spillover,0,0.825418,0.011484,0.0,0.718119,0.0,0.104175
+WiredTiger__6519,WiredTiger,serious_spillover,1,0.825418,0.841773,2.0,0.747564,1.0,0.905893
+WiredTiger__6555,WiredTiger,serious_spillover,1,0.825418,0.805669,11.0,0.853581,0.916667,0.869492
+MongoDB Compass__6547,MongoDB Compass,serious_spillover,1,0.829098,0.828339,8.0,0.823459,1.0,0.908148
+MongoDB Compass__6590,MongoDB Compass,serious_spillover,1,0.829098,0.840847,15.0,0.879835,0.714286,0.735595
+MongoDB Compass__6639,MongoDB Compass,serious_spillover,1,0.829098,0.930669,28.0,0.944185,0.8,0.802756
+MongoDB Compass__6659,MongoDB Compass,serious_spillover,0,0.829098,0.96591,20.0,0.909944,0.909091,0.8685
+MongoDB Compass__6714,MongoDB Compass,serious_spillover,0,0.829098,0.683855,16.0,0.886481,0.761905,0.774611
+MongoDB Compass__6755,MongoDB Compass,serious_spillover,1,0.829098,0.796657,15.0,0.879835,0.833333,0.825136
+MongoDB Compass__6756,MongoDB Compass,serious_spillover,1,0.829098,0.620397,6.0,0.803944,0.666667,0.692505
+WiredTiger__6608,WiredTiger,serious_spillover,1,0.829098,0.773896,2.0,0.760143,1.0,0.908148
+WiredTiger__6635,WiredTiger,serious_spillover,1,0.829098,0.928799,5.0,0.793592,1.0,0.908148
+WiredTiger__6637,WiredTiger,serious_spillover,0,0.829098,0.604217,1.0,0.748203,1.0,0.908148
+WiredTiger__6725,WiredTiger,serious_spillover,1,0.829098,0.845759,14.0,0.872857,0.823529,0.818769
+WiredTiger__6768,WiredTiger,serious_spillover,1,0.829098,0.76551,14.0,0.872857,0.933333,0.880308
+WiredTiger__6800,WiredTiger,serious_spillover,1,0.829098,0.791206,29.0,0.947484,0.725,0.744739
+MongoDB Compass__6838,MongoDB Compass,serious_spillover,1,0.83211,0.766053,13.0,0.869356,0.8125,0.814351
+MongoDB Compass__6900,MongoDB Compass,serious_spillover,1,0.83211,0.944511,21.0,0.919278,0.954545,0.892561
+MongoDB Compass__6901,MongoDB Compass,serious_spillover,1,0.83211,0.850495,18.0,0.903007,0.72,0.743197
+MongoDB Compass__6941,MongoDB Compass,serious_spillover,1,0.83211,0.870596,14.0,0.876797,0.823529,0.821731
+MongoDB Compass__7120,MongoDB Compass,serious_spillover,1,0.83211,0.818098,20.0,0.914152,0.8,0.805704
+MongoDB Compass__7227,MongoDB Compass,serious_spillover,0,0.83211,0.860084,4.0,0.784285,1.0,0.910645
+MongoDB Compass__7228,MongoDB Compass,serious_spillover,1,0.83211,0.955484,19.0,0.908732,0.95,0.890586
+WiredTiger__6851,WiredTiger,serious_spillover,1,0.83211,0.827736,12.0,0.861537,1.0,0.910645
+WiredTiger__6927,WiredTiger,serious_spillover,1,0.83211,0.917086,9.0,0.835707,0.9,0.866682
+WiredTiger__6962,WiredTiger,serious_spillover,1,0.83211,0.878885,11.0,0.853329,1.0,0.910645
+WiredTiger__7096,WiredTiger,serious_spillover,1,0.83211,0.90589,36.0,0.968932,0.75,0.768085
+MongoDB Compass__7277,MongoDB Compass,serious_spillover,1,0.83479,0.873586,17.0,0.896227,0.809524,0.813988
+MongoDB Compass__7315,MongoDB Compass,serious_spillover,1,0.83479,0.896776,24.0,0.931636,0.8,0.80737
+MongoDB Compass__7336,MongoDB Compass,serious_spillover,0,0.83479,0.657803,20.0,0.91305,0.833333,0.829762
+MongoDB Compass__7439,MongoDB Compass,serious_spillover,0,0.83479,0.455318,12.0,0.861785,0.666667,0.696202
+MongoDB Compass__7520,MongoDB Compass,serious_spillover,0,0.83479,0.550611,15.0,0.883466,0.714286,0.739794
+MongoDB Compass__7440,MongoDB Compass,serious_spillover,1,0.83479,0.672971,13.0,0.869365,0.928571,0.882382
+MongoDB Database Tools__7443,MongoDB Database Tools,serious_spillover,0,0.83479,0.571706,1.0,0.752773,0.5,0.518644
+WiredTiger__7299,WiredTiger,serious_spillover,1,0.83479,0.51813,3.0,0.77622,0.75,0.769699
+WiredTiger__7347,WiredTiger,serious_spillover,1,0.83479,0.771564,29.0,0.949688,0.674419,0.703574
+WiredTiger__7328,WiredTiger,serious_spillover,1,0.83479,0.670544,4.0,0.787334,0.8,0.80737
+WiredTiger__7399,WiredTiger,serious_spillover,1,0.83479,0.912738,35.0,0.965405,0.813953,0.817006
+WiredTiger__7457,WiredTiger,serious_spillover,1,0.83479,0.518453,10.0,0.845519,0.769231,0.784771
+WiredTiger__7473,WiredTiger,serious_spillover,1,0.83479,0.925382,13.0,0.869365,0.928571,0.882382
+WiredTiger__7553,WiredTiger,serious_spillover,1,0.83479,0.761941,5.0,0.79804,0.833333,0.829762
+MongoDB Compass__7576,MongoDB Compass,serious_spillover,0,0.839923,0.597036,6.0,0.812424,0.666667,0.700836
+MongoDB Compass__7577,MongoDB Compass,serious_spillover,0,0.839923,0.641167,7.0,0.822075,0.777778,0.79627
+MongoDB Compass__7716,MongoDB Compass,serious_spillover,1,0.839923,0.890381,12.0,0.864552,1.0,0.915821
+MongoDB Compass__7787,MongoDB Compass,serious_spillover,0,0.839923,0.884712,16.0,0.892078,0.8,0.812375
+MongoDB Compass__7799,MongoDB Compass,serious_spillover,1,0.839923,0.57117,14.0,0.878989,0.7,0.732009
+MongoDB Database Tools__7639,MongoDB Database Tools,serious_spillover,0,0.839923,0.003878,0.0,0.746126,0.0,0.097977
+MongoDB Shell__7603,MongoDB Shell,serious_spillover,0,0.839923,0.419309,12.0,0.864552,0.631579,0.665887
+MongoDB Shell__7715,MongoDB Shell,serious_spillover,1,0.839923,0.465095,16.0,0.892078,0.761905,0.784151
+WiredTiger__7588,WiredTiger,serious_spillover,1,0.839923,0.817204,11.0,0.856804,0.846154,0.842658
+WiredTiger__7623,WiredTiger,serious_spillover,0,0.839923,0.811644,7.0,0.822075,1.0,0.915821
+WiredTiger__7673,WiredTiger,serious_spillover,0,0.839923,0.722059,9.0,0.840202,0.75,0.774724
+WiredTiger__7728,WiredTiger,serious_spillover,1,0.839923,0.443405,9.0,0.840202,0.75,0.774724
+WiredTiger__7763,WiredTiger,serious_spillover,1,0.839923,0.931418,32.0,0.95876,0.864865,0.853752
+WiredTiger__7764,WiredTiger,serious_spillover,1,0.839923,0.945072,35.0,0.96578,0.875,0.859486
+MongoDB Compass__7829,MongoDB Compass,serious_spillover,1,0.842203,0.75872,16.0,0.895278,0.8,0.814397
+MongoDB Compass__7882,MongoDB Compass,serious_spillover,1,0.842203,0.900416,16.0,0.895278,0.941176,0.893589
+MongoDB Compass__7883,MongoDB Compass,serious_spillover,1,0.842203,0.844706,28.0,0.950582,0.933333,0.890111
+MongoDB Compass__7952,MongoDB Compass,serious_spillover,1,0.842203,0.944718,23.0,0.932066,0.793103,0.809556
+MongoDB Compass__7953,MongoDB Compass,serious_spillover,1,0.842203,0.964036,20.0,0.91805,0.869565,0.857988
+MongoDB Compass__8017,MongoDB Compass,serious_spillover,1,0.842203,0.868335,7.0,0.823119,0.875,0.861006
+MongoDB Database Tools__7899,MongoDB Database Tools,serious_spillover,0,0.842203,0.608991,1.0,0.756236,1.0,0.916705
+MongoDB Database Tools__7981,MongoDB Database Tools,serious_spillover,0,0.842203,0.011279,0.0,0.743564,0.0,0.099805
+WiredTiger__7818,WiredTiger,serious_spillover,1,0.842203,0.992312,28.0,0.950582,0.777778,0.798454
+WiredTiger__7860,WiredTiger,serious_spillover,1,0.842203,0.988847,34.0,0.966503,0.871795,0.859233
+WiredTiger__7861,WiredTiger,serious_spillover,1,0.842203,0.987852,29.0,0.953662,0.878788,0.863077
+WiredTiger__7931,WiredTiger,serious_spillover,1,0.842203,0.994606,27.0,0.947309,0.84375,0.842903
+WiredTiger__7960,WiredTiger,serious_spillover,1,0.842203,0.975549,6.0,0.813064,1.0,0.916705
+WiredTiger__7961,WiredTiger,serious_spillover,1,0.842203,0.984373,24.0,0.936222,0.923077,0.885413
+MongoDB Compass__8018,MongoDB Compass,serious_spillover,1,0.845199,0.347991,2.0,0.772789,0.5,0.530996
+MongoDB Compass__8019,MongoDB Compass,serious_spillover,1,0.845199,0.887624,5.0,0.805794,1.0,0.918134
+MongoDB Compass__8228,MongoDB Compass,serious_spillover,1,0.845199,0.95361,6.0,0.815954,1.0,0.918134
+MongoDB Compass__8229,MongoDB Compass,serious_spillover,1,0.845199,0.939911,17.0,0.901858,0.944444,0.896828
+MongoDB Compass__8256,MongoDB Compass,serious_spillover,1,0.845199,0.951758,22.0,0.92753,0.916667,0.88443
+MongoDB Compass__8313,MongoDB Compass,serious_spillover,1,0.845199,0.933584,10.0,0.852484,0.833333,0.839281
+MongoDB Compass__8314,MongoDB Compass,serious_spillover,1,0.845199,0.917146,21.0,0.922948,0.913043,0.882721
+MongoDB Compass__8395,MongoDB Compass,serious_spillover,1,0.845199,0.972204,24.0,0.935948,0.96,0.903245
+MongoDB Database Tools__8373,MongoDB Database Tools,serious_spillover,0,0.845199,0.009455,0.0,0.748684,0.0,0.102572
+MongoDB Database Tools__8401,MongoDB Database Tools,serious_spillover,1,0.845199,0.631598,1.0,0.760945,1.0,0.918134
+WiredTiger__8015,WiredTiger,serious_spillover,1,0.845199,0.708981,3.0,0.784213,0.75,0.780862
+WiredTiger__8196,WiredTiger,serious_spillover,1,0.845199,0.900082,10.0,0.852484,0.833333,0.839281
+WiredTiger__8197,WiredTiger,serious_spillover,1,0.845199,0.827911,12.0,0.868383,0.75,0.780862
+WiredTiger__8238,WiredTiger,serious_spillover,1,0.845199,0.976966,7.0,0.825697,0.875,0.863418
+WiredTiger__8302,WiredTiger,serious_spillover,1,0.845199,0.838695,29.0,0.953166,0.725,0.760613
+WiredTiger__8340,WiredTiger,serious_spillover,1,0.845199,0.992371,34.0,0.965924,0.944444,0.896828
+MongoDB Compass__8396,MongoDB Compass,serious_spillover,0,0.84994,0.966264,26.0,0.945404,0.928571,0.893613
+MongoDB Compass__8430,MongoDB Compass,serious_spillover,1,0.84994,0.84207,14.0,0.886414,0.823529,0.83792
+MongoDB Compass__8431,MongoDB Compass,serious_spillover,1,0.84994,0.716898,13.0,0.879553,0.764706,0.797546
+MongoDB Compass__8432,MongoDB Compass,serious_spillover,1,0.84994,0.532356,5.0,0.811051,0.625,0.673817
+MongoDB Compass__8539,MongoDB Compass,serious_spillover,0,0.84994,0.833297,15.0,0.892932,0.833333,0.843978
+MongoDB Compass__8540,MongoDB Compass,serious_spillover,1,0.84994,0.807614,13.0,0.879553,0.722222,0.763998
+MongoDB Database Tools__8427,MongoDB Database Tools,serious_spillover,1,0.84994,0.813778,3.0,0.789849,1.0,0.921161
+MongoDB Database Tools__8466,MongoDB Database Tools,serious_spillover,1,0.84994,0.760414,1.0,0.766952,1.0,0.921161
+MongoDB Database Tools__8644,MongoDB Database Tools,serious_spillover,1,0.84994,0.970868,1.0,0.766952,1.0,0.921161
+MongoDB Database Tools__8731,MongoDB Database Tools,serious_spillover,1,0.84994,0.791036,2.0,0.778613,0.666667,0.71464
+MongoDB Database Tools__8735,MongoDB Database Tools,serious_spillover,1,0.84994,0.801339,5.0,0.811051,0.833333,0.843978
+WiredTiger__8383,WiredTiger,serious_spillover,1,0.84994,0.979475,22.0,0.929953,0.733333,0.77313
+WiredTiger__8408,WiredTiger,serious_spillover,1,0.84994,0.986967,19.0,0.915809,0.791667,0.816918
+WiredTiger__8445,WiredTiger,serious_spillover,1,0.84994,0.967464,37.0,0.97294,0.880952,0.870812
+WiredTiger__8467,WiredTiger,serious_spillover,1,0.84994,0.872413,6.0,0.82102,1.0,0.921161
+WiredTiger__8556,WiredTiger,serious_spillover,1,0.84994,0.953302,21.0,0.925501,0.677419,0.724663
+WiredTiger__8557,WiredTiger,serious_spillover,1,0.84994,0.680887,1.0,0.766952,1.0,0.921161
+WiredTiger__8651,WiredTiger,serious_spillover,1,0.84994,0.951863,21.0,0.925501,0.84,0.847991
+MongoDB Compass__8541,MongoDB Compass,serious_spillover,1,0.853029,0.900129,7.0,0.833704,1.0,0.921682
+MongoDB Compass__8542,MongoDB Compass,serious_spillover,1,0.853029,0.97032,22.0,0.934172,0.88,0.871602
+MongoDB Compass__8543,MongoDB Compass,serious_spillover,1,0.853029,0.764448,9.0,0.852059,0.6,0.652797
+MongoDB Compass__8860,MongoDB Compass,serious_spillover,1,0.853029,0.989489,11.0,0.868707,0.785714,0.815008
+MongoDB Compass__8862,MongoDB Compass,serious_spillover,1,0.853029,0.971975,6.0,0.823863,0.857143,0.85941
+MongoDB Compass__8887,MongoDB Compass,serious_spillover,0,0.853029,0.541091,2.0,0.779933,0.666667,0.7185
+MongoDB Compass__8888,MongoDB Compass,serious_spillover,1,0.853029,0.781243,3.0,0.791608,1.0,0.921682
+MongoDB Database Tools__8761,MongoDB Database Tools,serious_spillover,1,0.853029,0.853038,2.0,0.779933,1.0,0.921682
+MongoDB Database Tools__8800,MongoDB Database Tools,serious_spillover,0,0.853029,0.123172,1.0,0.767796,0.25,0.274193
+MongoDB Database Tools__8990,MongoDB Database Tools,serious_spillover,1,0.853029,0.517488,1.0,0.767796,1.0,0.921682
+MongoDB Database Tools__9033,MongoDB Database Tools,serious_spillover,1,0.853029,0.831625,1.0,0.767796,1.0,0.921682
+WiredTiger__8770,WiredTiger,serious_spillover,1,0.853029,0.973761,12.0,0.876419,0.857143,0.85941
+WiredTiger__8771,WiredTiger,serious_spillover,1,0.853029,0.954751,12.0,0.876419,0.705882,0.753402
+WiredTiger__8844,WiredTiger,serious_spillover,1,0.853029,0.881226,30.0,0.961117,0.857143,0.85941
+WiredTiger__9002,WiredTiger,serious_spillover,1,0.853029,0.64559,6.0,0.823863,0.666667,0.7185
+MongoDB Compass__8889,MongoDB Compass,serious_spillover,1,0.855809,0.963599,7.0,0.836537,0.875,0.871209
+MongoDB Compass__8890,MongoDB Compass,serious_spillover,1,0.855809,0.950295,8.0,0.846012,0.888889,0.878175
+MongoDB Compass__8891,MongoDB Compass,serious_spillover,1,0.855809,0.701438,5.0,0.816187,1.0,0.923002
+MongoDB Compass__9113,MongoDB Compass,serious_spillover,1,0.855809,0.979139,15.0,0.900294,0.9375,0.900049
+MongoDB Compass__9114,MongoDB Compass,serious_spillover,1,0.855809,0.967165,11.0,0.871757,0.846154,0.855654
+MongoDB Compass__9116,MongoDB Compass,serious_spillover,1,0.855809,0.913812,11.0,0.871757,0.785714,0.818023
+MongoDB Compass__9117,MongoDB Compass,serious_spillover,1,0.855809,0.957822,5.0,0.816187,1.0,0.923002
+MongoDB Database Tools__9180,MongoDB Database Tools,serious_spillover,1,0.855809,0.77387,1.0,0.769736,1.0,0.923002
+MongoDB Database Tools__9298,MongoDB Database Tools,serious_spillover,1,0.855809,0.955065,1.0,0.769736,1.0,0.923002
+MongoDB Database Tools__9343,MongoDB Database Tools,serious_spillover,1,0.855809,0.957844,1.0,0.769736,1.0,0.923002
+WiredTiger__9003,WiredTiger,serious_spillover,1,0.855809,0.926821,9.0,0.855033,0.75,0.792413
+WiredTiger__9004,WiredTiger,serious_spillover,1,0.855809,0.957696,30.0,0.963213,0.909091,0.887727
+WiredTiger__9059,WiredTiger,serious_spillover,1,0.855809,0.970209,33.0,0.970057,0.804878,0.830718
+WiredTiger__9227,WiredTiger,serious_spillover,1,0.855809,0.986965,36.0,0.97566,0.8,0.827555
+WiredTiger__9228,WiredTiger,serious_spillover,0,0.855809,0.960855,17.0,0.912332,0.73913,0.78411
+WiredTiger__9229,WiredTiger,serious_spillover,1,0.855809,0.9617,13.0,0.886808,1.0,0.923002
+WiredTiger__9348,WiredTiger,serious_spillover,1,0.855809,0.88241,17.0,0.912332,0.894737,0.88101
+MongoDB Compass__9118,MongoDB Compass,serious_spillover,1,0.857143,0.968377,14.0,0.895215,0.933333,0.899242
+MongoDB Compass__9459,MongoDB Compass,serious_spillover,1,0.857143,0.940183,19.0,0.924483,0.76,0.800165
+MongoDB Compass__9460,MongoDB Compass,serious_spillover,1,0.857143,0.646137,11.0,0.873174,0.578947,0.634165
+MongoDB Compass__9461,MongoDB Compass,serious_spillover,1,0.857143,0.803366,10.0,0.86499,0.666667,0.722269
+MongoDB Compass__9462,MongoDB Compass,serious_spillover,1,0.857143,0.940605,16.0,0.907965,0.941176,0.90248
+MongoDB Compass__9463,MongoDB Compass,serious_spillover,1,0.857143,0.880562,13.0,0.888271,0.722222,0.770765
+MongoDB Database Tools__9516,MongoDB Database Tools,serious_spillover,0,0.857143,0.961967,1.0,0.770275,1.0,0.923938
+MongoDB Database Tools__9644,MongoDB Database Tools,serious_spillover,0,0.857143,0.776761,1.0,0.770275,0.5,0.546136
+MongoDB Database Tools__9709,MongoDB Database Tools,serious_spillover,1,0.857143,0.941572,2.0,0.782757,1.0,0.923938
+MongoDB Database Tools__9754,MongoDB Database Tools,serious_spillover,1,0.857143,0.844095,3.0,0.794743,1.0,0.923938
+WiredTiger__9349,WiredTiger,serious_spillover,1,0.857143,0.779581,10.0,0.86499,0.666667,0.722269
+WiredTiger__9350,WiredTiger,serious_spillover,1,0.857143,0.633778,15.0,0.901774,0.652174,0.708628
+WiredTiger__9351,WiredTiger,serious_spillover,0,0.857143,0.761872,13.0,0.888271,1.0,0.923938
+WiredTiger__9352,WiredTiger,serious_spillover,1,0.857143,0.683628,28.0,0.959003,0.736842,0.782491
+WiredTiger__9353,WiredTiger,serious_spillover,1,0.857143,0.850521,35.0,0.974815,0.853659,0.860615
+WiredTiger__9787,WiredTiger,serious_spillover,1,0.857143,0.878663,33.0,0.97103,0.825,0.843946
+MongoDB Compass__9464,MongoDB Compass,serious_spillover,1,0.859424,0.982889,11.0,0.875702,0.916667,0.893391
+MongoDB Compass__9465,MongoDB Compass,serious_spillover,1,0.859424,0.856238,4.0,0.808667,0.666667,0.725841
+MongoDB Compass__10191,MongoDB Compass,serious_spillover,1,0.859424,0.741642,12.0,0.883432,0.8,0.830356
+MongoDB Compass__10192,MongoDB Compass,serious_spillover,0,0.859424,0.514003,11.0,0.875702,0.5,0.551186
+MongoDB Database Tools__10200,MongoDB Database Tools,serious_spillover,1,0.859424,0.652663,2.0,0.785057,0.5,0.551186
+MongoDB PHP Driver__9554,MongoDB PHP Driver,serious_spillover,0,0.859424,0.028505,4.0,0.808667,0.266667,0.295263
+WiredTiger__9879,WiredTiger,serious_spillover,1,0.859424,0.82013,6.0,0.830245,0.857143,0.864305
+WiredTiger__9880,WiredTiger,serious_spillover,1,0.859424,0.971958,11.0,0.875702,1.0,0.924836
+WiredTiger__10238,WiredTiger,serious_spillover,1,0.859424,0.93044,5.0,0.819708,1.0,0.924836
+WiredTiger__10288,WiredTiger,serious_spillover,1,0.859424,0.906207,8.0,0.849841,1.0,0.924836
+MongoDB Compass__10193,MongoDB Compass,serious_spillover,0,0.86239,0.594486,3.0,0.799724,0.75,0.797711
+MongoDB Compass__10194,MongoDB Compass,serious_spillover,0,0.86239,0.330537,2.0,0.787503,0.4,0.436768
+MongoDB Compass__10778,MongoDB Compass,serious_spillover,1,0.86239,0.626296,6.0,0.8332,0.857143,0.866448
+MongoDB PHP Driver__10704,MongoDB PHP Driver,serious_spillover,1,0.86239,0.631163,1.0,0.774745,1.0,0.926472
+WiredTiger__10328,WiredTiger,serious_spillover,1,0.86239,0.940518,3.0,0.799724,1.0,0.926472
+MongoDB PHP Driver__10974,MongoDB PHP Driver,serious_spillover,0,0.862834,0.012012,0.0,0.761375,0.0,0.109031
+MongoDB PHP Driver__10975,MongoDB PHP Driver,serious_spillover,1,0.862834,0.849195,5.0,0.822767,1.0,0.925942
+MongoDB PHP Driver__10976,MongoDB PHP Driver,serious_spillover,1,0.862834,0.949737,5.0,0.822767,0.714286,0.769248
+MongoDB PHP Driver__11192,MongoDB PHP Driver,serious_spillover,1,0.862834,0.923015,3.0,0.799828,1.0,0.925942
+MongoDB PHP Driver__11193,MongoDB PHP Driver,serious_spillover,0,0.862834,0.009385,0.0,0.761375,0.0,0.109031
+MongoDB PHP Driver__11195,MongoDB PHP Driver,serious_spillover,1,0.863763,0.872571,1.0,0.774951,1.0,0.926107
+MongoDB PHP Driver__11196,MongoDB PHP Driver,serious_spillover,1,0.863763,0.956023,1.0,0.774951,1.0,0.926107
+MongoDB PHP Driver__11711,MongoDB PHP Driver,serious_spillover,1,0.863763,0.786193,3.0,0.800364,1.0,0.926107
+MongoDB PHP Driver__11788,MongoDB PHP Driver,serious_spillover,0,0.863763,0.945917,2.0,0.787936,1.0,0.926107
+MongoDB PHP Driver__11967,MongoDB PHP Driver,serious_spillover,1,0.863763,0.940197,9.0,0.86352,1.0,0.926107
+MongoDB PHP Driver__12143,MongoDB PHP Driver,serious_spillover,0,0.861435,0.05197,0.0,0.76031,0.0,0.102043
+MongoDB PHP Driver__12144,MongoDB PHP Driver,serious_spillover,1,0.861435,0.674101,2.0,0.786147,1.0,0.924799
+MongoDB PHP Driver__12199,MongoDB PHP Driver,serious_spillover,1,0.861435,0.985945,2.0,0.786147,1.0,0.924799
+MongoDB PHP Driver__12439,MongoDB PHP Driver,serious_spillover,0,0.861435,0.040239,0.0,0.76031,0.0,0.102043
+MongoDB PHP Driver__12456,MongoDB PHP Driver,serious_spillover,0,0.861435,0.845374,1.0,0.773489,1.0,0.924799
+MongoDB PHP Driver__12520,MongoDB PHP Driver,serious_spillover,0,0.860104,0.029722,0.0,0.762474,0.0,0.100976
+MongoDB PHP Driver__12634,MongoDB PHP Driver,serious_spillover,0,0.860104,0.767915,1.0,0.774914,1.0,0.923149
+MongoDB PHP Driver__12784,MongoDB PHP Driver,serious_spillover,1,0.860104,0.641501,2.0,0.786884,1.0,0.923149
+MongoDB PHP Driver__12841,MongoDB PHP Driver,serious_spillover,1,0.860104,0.457673,3.0,0.798383,0.5,0.537367
+MongoDB PHP Driver__12910,MongoDB PHP Driver,serious_spillover,1,0.860104,0.803337,3.0,0.798383,1.0,0.923149
+MongoDB PHP Driver__12949,MongoDB PHP Driver,serious_spillover,0,0.860104,0.038476,2.0,0.786884,0.285714,0.299124
+MongoDB PHP Driver__13006,MongoDB PHP Driver,serious_spillover,0,0.857084,0.593126,1.0,0.771195,1.0,0.920285
+MongoDB PHP Driver__13113,MongoDB PHP Driver,serious_spillover,0,0.857084,0.505919,1.0,0.771195,1.0,0.920285
+MongoDB C Driver__62,MongoDB C Driver,spillover,1,0.781915,0.629253,2.0,0.635039,1.0,0.855997
+MongoDB C Driver__113,MongoDB C Driver,spillover,1,0.781915,0.480103,3.0,0.739444,0.6,0.721424
+MongoDB Java Driver__81,MongoDB Java Driver,spillover,1,0.781915,0.997967,6.0,0.924885,1.0,0.855997
+MongoDB Java Driver__82,MongoDB Java Driver,spillover,1,0.781915,0.997961,5.0,0.883032,0.625,0.73174
+MongoDB Java Driver__107,MongoDB Java Driver,spillover,1,0.781915,0.976047,4.0,0.822339,0.666667,0.748386
+MongoDB C Driver__143,MongoDB C Driver,spillover,1,0.779923,0.992935,22.0,0.999995,1.0,0.839475
+MongoDB Java Driver__123,MongoDB Java Driver,spillover,0,0.779923,0.9801,9.0,0.990656,1.0,0.839475
+MongoDB Java Driver__161,MongoDB Java Driver,spillover,1,0.779923,0.99613,9.0,0.990656,0.9,0.814492
+MongoDB Java Driver__202,MongoDB Java Driver,spillover,1,0.779923,0.989261,8.0,0.983544,0.615385,0.727461
+MongoDB C Driver__205,MongoDB C Driver,spillover,1,0.783951,0.267749,1.0,0.53204,1.0,0.830945
+MongoDB C Driver__286,MongoDB C Driver,spillover,1,0.783951,0.632106,1.0,0.53204,1.0,0.830945
+MongoDB C Driver__304,MongoDB C Driver,spillover,1,0.783951,0.99813,6.0,0.943367,0.75,0.771876
+MongoDB Java Driver__264,MongoDB Java Driver,spillover,1,0.783951,0.984695,9.0,0.988151,0.642857,0.742481
+MongoDB Java Driver__265,MongoDB Java Driver,spillover,1,0.783951,0.993836,9.0,0.988151,1.0,0.830945
+MongoDB Java Driver__298,MongoDB Java Driver,spillover,1,0.783951,0.991829,22.0,0.999989,0.846154,0.796174
+MongoDB C Driver__342,MongoDB C Driver,spillover,1,0.807018,0.99889,8.0,0.983234,1.0,0.857243
+MongoDB Java Driver__321,MongoDB Java Driver,spillover,1,0.807018,0.989608,8.0,0.983234,1.0,0.857243
+MongoDB Java Driver__338,MongoDB Java Driver,spillover,1,0.807018,0.928704,5.0,0.916606,0.833333,0.818748
+MongoDB Java Driver__351,MongoDB Java Driver,spillover,1,0.807018,0.971914,6.0,0.95051,0.428571,0.693493
+MongoDB C Driver__374,MongoDB C Driver,spillover,1,0.828092,0.978352,5.0,0.90979,1.0,0.878565
+MongoDB Java Driver__371,MongoDB Java Driver,spillover,1,0.828092,0.959793,2.0,0.692357,0.2,0.612468
+MongoDB Java Driver__396,MongoDB Java Driver,spillover,1,0.828092,0.873589,2.0,0.692357,0.666667,0.793323
+MongoDB Java Driver__440,MongoDB Java Driver,spillover,1,0.828092,0.886821,3.0,0.787702,1.0,0.878565
+MongoDB Java Driver__454,MongoDB Java Driver,spillover,1,0.828092,0.634627,3.0,0.787702,0.6,0.771766
+MongoDB C Driver__532,MongoDB C Driver,spillover,1,0.838983,0.995219,4.0,0.873046,0.666667,0.800992
+MongoDB C Driver__557,MongoDB C Driver,spillover,1,0.838983,0.998038,12.0,0.998182,0.8,0.840246
+MongoDB C++ Driver__476,MongoDB C++ Driver,spillover,1,0.838983,0.996497,9.0,0.990674,0.75,0.826314
+MongoDB C++ Driver__501,MongoDB C++ Driver,spillover,1,0.838983,0.861621,2.0,0.697032,1.0,0.887094
+MongoDB C++ Driver__548,MongoDB C++ Driver,spillover,0,0.838983,0.232965,0.0,0.434932,0.0,0.513676
+MongoDB C++ Driver__567,MongoDB C++ Driver,spillover,1,0.838983,0.828304,2.0,0.697032,0.666667,0.800992
+MongoDB C++ Driver__575,MongoDB C++ Driver,spillover,0,0.838983,0.572789,1.0,0.570949,1.0,0.887094
+MongoDB Java Driver__485,MongoDB Java Driver,spillover,0,0.838983,0.271725,1.0,0.570949,0.25,0.635616
+MongoDB Java Driver__522,MongoDB Java Driver,spillover,1,0.838983,0.992545,6.0,0.953608,1.0,0.887094
+MongoDB C Driver__741,MongoDB C Driver,spillover,1,0.843195,0.987287,10.0,0.993633,0.666667,0.804388
+MongoDB C++ Driver__632,MongoDB C++ Driver,spillover,0,0.843195,0.738612,1.0,0.566524,1.0,0.891112
+MongoDB C++ Driver__628,MongoDB C++ Driver,spillover,1,0.843195,0.954909,5.0,0.916309,0.714286,0.819396
+MongoDB C++ Driver__673,MongoDB C++ Driver,spillover,1,0.843195,0.997263,7.0,0.96941,0.875,0.86343
+MongoDB C++ Driver__688,MongoDB C++ Driver,spillover,1,0.843195,0.986032,8.0,0.98179,0.888889,0.866776
+MongoDB C Driver__760,MongoDB C Driver,spillover,1,0.852094,0.996347,8.0,0.980823,0.4,0.712147
+MongoDB C Driver__781,MongoDB C Driver,spillover,1,0.852094,0.992534,14.0,0.999073,0.823529,0.859202
+MongoDB C Driver__812,MongoDB C Driver,spillover,1,0.852094,0.995557,13.0,0.998461,0.419355,0.72053
+MongoDB C Driver__836,MongoDB C Driver,spillover,1,0.852094,0.879209,2.0,0.708155,0.5,0.753804
+MongoDB C++ Driver__722,MongoDB C++ Driver,spillover,1,0.852094,0.994041,9.0,0.988373,0.529412,0.765254
+MongoDB C++ Driver__723,MongoDB C++ Driver,spillover,1,0.852094,0.99138,14.0,0.999073,0.736842,0.83533
+MongoDB C++ Driver__756,MongoDB C++ Driver,spillover,1,0.852094,0.995657,25.0,0.999997,0.925926,0.883598
+MongoDB C++ Driver__801,MongoDB C++ Driver,spillover,1,0.852094,0.998856,23.0,0.99999,0.69697,0.823303
+MongoDB Java Driver__749,MongoDB Java Driver,spillover,1,0.852094,0.988903,6.0,0.948758,0.545455,0.771341
+MongoDB Java Driver__779,MongoDB Java Driver,spillover,1,0.852094,0.857259,3.0,0.801306,0.6,0.7912
+MongoDB Java Driver__835,MongoDB Java Driver,spillover,1,0.852094,0.726406,2.0,0.708155,1.0,0.898882
+MongoDB C Driver__865,MongoDB C Driver,spillover,1,0.848989,0.990177,10.0,0.994848,0.833333,0.86178
+MongoDB C Driver__894,MongoDB C Driver,spillover,1,0.848989,0.99549,9.0,0.99108,0.75,0.836547
+MongoDB C Driver__918,MongoDB C Driver,spillover,1,0.848989,0.998869,20.0,0.999979,0.666667,0.807735
+MongoDB C Driver__959,MongoDB C Driver,spillover,1,0.848989,0.998153,16.0,0.999812,0.761905,0.840367
+MongoDB C++ Driver__842,MongoDB C++ Driver,spillover,1,0.848989,0.998549,16.0,0.999812,0.666667,0.807735
+MongoDB C++ Driver__846,MongoDB C++ Driver,spillover,1,0.848989,0.925264,3.0,0.801314,1.0,0.902468
+MongoDB C++ Driver__941,MongoDB C++ Driver,spillover,0,0.848989,0.835492,2.0,0.698857,0.666667,0.807735
+MongoDB C++ Driver__978,MongoDB C++ Driver,spillover,1,0.839958,0.944714,8.0,0.982501,1.0,0.904832
+MongoDB C++ Driver__1055,MongoDB C++ Driver,spillover,1,0.839958,0.993856,9.0,0.989728,0.75,0.826701
+MongoDB C++ Driver__1063,MongoDB C++ Driver,spillover,1,0.839958,0.981433,2.0,0.687324,0.5,0.705317
+MongoDB C++ Driver__1064,MongoDB C++ Driver,spillover,1,0.839958,0.67909,1.0,0.561582,0.333333,0.601799
+MongoDB C++ Driver__1065,MongoDB C++ Driver,spillover,1,0.839958,0.919348,4.0,0.866197,1.0,0.904832
+MongoDB C Driver__1164,MongoDB C Driver,spillover,1,0.845341,0.99945,14.0,0.999455,0.666667,0.795933
+MongoDB C Driver__1255,MongoDB C Driver,spillover,0,0.845341,0.908666,1.0,0.572653,1.0,0.911871
+MongoDB C++ Driver__1066,MongoDB C++ Driver,spillover,1,0.845341,0.896082,4.0,0.876438,1.0,0.911871
+MongoDB C++ Driver__1244,MongoDB C++ Driver,spillover,1,0.845341,0.995596,12.0,0.998346,1.0,0.911871
+MongoDB C Driver__1301,MongoDB C Driver,spillover,1,0.855643,0.817584,4.0,0.886561,0.444444,0.684541
+WiredTiger__1361,WiredTiger,spillover,1,0.855643,0.947732,9.0,0.992065,0.692308,0.818325
+WiredTiger__1395,WiredTiger,spillover,1,0.855643,0.988684,14.0,0.9995,0.823529,0.868947
+WiredTiger__1411,WiredTiger,spillover,1,0.855643,0.992229,14.0,0.9995,0.7,0.82167
+MongoDB C Driver__1481,MongoDB C Driver,spillover,1,0.858049,0.998304,15.0,0.999827,0.6,0.771717
+MongoDB C Driver__1558,MongoDB C Driver,spillover,1,0.858049,0.985345,5.0,0.939619,0.263158,0.538401
+MongoDB C Driver__1602,MongoDB C Driver,spillover,1,0.858049,0.9842,19.0,0.999984,0.826087,0.8735
+MongoDB C Driver__1641,MongoDB C Driver,spillover,1,0.858049,0.989029,21.0,0.999995,0.954545,0.911982
+MongoDB C Driver__1666,MongoDB C Driver,spillover,1,0.858049,0.997042,14.0,0.999687,0.608696,0.77652
+WiredTiger__1467,WiredTiger,spillover,1,0.858049,0.992284,12.0,0.998979,0.631579,0.788814
+WiredTiger__1565,WiredTiger,spillover,1,0.858049,0.991842,15.0,0.999827,1.0,0.922847
+WiredTiger__1597,WiredTiger,spillover,1,0.858049,0.99289,15.0,0.999827,1.0,0.922847
+WiredTiger__1634,WiredTiger,spillover,1,0.858049,0.998594,17.0,0.999947,0.73913,0.83991
+WiredTiger__1670,WiredTiger,spillover,1,0.866619,0.998818,27.0,1.0,0.9,0.905579
+WiredTiger__1684,WiredTiger,spillover,1,0.866619,0.995723,19.0,0.999985,0.95,0.91898
+WiredTiger__1685,WiredTiger,spillover,1,0.866619,0.988473,22.0,0.999998,0.88,0.899683
+WiredTiger__1714,WiredTiger,spillover,1,0.866619,0.986752,23.0,0.999999,0.958333,0.921038
+WiredTiger__1756,WiredTiger,spillover,1,0.869215,0.998458,27.0,1.0,0.870968,0.897242
+WiredTiger__1797,WiredTiger,spillover,1,0.869215,0.9904,26.0,1.0,0.928571,0.913403
+WiredTiger__1827,WiredTiger,spillover,1,0.869215,0.988815,15.0,0.999825,0.625,0.795768
+WiredTiger__1888,WiredTiger,spillover,1,0.869215,0.994746,28.0,1.0,0.903226,0.906596
+WiredTiger__1925,WiredTiger,spillover,1,0.869215,0.996868,11.0,0.998193,1.0,0.93023
+MongoDB C++ Driver__2030,MongoDB C++ Driver,spillover,0,0.875628,0.013252,0.0,0.48446,0.0,0.323727
+WiredTiger__2033,WiredTiger,spillover,1,0.875628,0.988301,6.0,0.969599,0.857143,0.898896
+WiredTiger__2049,WiredTiger,spillover,1,0.875628,0.997712,23.0,0.999999,0.821429,0.887283
+MongoDB C++ Driver__2093,MongoDB C++ Driver,spillover,0,0.879361,0.698092,3.0,0.848379,1.0,0.937424
+WiredTiger__2075,WiredTiger,spillover,1,0.879361,0.99845,22.0,0.999998,0.916667,0.918323
+WiredTiger__2094,WiredTiger,spillover,1,0.879361,0.993354,16.0,0.999927,0.888889,0.910855
+WiredTiger__2123,WiredTiger,spillover,1,0.879361,0.996436,21.0,0.999996,0.807692,0.88539
+WiredTiger__2124,WiredTiger,spillover,1,0.879361,0.953337,6.0,0.971351,0.857143,0.90157
+WiredTiger__2125,WiredTiger,spillover,1,0.879361,0.997124,17.0,0.99996,0.73913,0.859167
+WiredTiger__2126,WiredTiger,spillover,1,0.879361,0.979288,8.0,0.991204,1.0,0.937424
+WiredTiger__2127,WiredTiger,spillover,1,0.879361,0.993821,17.0,0.99996,0.73913,0.859167
+WiredTiger__2249,WiredTiger,spillover,1,0.885492,0.990484,14.0,0.999777,0.823529,0.896301
+WiredTiger__2250,WiredTiger,spillover,1,0.885492,0.986853,11.0,0.998644,0.733333,0.862787
+WiredTiger__2305,WiredTiger,spillover,1,0.885492,0.985849,8.0,0.991789,0.666667,0.832505
+WiredTiger__2349,WiredTiger,spillover,1,0.885492,0.987276,11.0,0.998644,0.6875,0.842503
+WiredTiger__2350,WiredTiger,spillover,1,0.885492,0.998638,14.0,0.999777,0.777778,0.880313
+WiredTiger__2366,WiredTiger,spillover,1,0.885492,0.997771,17.0,0.999964,0.944444,0.929778
+WiredTiger__2397,WiredTiger,spillover,1,0.889357,0.998223,17.0,0.999969,0.944444,0.932088
+WiredTiger__2436,WiredTiger,spillover,1,0.889357,0.996512,15.0,0.999894,0.789474,0.887237
+WiredTiger__2437,WiredTiger,spillover,1,0.889357,0.995956,11.0,0.99878,0.647059,0.825133
+WiredTiger__2438,WiredTiger,spillover,1,0.889357,0.997379,21.0,0.999997,0.875,0.914502
+WiredTiger__2502,WiredTiger,spillover,1,0.889357,0.997755,19.0,0.999991,0.863636,0.911258
+WiredTiger__2503,WiredTiger,spillover,1,0.889357,0.982607,15.0,0.999894,0.789474,0.887237
+WiredTiger__2504,WiredTiger,spillover,1,0.889357,0.999375,22.0,0.999999,0.956522,0.934782
+WiredTiger__2521,WiredTiger,spillover,1,0.890617,0.992028,6.0,0.974539,1.0,0.943333
+WiredTiger__2522,WiredTiger,spillover,1,0.890617,0.998221,15.0,0.999888,0.9375,0.930225
+WiredTiger__2623,WiredTiger,spillover,1,0.890617,0.998409,20.0,0.999995,0.952381,0.93358
+WiredTiger__2675,WiredTiger,spillover,1,0.890617,0.997691,26.0,1.0,0.8125,0.895295
+WiredTiger__2676,WiredTiger,spillover,1,0.890617,0.961285,6.0,0.974539,1.0,0.943333
+WiredTiger__2740,WiredTiger,spillover,1,0.890617,0.844645,3.0,0.861337,1.0,0.943333
+WiredTiger__2741,WiredTiger,spillover,1,0.891543,0.99835,19.0,0.999989,0.95,0.932682
+WiredTiger__2755,WiredTiger,spillover,1,0.891543,0.998979,20.0,0.999994,0.833333,0.901374
+WiredTiger__2804,WiredTiger,spillover,1,0.891543,0.998733,27.0,1.0,0.9,0.920585
+WiredTiger__2805,WiredTiger,spillover,1,0.891543,0.999418,16.0,0.999933,0.727273,0.862279
+WiredTiger__2847,WiredTiger,spillover,1,0.891543,0.999354,23.0,0.999999,0.821429,0.897535
+WiredTiger__2860,WiredTiger,spillover,1,0.891543,0.99845,17.0,0.999963,1.0,0.94305
+WiredTiger__2897,WiredTiger,spillover,1,0.891543,0.998104,13.0,0.999598,0.8125,0.894569
+WiredTiger__2944,WiredTiger,spillover,1,0.892809,0.995432,20.0,0.999996,0.625,0.812766
+WiredTiger__2945,WiredTiger,spillover,1,0.892809,0.998361,23.0,0.999999,0.766667,0.878689
+WiredTiger__2963,WiredTiger,spillover,1,0.892809,0.994304,15.0,0.999909,0.833333,0.902121
+WiredTiger__3007,WiredTiger,spillover,1,0.892809,0.996474,14.0,0.99983,0.608696,0.803634
+WiredTiger__3039,WiredTiger,spillover,1,0.892809,0.998106,16.0,0.999951,0.695652,0.84857
+WiredTiger__3058,WiredTiger,spillover,1,0.892809,0.998423,16.0,0.999951,0.888889,0.918474
+WiredTiger__3059,WiredTiger,spillover,1,0.892655,0.993969,16.0,0.999958,0.695652,0.847505
+WiredTiger__3084,WiredTiger,spillover,1,0.892655,0.986954,6.0,0.97745,0.857143,0.90867
+WiredTiger__3115,WiredTiger,spillover,1,0.892655,0.993511,10.0,0.998161,0.625,0.811593
+WiredTiger__3208,WiredTiger,spillover,1,0.892655,0.9985,12.0,0.99948,0.75,0.871148
+WiredTiger__3235,WiredTiger,spillover,1,0.892655,0.992094,14.0,0.999853,0.823529,0.898101
+WiredTiger__3257,WiredTiger,spillover,1,0.892655,0.991594,12.0,0.99948,0.923077,0.926578
+WiredTiger__3258,WiredTiger,spillover,1,0.892655,0.999473,19.0,0.999994,0.76,0.875142
+MongoDB Compass__3397,MongoDB Compass,spillover,1,0.894054,0.999319,20.0,0.999997,1.0,0.943554
+MongoDB Compass__3413,MongoDB Compass,spillover,1,0.894054,0.99858,13.0,0.99975,1.0,0.943554
+WiredTiger__3348,WiredTiger,spillover,1,0.894054,0.999397,22.0,0.999999,0.814815,0.895605
+WiredTiger__3349,WiredTiger,spillover,1,0.894054,0.998852,19.0,0.999995,0.678571,0.840043
+WiredTiger__3372,WiredTiger,spillover,1,0.894054,0.998828,25.0,1.0,0.806452,0.892754
+WiredTiger__3445,WiredTiger,spillover,1,0.894054,0.99751,21.0,0.999999,0.7,0.850145
+WiredTiger__3479,WiredTiger,spillover,1,0.894054,0.999029,41.0,1.0,0.773585,0.880881
+WiredTiger__3520,WiredTiger,spillover,1,0.894054,0.999239,29.0,1.0,0.828571,0.900148
+WiredTiger__3546,WiredTiger,spillover,1,0.894054,0.999312,33.0,1.0,0.785714,0.88539
+MongoDB Compass__3544,MongoDB Compass,spillover,1,0.896538,0.988065,8.0,0.994139,1.0,0.945351
+MongoDB Compass__3637,MongoDB Compass,spillover,1,0.896538,0.981451,13.0,0.999764,0.928571,0.93032
+MongoDB Compass__3650,MongoDB Compass,spillover,1,0.896538,0.986192,7.0,0.988902,1.0,0.945351
+MongoDB Compass__3685,MongoDB Compass,spillover,1,0.896538,0.994611,11.0,0.999146,1.0,0.945351
+MongoDB Compass__3750,MongoDB Compass,spillover,1,0.896538,0.986836,7.0,0.988902,0.777778,0.885426
+MongoDB Compass__3785,MongoDB Compass,spillover,1,0.896538,0.998076,16.0,0.999966,1.0,0.945351
+WiredTiger__3567,WiredTiger,spillover,1,0.896538,0.998891,29.0,1.0,0.630435,0.819148
+WiredTiger__3598,WiredTiger,spillover,1,0.896538,0.998975,36.0,1.0,0.631579,0.819761
+WiredTiger__3641,WiredTiger,spillover,1,0.896538,0.999017,33.0,1.0,0.634615,0.821382
+WiredTiger__3642,WiredTiger,spillover,1,0.896538,0.997982,19.0,0.999995,0.38,0.646231
+WiredTiger__3728,WiredTiger,spillover,1,0.896538,0.99831,24.0,1.0,0.685714,0.846969
+WiredTiger__3776,WiredTiger,spillover,1,0.896538,0.99839,24.0,1.0,0.705882,0.856209
+MongoDB Compass__3818,MongoDB Compass,spillover,1,0.896972,0.996057,13.0,0.999782,1.0,0.94519
+MongoDB Compass__3886,MongoDB Compass,spillover,1,0.896972,0.994849,8.0,0.994371,0.615385,0.811774
+MongoDB Compass__3911,MongoDB Compass,spillover,1,0.896972,0.99328,8.0,0.994371,1.0,0.94519
+MongoDB Compass__3945,MongoDB Compass,spillover,1,0.896972,0.990993,11.0,0.999199,0.916667,0.927387
+MongoDB Compass__4012,MongoDB Compass,spillover,1,0.896972,0.998457,18.0,0.999992,1.0,0.94519
+MongoDB Compass__4041,MongoDB Compass,spillover,1,0.896972,0.996791,13.0,0.999782,0.8125,0.897695
+MongoDB Compass__4055,MongoDB Compass,spillover,1,0.896972,0.99923,13.0,0.999782,1.0,0.94519
+WiredTiger__3848,WiredTiger,spillover,1,0.896972,0.997511,17.0,0.999984,0.708333,0.857724
+WiredTiger__3902,WiredTiger,spillover,1,0.896972,0.996047,14.0,0.999887,0.636364,0.823054
+WiredTiger__3903,WiredTiger,spillover,1,0.896972,0.997591,11.0,0.999199,0.647059,0.828597
+WiredTiger__3905,WiredTiger,spillover,1,0.896972,0.997671,14.0,0.999887,0.736842,0.869806
+WiredTiger__3904,WiredTiger,spillover,1,0.896972,0.996693,11.0,0.999199,0.611111,0.80941
+WiredTiger__3943,WiredTiger,spillover,1,0.896972,0.982938,8.0,0.994371,0.421053,0.681641
+WiredTiger__4099,WiredTiger,spillover,1,0.896972,0.970196,8.0,0.994371,0.571429,0.786371
+MongoDB Compass__4109,MongoDB Compass,spillover,1,0.897604,0.996746,10.0,0.998413,1.0,0.946385
+MongoDB Compass__4159,MongoDB Compass,spillover,1,0.897604,0.995518,9.0,0.996972,0.818182,0.900883
+MongoDB Compass__4187,MongoDB Compass,spillover,1,0.897604,0.997505,13.0,0.999772,1.0,0.946385
+MongoDB Compass__4244,MongoDB Compass,spillover,1,0.897604,0.987746,6.0,0.979244,1.0,0.946385
+MongoDB Compass__4316,MongoDB Compass,spillover,1,0.897604,0.975103,6.0,0.979244,0.75,0.876335
+MongoDB Shell__4331,MongoDB Shell,spillover,0,0.897604,0.867124,5.0,0.961073,0.555556,0.777011
+WiredTiger__4100,WiredTiger,spillover,1,0.897604,0.98936,10.0,0.998413,0.625,0.817849
+WiredTiger__4146,WiredTiger,spillover,1,0.897604,0.98978,13.0,0.999772,0.684211,0.847871
+WiredTiger__4147,WiredTiger,spillover,1,0.897604,0.991783,13.0,0.999772,0.541667,0.768102
+WiredTiger__4172,WiredTiger,spillover,1,0.897604,0.998603,18.0,0.999991,0.9,0.924545
+WiredTiger__4222,WiredTiger,spillover,1,0.897604,0.997103,17.0,0.999983,0.809524,0.898025
+WiredTiger__4278,WiredTiger,spillover,1,0.897604,0.998745,25.0,1.0,0.862069,0.914299
+MongoDB Compass__4368,MongoDB Compass,spillover,0,0.898518,0.912145,5.0,0.961678,0.714286,0.862434
+MongoDB Compass__4377,MongoDB Compass,spillover,1,0.898518,0.976034,7.0,0.989273,0.875,0.918778
+MongoDB Shell__4453,MongoDB Shell,spillover,1,0.898518,0.953424,6.0,0.979636,1.0,0.947096
+MongoDB Shell__4524,MongoDB Shell,spillover,1,0.898518,0.976107,10.0,0.998463,0.833333,0.906603
+MongoDB Shell__4543,MongoDB Shell,spillover,1,0.898518,0.972024,6.0,0.979636,0.857143,0.913748
+WiredTiger__4301,WiredTiger,spillover,1,0.898518,0.998926,28.0,1.0,0.823529,0.903509
+WiredTiger__4321,WiredTiger,spillover,1,0.898518,0.995231,16.0,0.999969,0.695652,0.854112
+WiredTiger__4367,WiredTiger,spillover,1,0.898518,0.998362,22.0,0.999999,0.709677,0.860414
+WiredTiger__4375,WiredTiger,spillover,1,0.898518,0.999111,24.0,1.0,0.888889,0.922504
+WiredTiger__4442,WiredTiger,spillover,1,0.898518,0.999503,26.0,1.0,0.896552,0.924492
+WiredTiger__4443,WiredTiger,spillover,1,0.898518,0.999438,21.0,0.999999,0.913043,0.928613
+WiredTiger__4532,WiredTiger,spillover,1,0.898518,0.998949,21.0,0.999999,0.954545,0.93808
+MongoDB Compass__4652,MongoDB Compass,spillover,1,0.899963,0.982372,13.0,0.999782,1.0,0.948054
+MongoDB Compass__4744,MongoDB Compass,spillover,1,0.899963,0.99654,15.0,0.999941,0.833333,0.908055
+MongoDB Shell__4620,MongoDB Shell,spillover,1,0.899963,0.982655,8.0,0.994409,0.888889,0.923777
+MongoDB Shell__4752,MongoDB Shell,spillover,1,0.899963,0.953332,7.0,0.989348,0.777778,0.889477
+MongoDB Shell__4819,MongoDB Shell,spillover,1,0.899963,0.431448,2.0,0.782819,0.222222,0.509596
+MongoDB Shell__4849,MongoDB Shell,spillover,0,0.899963,0.41006,2.0,0.782819,0.285714,0.567665
+WiredTiger__4544,WiredTiger,spillover,1,0.899963,0.999248,27.0,1.0,0.84375,0.911209
+WiredTiger__4616,WiredTiger,spillover,1,0.899963,0.993462,7.0,0.989348,0.875,0.920095
+WiredTiger__4629,WiredTiger,spillover,1,0.899963,0.999056,20.0,0.999998,0.833333,0.908055
+WiredTiger__4659,WiredTiger,spillover,1,0.899963,0.999325,29.0,1.0,0.828571,0.906579
+WiredTiger__4759,WiredTiger,spillover,1,0.899963,0.999008,23.0,1.0,0.821429,0.904326
+WiredTiger__4813,WiredTiger,spillover,1,0.899963,0.999195,17.0,0.999984,0.708333,0.861706
+MongoDB Shell__4899,MongoDB Shell,spillover,1,0.901139,0.76106,4.0,0.930751,0.5,0.74443
+MongoDB Shell__4963,MongoDB Shell,spillover,1,0.901139,0.920441,6.0,0.980155,0.857143,0.916277
+MongoDB Shell__5000,MongoDB Shell,spillover,1,0.901139,0.754602,1.0,0.656131,0.5,0.74443
+MongoDB Shell__5054,MongoDB Shell,spillover,0,0.901139,0.503935,3.0,0.87518,1.0,0.948937
+MongoDB Shell__5115,MongoDB Shell,spillover,0,0.901139,0.935169,4.0,0.930751,1.0,0.948937
+MongoDB Shell__5212,MongoDB Shell,spillover,0,0.901139,0.881124,6.0,0.980155,0.857143,0.916277
+WiredTiger__4814,WiredTiger,spillover,1,0.901139,0.995983,11.0,0.999218,0.916667,0.93172
+WiredTiger__4861,WiredTiger,spillover,1,0.901139,0.999348,19.0,0.999996,0.655172,0.838111
+WiredTiger__4884,WiredTiger,spillover,1,0.901139,0.995872,15.0,0.999942,0.625,0.822359
+WiredTiger__4973,WiredTiger,spillover,1,0.901139,0.998817,25.0,1.0,0.735294,0.874483
+WiredTiger__5053,WiredTiger,spillover,1,0.901139,0.998959,21.0,0.999999,0.65625,0.838652
+WiredTiger__5096,WiredTiger,spillover,1,0.901139,0.997303,21.0,0.999999,0.7,0.859408
+WiredTiger__5155,WiredTiger,spillover,1,0.901139,0.998363,22.0,0.999999,0.536585,0.769363
+MongoDB Compass__5398,MongoDB Compass,spillover,1,0.902378,0.997668,17.0,0.999985,0.85,0.915341
+MongoDB Compass__5437,MongoDB Compass,spillover,1,0.902378,0.996871,11.0,0.999238,0.733333,0.874973
+MongoDB Compass__5448,MongoDB Compass,spillover,1,0.902378,0.999116,18.0,0.999992,0.947368,0.939557
+MongoDB Compass__5487,MongoDB Compass,spillover,1,0.902378,0.999287,24.0,1.0,0.923077,0.934204
+MongoDB Shell__5260,MongoDB Shell,spillover,1,0.902378,0.51984,1.0,0.658029,0.333333,0.611648
+MongoDB Shell__5314,MongoDB Shell,spillover,0,0.902378,0.572414,1.0,0.658029,1.0,0.949786
+MongoDB Shell__5334,MongoDB Shell,spillover,1,0.902378,0.988273,10.0,0.998538,0.909091,0.930925
+WiredTiger__5185,WiredTiger,spillover,1,0.902378,0.998806,27.0,1.0,0.675,0.849178
+WiredTiger__5247,WiredTiger,spillover,1,0.902378,0.997505,25.0,1.0,0.806452,0.90188
+WiredTiger__5302,WiredTiger,spillover,1,0.902378,0.997869,30.0,1.0,0.882353,0.924233
+WiredTiger__5303,WiredTiger,spillover,1,0.902378,0.99813,24.0,1.0,0.8,0.899731
+WiredTiger__5377,WiredTiger,spillover,1,0.902378,0.998165,23.0,1.0,0.766667,0.887948
+WiredTiger__5408,WiredTiger,spillover,1,0.902378,0.998186,21.0,0.999999,0.724138,0.871174
+MongoDB Compass__5509,MongoDB Compass,spillover,1,0.903487,0.996599,16.0,0.999971,0.941176,0.939413
+MongoDB Compass__5543,MongoDB Compass,spillover,1,0.903487,0.996882,8.0,0.994666,1.0,0.950873
+MongoDB Compass__5593,MongoDB Compass,spillover,1,0.903487,0.99828,18.0,0.999992,1.0,0.950873
+MongoDB Compass__5617,MongoDB Compass,spillover,1,0.903487,0.999753,24.0,1.0,0.923077,0.93541
+MongoDB Compass__5687,MongoDB Compass,spillover,1,0.903487,0.998822,20.0,0.999998,0.909091,0.93215
+WiredTiger__5491,WiredTiger,spillover,1,0.903487,0.998964,25.0,1.0,0.641026,0.833331
+WiredTiger__5492,WiredTiger,spillover,1,0.903487,0.997142,29.0,1.0,0.783784,0.895454
+WiredTiger__5515,WiredTiger,spillover,1,0.903487,0.997342,15.0,0.999944,0.714286,0.868259
+WiredTiger__5516,WiredTiger,spillover,1,0.903487,0.999095,40.0,1.0,0.833333,0.911697
+WiredTiger__5598,WiredTiger,spillover,1,0.903487,0.954063,4.0,0.93248,0.8,0.901041
+WiredTiger__5599,WiredTiger,spillover,1,0.903487,0.998025,19.0,0.999996,0.826087,0.909473
+MongoDB Compass__5694,MongoDB Compass,spillover,1,0.905157,0.999694,26.0,1.0,0.962963,0.94506
+MongoDB Compass__5793,MongoDB Compass,spillover,1,0.905157,0.9981,13.0,0.999785,1.0,0.95192
+MongoDB Compass__5854,MongoDB Compass,spillover,1,0.905157,0.998621,35.0,1.0,0.921053,0.93619
+MongoDB Compass__5938,MongoDB Compass,spillover,1,0.905157,0.993842,15.0,0.999941,0.789474,0.899021
+MongoDB Compass__5969,MongoDB Compass,spillover,1,0.905157,0.99502,11.0,0.999218,0.55,0.781989
+MongoDB Compass__6015,MongoDB Compass,spillover,1,0.905157,0.999346,23.0,1.0,1.0,0.95192
+MongoDB Compass__6016,MongoDB Compass,spillover,1,0.905157,0.998645,21.0,0.999999,0.954545,0.943377
+WiredTiger__5665,WiredTiger,spillover,1,0.905157,0.999605,43.0,1.0,0.914894,0.934779
+WiredTiger__5668,WiredTiger,spillover,1,0.905157,0.998703,26.0,1.0,0.962963,0.94506
+WiredTiger__5808,WiredTiger,spillover,1,0.905157,0.999307,17.0,0.999984,0.944444,0.941294
+WiredTiger__5809,WiredTiger,spillover,1,0.905157,0.999009,26.0,1.0,0.83871,0.914769
+WiredTiger__5976,WiredTiger,spillover,1,0.905157,0.999299,19.0,0.999996,0.791667,0.899775
+WiredTiger__5977,WiredTiger,spillover,1,0.905157,0.986998,13.0,0.999785,0.65,0.839824
+MongoDB Compass__6067,MongoDB Compass,spillover,1,0.90552,0.999538,19.0,0.999996,0.95,0.943134
+MongoDB Compass__6123,MongoDB Compass,spillover,1,0.90552,0.998051,15.0,0.999944,0.75,0.88514
+MongoDB Compass__6194,MongoDB Compass,spillover,1,0.90552,0.984439,14.0,0.999894,0.823529,0.910831
+MongoDB Compass__6264,MongoDB Compass,spillover,1,0.90552,0.996573,20.0,0.999998,1.0,0.95258
+MongoDB Compass__6265,MongoDB Compass,spillover,1,0.90552,0.999568,24.0,1.0,1.0,0.95258
+MongoDB Compass__6308,MongoDB Compass,spillover,1,0.90552,0.997581,15.0,0.999944,1.0,0.95258
+WiredTiger__6087,WiredTiger,spillover,1,0.90552,0.988807,16.0,0.999971,0.842105,0.916447
+WiredTiger__6103,WiredTiger,spillover,1,0.90552,0.999113,24.0,1.0,0.705882,0.8668
+WiredTiger__6139,WiredTiger,spillover,1,0.90552,0.998741,22.0,0.999999,0.647059,0.838556
+WiredTiger__6198,WiredTiger,spillover,1,0.90552,0.999072,22.0,0.999999,0.733333,0.878485
+WiredTiger__6266,WiredTiger,spillover,1,0.90552,0.99859,21.0,0.999999,0.724138,0.874672
+WiredTiger__6277,WiredTiger,spillover,1,0.90552,0.998207,39.0,1.0,0.829787,0.91276
+WiredTiger__6301,WiredTiger,spillover,1,0.90552,0.998445,28.0,1.0,0.875,0.925607
+MongoDB Compass__6309,MongoDB Compass,spillover,1,0.906649,0.999345,20.0,0.999997,1.0,0.95358
+MongoDB Compass__6327,MongoDB Compass,spillover,1,0.906649,0.980517,6.0,0.980441,1.0,0.95358
+MongoDB Compass__6379,MongoDB Compass,spillover,1,0.906649,0.996389,16.0,0.999966,0.888889,0.930351
+MongoDB Compass__6435,MongoDB Compass,spillover,1,0.906649,0.999364,24.0,1.0,0.96,0.946219
+MongoDB Compass__6457,MongoDB Compass,spillover,1,0.906649,0.998771,19.0,0.999995,0.95,0.944213
+MongoDB Compass__6458,MongoDB Compass,spillover,1,0.906649,0.999199,18.0,0.99999,0.75,0.886362
+WiredTiger__6310,WiredTiger,spillover,1,0.906649,0.958169,6.0,0.980441,0.75,0.886362
+WiredTiger__6382,WiredTiger,spillover,1,0.906649,0.999452,30.0,1.0,0.833333,0.915049
+WiredTiger__6394,WiredTiger,spillover,1,0.906649,0.968886,2.0,0.796646,0.666667,0.849581
+WiredTiger__6428,WiredTiger,spillover,0,0.906649,0.016333,0.0,0.522711,0.0,0.299217
+WiredTiger__6519,WiredTiger,spillover,1,0.906649,0.890355,2.0,0.796646,1.0,0.95358
+WiredTiger__6555,WiredTiger,spillover,1,0.906649,0.990844,11.0,0.999176,0.916667,0.937009
+MongoDB Compass__6547,MongoDB Compass,spillover,1,0.908831,0.996172,8.0,0.994555,1.0,0.954806
+MongoDB Compass__6590,MongoDB Compass,spillover,1,0.908831,0.996573,15.0,0.999937,0.714286,0.873922
+MongoDB Compass__6639,MongoDB Compass,spillover,1,0.908831,0.999087,28.0,1.0,0.8,0.906398
+MongoDB Compass__6659,MongoDB Compass,spillover,1,0.908831,0.999126,20.0,0.999997,0.909091,0.936787
+MongoDB Compass__6714,MongoDB Compass,spillover,1,0.908831,0.98718,16.0,0.999967,0.761905,0.893007
+MongoDB Compass__6755,MongoDB Compass,spillover,1,0.908831,0.993456,15.0,0.999937,0.833333,0.916861
+MongoDB Compass__6756,MongoDB Compass,spillover,1,0.908831,0.887546,6.0,0.980796,0.666667,0.851997
+WiredTiger__6608,WiredTiger,spillover,1,0.908831,0.698031,2.0,0.79972,1.0,0.954806
+WiredTiger__6635,WiredTiger,spillover,1,0.908831,0.994213,5.0,0.964294,1.0,0.954806
+WiredTiger__6637,WiredTiger,spillover,0,0.908831,0.559793,1.0,0.678606,1.0,0.954806
+WiredTiger__6725,WiredTiger,spillover,1,0.908831,0.995273,14.0,0.99988,0.823529,0.913899
+WiredTiger__6768,WiredTiger,spillover,1,0.908831,0.998382,14.0,0.99988,0.933333,0.94216
+WiredTiger__6800,WiredTiger,spillover,1,0.908831,0.996956,29.0,1.0,0.725,0.878455
+MongoDB Compass__6838,MongoDB Compass,spillover,1,0.909174,0.947414,13.0,0.999715,0.8125,0.910803
+MongoDB Compass__6900,MongoDB Compass,spillover,1,0.909174,0.998868,21.0,0.999998,0.954545,0.947374
+MongoDB Compass__6901,MongoDB Compass,spillover,1,0.909174,0.998019,18.0,0.999987,0.72,0.875908
+MongoDB Compass__6941,MongoDB Compass,spillover,1,0.909174,0.994648,14.0,0.999846,0.823529,0.914315
+MongoDB Compass__7120,MongoDB Compass,spillover,1,0.909174,0.997933,20.0,0.999996,0.8,0.906665
+MongoDB Compass__7227,MongoDB Compass,spillover,1,0.909174,0.968069,4.0,0.931547,1.0,0.95572
+MongoDB Compass__7228,MongoDB Compass,spillover,1,0.909174,0.997344,19.0,0.999993,0.95,0.946462
+WiredTiger__6851,WiredTiger,spillover,1,0.909174,0.995963,12.0,0.999472,1.0,0.95572
+WiredTiger__6927,WiredTiger,spillover,1,0.909174,0.997262,9.0,0.996648,0.9,0.9354
+WiredTiger__6962,WiredTiger,spillover,1,0.909174,0.994285,11.0,0.999021,1.0,0.95572
+WiredTiger__7096,WiredTiger,spillover,1,0.909174,0.999437,36.0,1.0,0.75,0.88835
+MongoDB Compass__7277,MongoDB Compass,spillover,1,0.912296,0.998265,17.0,0.999977,0.809524,0.912373
+MongoDB Compass__7315,MongoDB Compass,spillover,1,0.912296,0.998993,24.0,1.0,0.8,0.909284
+MongoDB Compass__7336,MongoDB Compass,spillover,1,0.912296,0.99758,20.0,0.999996,0.833333,0.919684
+MongoDB Compass__7439,MongoDB Compass,spillover,1,0.912296,0.994049,12.0,0.999501,0.666667,0.85475
+MongoDB Compass__7520,MongoDB Compass,spillover,1,0.912296,0.992112,15.0,0.999922,0.714286,0.876809
+MongoDB Compass__7440,MongoDB Compass,spillover,1,0.912296,0.995634,13.0,0.999731,0.928571,0.943666
+MongoDB Database Tools__7443,MongoDB Database Tools,spillover,0,0.912296,0.710366,1.0,0.687178,0.5,0.7515
+WiredTiger__7299,WiredTiger,spillover,1,0.912296,0.889767,3.0,0.883511,0.75,0.891408
+WiredTiger__7347,WiredTiger,spillover,1,0.912296,0.998979,29.0,1.0,0.674419,0.858552
+WiredTiger__7328,WiredTiger,spillover,1,0.912296,0.940767,4.0,0.933744,0.8,0.909284
+WiredTiger__7399,WiredTiger,spillover,1,0.912296,0.999085,35.0,1.0,0.813953,0.913778
+WiredTiger__7457,WiredTiger,spillover,1,0.912296,0.99361,10.0,0.998279,0.769231,0.898623
+WiredTiger__7473,WiredTiger,spillover,1,0.912296,0.998896,13.0,0.999731,0.928571,0.943666
+WiredTiger__7553,WiredTiger,spillover,1,0.912296,0.866365,5.0,0.963217,0.833333,0.919684
+MongoDB Compass__7576,MongoDB Compass,spillover,1,0.915952,0.968399,6.0,0.979878,0.666667,0.859302
+MongoDB Compass__7577,MongoDB Compass,spillover,1,0.915952,0.987401,7.0,0.988998,0.777778,0.90546
+MongoDB Compass__7716,MongoDB Compass,spillover,1,0.915952,0.996686,12.0,0.999481,1.0,0.959272
+MongoDB Compass__7787,MongoDB Compass,spillover,1,0.915952,0.99729,16.0,0.999955,0.8,0.912887
+MongoDB Compass__7799,MongoDB Compass,spillover,1,0.915952,0.995361,14.0,0.999848,0.7,0.874843
+MongoDB Database Tools__7639,MongoDB Database Tools,spillover,0,0.915952,0.003046,0.0,0.551771,0.0,0.291104
+MongoDB Shell__7603,MongoDB Shell,spillover,1,0.915952,0.987185,12.0,0.999481,0.631579,0.841232
+MongoDB Shell__7715,MongoDB Shell,spillover,1,0.915952,0.993182,16.0,0.999955,0.761905,0.899813
+WiredTiger__7588,WiredTiger,spillover,1,0.915952,0.99561,11.0,0.999043,0.846154,0.926648
+WiredTiger__7623,WiredTiger,spillover,1,0.915952,0.955407,7.0,0.988998,1.0,0.959272
+WiredTiger__7673,WiredTiger,spillover,1,0.915952,0.994636,9.0,0.996746,0.75,0.895383
+WiredTiger__7728,WiredTiger,spillover,1,0.915952,0.969735,9.0,0.996746,0.75,0.895383
+WiredTiger__7763,WiredTiger,spillover,1,0.915952,0.998947,32.0,1.0,0.864865,0.931634
+WiredTiger__7764,WiredTiger,spillover,1,0.915952,0.997594,35.0,1.0,0.875,0.934202
+MongoDB Compass__7829,MongoDB Compass,spillover,1,0.91713,0.988111,16.0,0.999956,0.8,0.913603
+MongoDB Compass__7882,MongoDB Compass,spillover,1,0.91713,0.996048,16.0,0.999956,0.941176,0.949318
+MongoDB Compass__7883,MongoDB Compass,spillover,1,0.91713,0.999385,28.0,1.0,0.933333,0.947768
+MongoDB Compass__7952,MongoDB Compass,spillover,1,0.91713,0.996831,23.0,0.999999,0.793103,0.911373
+MongoDB Compass__7953,MongoDB Compass,spillover,1,0.91713,0.998334,20.0,0.999996,0.869565,0.933402
+MongoDB Compass__8017,MongoDB Compass,spillover,1,0.91713,0.990801,7.0,0.989008,0.875,0.934758
+MongoDB Database Tools__7899,MongoDB Database Tools,spillover,0,0.91713,0.666011,1.0,0.69238,1.0,0.959628
+MongoDB Database Tools__7981,MongoDB Database Tools,spillover,0,0.91713,0.01272,0.0,0.548983,0.0,0.292884
+WiredTiger__7818,WiredTiger,spillover,1,0.91713,0.999806,28.0,1.0,0.777778,0.90623
+WiredTiger__7860,WiredTiger,spillover,1,0.91713,0.999007,34.0,1.0,0.871795,0.933962
+WiredTiger__7861,WiredTiger,spillover,1,0.91713,0.99982,29.0,1.0,0.878788,0.935687
+WiredTiger__7931,WiredTiger,spillover,1,0.91713,0.998942,27.0,1.0,0.84375,0.926602
+WiredTiger__7960,WiredTiger,spillover,1,0.91713,0.992919,6.0,0.979862,1.0,0.959628
+WiredTiger__7961,WiredTiger,spillover,1,0.91713,0.999701,24.0,1.0,0.923077,0.945673
+MongoDB Compass__8018,MongoDB Compass,spillover,1,0.918672,0.724319,2.0,0.808516,0.5,0.760144
+MongoDB Compass__8019,MongoDB Compass,spillover,1,0.918672,0.93399,5.0,0.96433,1.0,0.960466
+MongoDB Compass__8228,MongoDB Compass,spillover,1,0.918672,0.9852,6.0,0.980469,1.0,0.960466
+MongoDB Compass__8229,MongoDB Compass,spillover,1,0.918672,0.998037,17.0,0.999978,0.944444,0.950918
+MongoDB Compass__8256,MongoDB Compass,spillover,1,0.918672,0.998759,22.0,0.999999,0.916667,0.945359
+MongoDB Compass__8313,MongoDB Compass,spillover,1,0.918672,0.99202,10.0,0.998327,0.833333,0.924931
+MongoDB Compass__8314,MongoDB Compass,spillover,1,0.918672,0.999147,21.0,0.999998,0.913043,0.944592
+MongoDB Compass__8395,MongoDB Compass,spillover,1,0.918672,0.999353,24.0,1.0,0.96,0.953792
+MongoDB Database Tools__8373,MongoDB Database Tools,spillover,0,0.918672,0.016483,0.0,0.550473,0.0,0.292492
+MongoDB Database Tools__8401,MongoDB Database Tools,spillover,1,0.918672,0.728717,1.0,0.694553,1.0,0.960466
+WiredTiger__8015,WiredTiger,spillover,1,0.918672,0.808549,3.0,0.886885,0.75,0.897693
+WiredTiger__8196,WiredTiger,spillover,1,0.918672,0.998317,10.0,0.998327,0.833333,0.924931
+WiredTiger__8197,WiredTiger,spillover,1,0.918672,0.999297,12.0,0.999514,0.75,0.897693
+WiredTiger__8238,WiredTiger,spillover,1,0.918672,0.99653,7.0,0.989386,0.875,0.935899
+WiredTiger__8302,WiredTiger,spillover,1,0.918672,0.999763,29.0,1.0,0.725,0.887955
+WiredTiger__8340,WiredTiger,spillover,1,0.918672,0.999945,34.0,1.0,0.944444,0.950918
+MongoDB Compass__8396,MongoDB Compass,spillover,1,0.921592,0.999272,26.0,1.0,0.928571,0.949999
+MongoDB Compass__8430,MongoDB Compass,spillover,1,0.921592,0.997807,14.0,0.999883,0.823529,0.924914
+MongoDB Compass__8431,MongoDB Compass,spillover,1,0.921592,0.991826,13.0,0.99978,0.764706,0.906224
+MongoDB Compass__8432,MongoDB Compass,spillover,1,0.921592,0.943581,5.0,0.96658,0.625,0.844488
+MongoDB Compass__8539,MongoDB Compass,spillover,1,0.921592,0.989232,15.0,0.999938,0.833333,0.927675
+MongoDB Compass__8540,MongoDB Compass,spillover,1,0.921592,0.990842,13.0,0.99978,0.722222,0.890231
+MongoDB Database Tools__8427,MongoDB Database Tools,spillover,1,0.921592,0.781081,3.0,0.890912,1.0,0.96228
+MongoDB Database Tools__8466,MongoDB Database Tools,spillover,1,0.921592,0.706814,1.0,0.69753,1.0,0.96228
+MongoDB Database Tools__8644,MongoDB Database Tools,spillover,1,0.921592,0.975524,1.0,0.69753,1.0,0.96228
+MongoDB Database Tools__8731,MongoDB Database Tools,spillover,1,0.921592,0.901897,2.0,0.812727,0.666667,0.865752
+MongoDB Database Tools__8735,MongoDB Database Tools,spillover,1,0.921592,0.915242,5.0,0.96658,0.833333,0.927675
+WiredTiger__8383,WiredTiger,spillover,1,0.921592,0.999797,22.0,0.999999,0.733333,0.894631
+WiredTiger__8408,WiredTiger,spillover,1,0.921592,0.999887,19.0,0.999995,0.791667,0.915259
+WiredTiger__8445,WiredTiger,spillover,1,0.921592,0.999676,37.0,1.0,0.880952,0.939798
+WiredTiger__8467,WiredTiger,spillover,1,0.921592,0.959403,6.0,0.981959,1.0,0.96228
+WiredTiger__8556,WiredTiger,spillover,1,0.921592,0.999858,21.0,0.999999,0.677419,0.870825
+WiredTiger__8557,WiredTiger,spillover,1,0.921592,0.716958,1.0,0.69753,1.0,0.96228
+WiredTiger__8651,WiredTiger,spillover,1,0.921592,0.997483,21.0,0.999999,0.84,0.929499
+MongoDB Compass__8541,MongoDB Compass,spillover,1,0.922743,0.993391,7.0,0.98999,1.0,0.961974
+MongoDB Compass__8542,MongoDB Compass,spillover,1,0.922743,0.99929,22.0,0.999999,0.88,0.939334
+MongoDB Compass__8543,MongoDB Compass,spillover,1,0.922743,0.982786,9.0,0.997127,0.6,0.831222
+MongoDB Compass__8860,MongoDB Compass,spillover,1,0.922743,0.996026,11.0,0.99918,0.785714,0.913257
+MongoDB Compass__8862,MongoDB Compass,spillover,1,0.922743,0.992569,6.0,0.981411,0.857143,0.933782
+MongoDB Compass__8887,MongoDB Compass,spillover,0,0.922743,0.772772,2.0,0.810833,0.666667,0.866116
+MongoDB Compass__8888,MongoDB Compass,spillover,1,0.922743,0.834843,3.0,0.889257,1.0,0.961974
+MongoDB Database Tools__8761,MongoDB Database Tools,spillover,1,0.922743,0.817249,2.0,0.810833,1.0,0.961974
+MongoDB Database Tools__8800,MongoDB Database Tools,spillover,0,0.922743,0.494857,1.0,0.695866,0.25,0.540528
+MongoDB Database Tools__8990,MongoDB Database Tools,spillover,1,0.922743,0.451226,1.0,0.695866,1.0,0.961974
+MongoDB Database Tools__9033,MongoDB Database Tools,spillover,1,0.922743,0.753497,1.0,0.695866,1.0,0.961974
+WiredTiger__8770,WiredTiger,spillover,1,0.922743,0.995239,12.0,0.999562,0.857143,0.933782
+WiredTiger__8771,WiredTiger,spillover,1,0.922743,0.994978,12.0,0.999562,0.705882,0.883652
+WiredTiger__8844,WiredTiger,spillover,1,0.922743,0.99944,30.0,1.0,0.857143,0.933782
+WiredTiger__9002,WiredTiger,spillover,1,0.922743,0.988466,6.0,0.981411,0.666667,0.866116
+MongoDB Compass__8889,MongoDB Compass,spillover,1,0.925081,0.997188,7.0,0.990883,0.875,0.939949
+MongoDB Compass__8890,MongoDB Compass,spillover,1,0.925081,0.992267,8.0,0.995189,0.888889,0.943089
+MongoDB Compass__8891,MongoDB Compass,spillover,1,0.925081,0.844545,5.0,0.967747,1.0,0.963171
+MongoDB Compass__9113,MongoDB Compass,spillover,1,0.925081,0.999239,15.0,0.999947,0.9375,0.952902
+MongoDB Compass__9114,MongoDB Compass,spillover,1,0.925081,0.997289,11.0,0.999299,0.846154,0.932905
+MongoDB Compass__9116,MongoDB Compass,spillover,1,0.925081,0.996848,11.0,0.999299,0.785714,0.915599
+MongoDB Compass__9117,MongoDB Compass,spillover,1,0.925081,0.987703,5.0,0.967747,1.0,0.963171
+MongoDB Database Tools__9180,MongoDB Database Tools,spillover,1,0.925081,0.693018,1.0,0.695779,1.0,0.963171
+MongoDB Database Tools__9298,MongoDB Database Tools,spillover,1,0.925081,0.926977,1.0,0.695779,1.0,0.963171
+MongoDB Database Tools__9343,MongoDB Database Tools,spillover,1,0.925081,0.942581,1.0,0.695779,1.0,0.963171
+WiredTiger__9003,WiredTiger,spillover,1,0.925081,0.99751,9.0,0.997466,0.75,0.903553
+WiredTiger__9004,WiredTiger,spillover,1,0.925081,0.999433,30.0,1.0,0.909091,0.947381
+WiredTiger__9059,WiredTiger,spillover,1,0.925081,0.999188,33.0,1.0,0.804878,0.921485
+WiredTiger__9227,WiredTiger,spillover,1,0.925081,0.999668,36.0,1.0,0.8,0.920023
+WiredTiger__9228,WiredTiger,spillover,1,0.925081,0.99897,17.0,0.999985,0.73913,0.899593
+WiredTiger__9229,WiredTiger,spillover,1,0.925081,0.998747,13.0,0.999806,1.0,0.963171
+WiredTiger__9348,WiredTiger,spillover,1,0.925081,0.999331,17.0,0.999985,0.894737,0.944364
+MongoDB Compass__9118,MongoDB Compass,spillover,1,0.926495,0.998265,14.0,0.999918,0.933333,0.953063
+MongoDB Compass__9459,MongoDB Compass,spillover,1,0.926495,0.999005,19.0,0.999997,0.76,0.908329
+MongoDB Compass__9460,MongoDB Compass,spillover,1,0.926495,0.991741,11.0,0.999407,0.578947,0.824042
+MongoDB Compass__9461,MongoDB Compass,spillover,1,0.926495,0.990766,10.0,0.998853,0.666667,0.87069
+MongoDB Compass__9462,MongoDB Compass,spillover,1,0.926495,0.998111,16.0,0.999978,0.941176,0.954494
+MongoDB Compass__9463,MongoDB Compass,spillover,1,0.926495,0.994185,13.0,0.999842,0.722222,0.894451
+MongoDB Database Tools__9516,MongoDB Database Tools,spillover,0,0.926495,0.946557,1.0,0.693926,1.0,0.963974
+MongoDB Database Tools__9644,MongoDB Database Tools,spillover,0,0.926495,0.764441,1.0,0.693926,0.5,0.771569
+MongoDB Database Tools__9709,MongoDB Database Tools,spillover,1,0.926495,0.938928,2.0,0.814529,1.0,0.963974
+MongoDB Database Tools__9754,MongoDB Database Tools,spillover,1,0.926495,0.908627,3.0,0.894814,1.0,0.963974
+WiredTiger__9349,WiredTiger,spillover,1,0.926495,0.996794,10.0,0.998853,0.666667,0.87069
+WiredTiger__9350,WiredTiger,spillover,1,0.926495,0.998629,15.0,0.999958,0.652174,0.863784
+WiredTiger__9351,WiredTiger,spillover,1,0.926495,0.993379,13.0,0.999842,1.0,0.963974
+WiredTiger__9352,WiredTiger,spillover,1,0.926495,0.999635,28.0,1.0,0.736842,0.900029
+WiredTiger__9353,WiredTiger,spillover,1,0.926495,0.998685,35.0,1.0,0.853659,0.935901
+WiredTiger__9787,WiredTiger,spillover,1,0.926495,0.999331,33.0,1.0,0.825,0.928406
+MongoDB Compass__9464,MongoDB Compass,spillover,1,0.928431,0.999011,11.0,0.99948,0.916667,0.950933
+MongoDB Compass__9465,MongoDB Compass,spillover,1,0.928431,0.963086,4.0,0.944992,0.666667,0.873465
+MongoDB Compass__10191,MongoDB Compass,spillover,1,0.928431,0.991789,12.0,0.999735,0.8,0.922907
+MongoDB Compass__10192,MongoDB Compass,spillover,1,0.928431,0.994421,11.0,0.99948,0.5,0.776216
+MongoDB Database Tools__10200,MongoDB Database Tools,spillover,1,0.928431,0.890102,2.0,0.816984,0.5,0.776216
+MongoDB PHP Driver__9554,MongoDB PHP Driver,spillover,1,0.928431,0.961373,4.0,0.944992,0.266667,0.569612
+WiredTiger__9879,WiredTiger,spillover,1,0.928431,0.98758,6.0,0.985099,0.857143,0.938108
+WiredTiger__9880,WiredTiger,spillover,1,0.928431,0.999795,11.0,0.99948,1.0,0.964714
+WiredTiger__10238,WiredTiger,spillover,1,0.928431,0.959376,5.0,0.971182,1.0,0.964714
+WiredTiger__10288,WiredTiger,spillover,1,0.928431,0.992513,8.0,0.996085,1.0,0.964714
+MongoDB Compass__10193,MongoDB Compass,spillover,1,0.930076,0.831341,3.0,0.894233,0.75,0.908074
+MongoDB Compass__10194,MongoDB Compass,spillover,1,0.930076,0.650164,2.0,0.815969,0.4,0.697372
+MongoDB Compass__10778,MongoDB Compass,spillover,1,0.930076,0.872781,6.0,0.983227,0.857143,0.939113
+MongoDB PHP Driver__10704,MongoDB PHP Driver,spillover,1,0.930076,0.658407,1.0,0.69927,1.0,0.965444
+WiredTiger__10328,WiredTiger,spillover,1,0.930076,0.972118,3.0,0.894233,1.0,0.965444
+MongoDB PHP Driver__10974,MongoDB PHP Driver,spillover,0,0.93133,0.006021,0.0,0.551254,0.0,0.312008
+MongoDB PHP Driver__10975,MongoDB PHP Driver,spillover,1,0.93133,0.962675,5.0,0.968065,1.0,0.965575
+MongoDB PHP Driver__10976,MongoDB PHP Driver,spillover,1,0.93133,0.992478,5.0,0.968065,0.714286,0.896177
+MongoDB PHP Driver__11192,MongoDB PHP Driver,spillover,1,0.93133,0.93925,3.0,0.893714,1.0,0.965575
+MongoDB PHP Driver__11193,MongoDB PHP Driver,spillover,0,0.93133,0.00576,0.0,0.551254,0.0,0.312008
+MongoDB PHP Driver__11195,MongoDB PHP Driver,spillover,1,0.933028,0.907983,1.0,0.699806,1.0,0.966404
+MongoDB PHP Driver__11196,MongoDB PHP Driver,spillover,1,0.933028,0.955454,1.0,0.699806,1.0,0.966404
+MongoDB PHP Driver__11711,MongoDB PHP Driver,spillover,1,0.933028,0.838171,3.0,0.894029,1.0,0.966404
+MongoDB PHP Driver__11788,MongoDB PHP Driver,spillover,0,0.933028,0.9531,2.0,0.816,1.0,0.966404
+MongoDB PHP Driver__11967,MongoDB PHP Driver,spillover,1,0.933028,0.994997,9.0,0.997506,1.0,0.966404
+MongoDB PHP Driver__12143,MongoDB PHP Driver,spillover,0,0.93363,0.039765,0.0,0.550148,0.0,0.30518
+MongoDB PHP Driver__12144,MongoDB PHP Driver,spillover,1,0.93363,0.604751,2.0,0.813932,1.0,0.966951
+MongoDB PHP Driver__12199,MongoDB PHP Driver,spillover,1,0.93363,0.975646,2.0,0.813932,1.0,0.966951
+MongoDB PHP Driver__12439,MongoDB PHP Driver,spillover,0,0.93363,0.028905,0.0,0.550148,0.0,0.30518
+MongoDB PHP Driver__12456,MongoDB PHP Driver,spillover,0,0.93363,0.822378,1.0,0.698153,1.0,0.966951
+MongoDB PHP Driver__12520,MongoDB PHP Driver,spillover,0,0.934764,0.029918,0.0,0.55893,0.0,0.307468
+MongoDB PHP Driver__12634,MongoDB PHP Driver,spillover,0,0.934764,0.76959,1.0,0.7016,1.0,0.967289
+MongoDB PHP Driver__12784,MongoDB PHP Driver,spillover,1,0.934764,0.67379,2.0,0.813518,1.0,0.967289
+MongoDB PHP Driver__12841,MongoDB PHP Driver,spillover,1,0.934764,0.829963,3.0,0.890039,0.5,0.783708
+MongoDB PHP Driver__12910,MongoDB PHP Driver,spillover,1,0.934764,0.89191,3.0,0.890039,1.0,0.967289
+MongoDB PHP Driver__12949,MongoDB PHP Driver,spillover,1,0.934764,0.706515,2.0,0.813518,0.285714,0.595721
+MongoDB PHP Driver__13006,MongoDB PHP Driver,spillover,0,0.933975,0.528802,1.0,0.697194,1.0,0.965778
+MongoDB PHP Driver__13113,MongoDB PHP Driver,spillover,0,0.933975,0.396622,1.0,0.697194,1.0,0.965778

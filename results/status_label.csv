@@ -1,0 +1,10 @@
+cohort,ours,n,in progress,not started,handed over,done,missing,unknown name
+redhat_clean,unresolved,16882,0.4296,0.3087,0.244,0.017,0.0007,0.0
+redhat_clean,rolled over,13213,0.4546,0.2915,0.2498,0.0035,0.0005,0.0
+redhat_clean,resolved,10390,0.0,0.0,0.003,0.9969,0.0001,0.0
+other_clean,unresolved,1633,0.2811,0.4329,0.278,0.008,0.0,0.0
+other_clean,rolled over,1280,0.2984,0.418,0.2836,0.0,0.0,0.0
+other_clean,resolved,1544,0.0032,0.0006,0.0,0.9961,0.0,0.0
+mongodb_clean,unresolved,3838,0.3536,0.4674,0.1777,0.0,0.0,0.0013
+mongodb_clean,rolled over,3406,0.3717,0.4477,0.1797,0.0,0.0,0.0009
+mongodb_clean,resolved,3942,0.0,0.0,0.0003,0.8453,0.0,0.1545
