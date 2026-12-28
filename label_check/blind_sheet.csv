@@ -1,0 +1,151 @@
+no,key,link,sprint,start_date,end_date
+1,PMM-5965,https://perconadev.atlassian.net/browse/PMM-5965,Platform Sprint 18,2020-06-03,2020-06-17
+2,CNV-37999,https://redhat.atlassian.net/browse/CNV-37999,CNV Virtualization Sprint 251,2024-03-19,2024-04-05
+3,CNV-66092,https://redhat.atlassian.net/browse/CNV-66092,CNV Storage 276,2025-08-25,2025-09-12
+4,OSPRH-21027,https://redhat.atlassian.net/browse/OSPRH-21027,Sprint 8,2025-10-21,2025-11-04
+5,SONAR-28026,https://sonarsource.atlassian.net/browse/SONAR-28026,Integration-2026Q2-6,2026-06-08,2026-06-21
+6,SRVKP-2621,https://redhat.atlassian.net/browse/SRVKP-2621,Pipelines Sprint 230,2023-01-03,2023-01-24
+7,RHCLOUD-50160,https://redhat.atlassian.net/browse/RHCLOUD-50160,HCC framework Sprint 69,2026-09-23,2026-10-06
+8,FDP-1692,https://redhat.atlassian.net/browse/FDP-1692,OVS/DPDK - Sprint 10 - East,2025-09-30,2025-10-20
+9,GITOPS-1090,https://redhat.atlassian.net/browse/GITOPS-1090,GITOPS Sprint 204,2021-07-09,2021-07-28
+10,RHDEVDOCS-3134,https://redhat.atlassian.net/browse/RHDEVDOCS-3134,devex docs #208 Sep 30-Oct 21,2021-09-30,2021-10-21
+11,ACM-37743,https://redhat.atlassian.net/browse/ACM-37743,Workloads - 5.0 - 3,2026-08-06,2026-08-27
+12,CLE-4131,https://redhat.atlassian.net/browse/CLE-4131,PNP 2026 Sprint 03,2026-03-13,2026-03-23
+13,SAT-41373,https://redhat.atlassian.net/browse/SAT-41373,Satellite Endeavour Sprint 15,2026-02-04,2026-02-18
+14,VVP-300,https://lf-onap.atlassian.net/browse/VVP-300,VVP- Frankfurt 5,2019-12-18,2020-01-01
+15,RHDEVDOCS-225,https://redhat.atlassian.net/browse/RHDEVDOCS-225,"RHDEVDOCS Sprint 130, > Apr 26",2017-04-05,2017-04-26
+16,JBIDE-27318,https://redhat.atlassian.net/browse/JBIDE-27318,devex #186 July 2020,2020-06-24,2020-07-14
+17,SONAR-23208,https://sonarsource.atlassian.net/browse/SONAR-23208,WP - sonar-web to new monorepo,2024-11-13,2024-12-05
+18,POLICY-556,https://lf-onap.atlassian.net/browse/POLICY-556,Policy Beijing 2 - 01-24,2018-01-23,2018-02-06
+19,HMS-4725,https://redhat.atlassian.net/browse/HMS-4725,IdM Insights Sprint 47,2024-09-16,2024-09-29
+20,ACM-32879,https://redhat.atlassian.net/browse/ACM-32879,ACM Console 5.0 - 8,2026-08-06,2026-08-27
+21,CNV-38735,https://redhat.atlassian.net/browse/CNV-38735,CNV I/U Operators Sprint 250,2024-02-26,2024-03-18
+22,VVP-522,https://lf-onap.atlassian.net/browse/VVP-522,VVP- Honolulu 6,2021-03-08,2021-03-22
+23,OSPRH-39269,https://redhat.atlassian.net/browse/OSPRH-39269,Team OS Migrate Sprint 32,2026-10-19,2026-11-02
+24,SONAR-23746,https://sonarsource.atlassian.net/browse/SONAR-23746,SQRoi Iteration Dec#2,2024-12-17,2024-12-30
+25,VNFRQTS-59,https://lf-onap.atlassian.net/browse/VNFRQTS-59,VNFRQTS Sprint 2,2017-08-15,2017-08-29
+26,SONAR-25257,https://sonarsource.atlassian.net/browse/SONAR-25257,Identity-26Q2-6,2026-06-08,2026-06-22
+27,OSPRH-29759,https://redhat.atlassian.net/browse/OSPRH-29759,Manila Sprint 23,2026-05-05,2026-05-19
+28,CNV-67102,https://redhat.atlassian.net/browse/CNV-67102,CNV Storage 277,2025-09-15,2025-10-04
+29,PMM-7319,https://perconadev.atlassian.net/browse/PMM-7319,07 - Core,2021-04-07,2021-04-20
+30,POLICY-3816,https://lf-onap.atlassian.net/browse/POLICY-3816,Policy 08/02/22-01/03/22,2022-02-08,2022-03-01
+31,VVP-51,https://lf-onap.atlassian.net/browse/VVP-51,VVP Sprint 2,2018-04-10,2018-04-24
+32,CNV-89739,https://redhat.atlassian.net/browse/CNV-89739,MIG-NET-Frontend Sprint 4,2026-06-29,2026-07-16
+33,CNV-84891,https://redhat.atlassian.net/browse/CNV-84891,CNV I/U Operators Sprint 291,2026-07-06,2026-07-26
+34,SONAR-31680,https://sonarsource.atlassian.net/browse/SONAR-31680,RemediationExperience-26Q3-5,2026-08-31,2026-09-14
+35,HMS-3158,https://redhat.atlassian.net/browse/HMS-3158,HMSIDM Sprint 28,2023-11-29,2023-12-09
+36,OSPRH-11452,https://redhat.atlassian.net/browse/OSPRH-11452,VANS-010,2025-02-03,2025-02-18
+37,CNV-27446,https://redhat.atlassian.net/browse/CNV-27446,CNV I/U Operators Sprint 235,2023-04-17,2023-05-08
+38,JBIDE-26695,https://redhat.atlassian.net/browse/JBIDE-26695,devex #169 July 2019 (QE),2019-07-03,2019-07-23
+39,RHDEVDOCS-2102,https://redhat.atlassian.net/browse/RHDEVDOCS-2102,devex docs #189 Aug 28-Sep 18,2020-08-28,2020-09-18
+40,VNFRQTS-405,https://lf-onap.atlassian.net/browse/VNFRQTS-405,VNFRQTS Sprint 10,2018-10-16,2018-10-30
+41,PMM-13887,https://perconadev.atlassian.net/browse/PMM-13887,04 PMM June,2025-06-02,2025-07-06
+42,FDP-684,https://redhat.atlassian.net/browse/FDP-684,OVN FDP 25.D,2025-04-22,2025-06-13
+43,POLICY-371,https://lf-onap.atlassian.net/browse/POLICY-371,Policy Sprint RC2- 10/26-11/8,2017-10-26,2017-11-08
+44,SONAR-19529,https://sonarsource.atlassian.net/browse/SONAR-19529,Integration-2025Q4-5,2025-11-25,2025-12-05
+45,CNV-80870,https://redhat.atlassian.net/browse/CNV-80870,CNV Infra 285,2026-03-02,2026-03-20
+46,RHODS-1009,https://redhat.atlassian.net/browse/RHODS-1009,IDH Sprint 7,2021-08-11,2021-08-25
+47,OSPRH-26396,https://redhat.atlassian.net/browse/OSPRH-26396,DFG Security: Sprint 22,2026-02-24,2026-03-10
+48,GITOPS-7011,https://redhat.atlassian.net/browse/GITOPS-7011,GitOps Crimson Sprint 19,2025-07-28,2025-08-13
+49,POLICY-1195,https://lf-onap.atlassian.net/browse/POLICY-1195,Policy Dublin 1 12/3-12/21,2018-12-03,2018-12-21
+50,JBIDE-29049,https://redhat.atlassian.net/browse/JBIDE-29049,Sprint #245,2023-09-06,2023-09-26
+51,FDP-1674,https://redhat.atlassian.net/browse/FDP-1674,OVS/DPDK - Sprint 18 - East,2026-03-31,2026-04-21
+52,RHCLOUD-24320,https://redhat.atlassian.net/browse/RHCLOUD-24320,Plat-Ex Sprint 65: Tech Debt,2023-06-05,2023-06-19
+53,VNFRQTS-228,https://lf-onap.atlassian.net/browse/VNFRQTS-228,VNFRQTS Sprint 17,2019-03-13,2019-03-27
+54,SRVKP-6441,https://redhat.atlassian.net/browse/SRVKP-6441,Pipelines Sprint Crookshank 26,2025-04-01,2025-04-15
+55,PSMDB-2028,https://perconadev.atlassian.net/browse/PSMDB-2028,MongoDB Server 44,2026-07-16,2026-07-30
+56,CNV-92674,https://redhat.atlassian.net/browse/CNV-92674,CNV I/U Operators Sprint 296,2026-10-20,2026-11-08
+57,OSPRH-27485,https://redhat.atlassian.net/browse/OSPRH-27485,Sprint 11 Quasar,2026-06-02,2026-06-16
+58,SRVKP-10666,https://redhat.atlassian.net/browse/SRVKP-10666,Pipelines Sprint Pioneers 48,2026-02-03,2026-02-17
+59,GITOPS-7356,https://redhat.atlassian.net/browse/GITOPS-7356,GitOps Crimson Sprint 19,2025-07-28,2025-08-13
+60,SAT-42185,https://redhat.atlassian.net/browse/SAT-42185,Satellite Endeavour Sprint 19,2026-04-01,2026-04-22
+61,OSPRH-13802,https://redhat.atlassian.net/browse/OSPRH-13802,NFV 005,2025-02-25,2025-03-17
+62,FDP-944,https://redhat.atlassian.net/browse/FDP-944,OVS/DPDK - FDP-25.D,2025-04-22,2025-05-28
+63,SONAR-30797,https://sonarsource.atlassian.net/browse/SONAR-30797,Organization&Reporting-26Q3-3,2026-08-03,2026-08-16
+64,CLE-3100,https://redhat.atlassian.net/browse/CLE-3100,Epel 2026 Sprint 01,2026-01-13,2026-01-26
+65,SAT-27959,https://redhat.atlassian.net/browse/SAT-27959,Sprint 143,2024-12-03,2025-01-13
+66,FDP-694,https://redhat.atlassian.net/browse/FDP-694,FDP 24.H,2024-09-24,2024-10-30
+67,PMM-13687,https://perconadev.atlassian.net/browse/PMM-13687,01 PMM March,2025-03-03,2025-03-31
+68,GITOPS-2458,https://redhat.atlassian.net/browse/GITOPS-2458,GITOPS Sprint 230,2023-01-05,2023-01-26
+69,CONSOLE-3246,https://redhat.atlassian.net/browse/CONSOLE-3246,HAC Infra - Sprint 225,2022-09-19,2022-10-07
+70,PMM-5295,https://perconadev.atlassian.net/browse/PMM-5295,Platform Sprint 8,2020-01-15,2020-01-29
+71,HOLMES-299,https://lf-onap.atlassian.net/browse/HOLMES-299,Holmes Sprint 45,2020-10-10,2020-10-24
+72,SRVKP-1478,https://redhat.atlassian.net/browse/SRVKP-1478,Pipelines Sprint 207,2021-09-07,2021-09-28
+73,POLICY-2969,https://lf-onap.atlassian.net/browse/POLICY-2969,Policy 3/16-3/30,2021-03-16,2021-03-30
+74,CNV-76373,https://redhat.atlassian.net/browse/CNV-76373,CNV Storage Sprint 285,2026-03-03,2026-03-20
+75,CNV-23726,https://redhat.atlassian.net/browse/CNV-23726,cnv-netperf-19 230101,2023-01-02,2023-01-19
+76,SONAR-30606,https://sonarsource.atlassian.net/browse/SONAR-30606,Identity-26Q3-5,2026-08-31,2026-09-14
+77,OSPRH-12659,https://redhat.atlassian.net/browse/OSPRH-12659,RHOS Upgrades 2024 Sprint 3,2024-03-26,2024-04-07
+78,CNV-62947,https://redhat.atlassian.net/browse/CNV-62947,CNV Storage Sprint 285,2026-03-03,2026-03-20
+79,CNV-95233,https://redhat.atlassian.net/browse/CNV-95233,CNV Network Core 72,2026-09-03,2026-09-24
+80,CNV-83094,https://redhat.atlassian.net/browse/CNV-83094,CNV Storage Sprint 287,2026-04-13,2026-05-01
+81,POLICY-523,https://lf-onap.atlassian.net/browse/POLICY-523,Policy Beijing 2 - 01-24,2018-01-23,2018-02-06
+82,PMM-11487,https://perconadev.atlassian.net/browse/PMM-11487,13 PMM March,2026-03-02,2026-03-29
+83,JBIDE-26971,https://redhat.atlassian.net/browse/JBIDE-26971,devex #179 Jan/Feb 2020,2020-01-29,2020-02-18
+84,SAT-17773,https://redhat.atlassian.net/browse/SAT-17773,Sprint 125,2023-11-07,2023-12-05
+85,RHCLOUD-48467,https://redhat.atlassian.net/browse/RHCLOUD-48467,HCC framework Sprint 62,2026-06-17,2026-07-01
+86,ACM-13701,https://redhat.atlassian.net/browse/ACM-13701,GRC Sprint 2025-08,2025-04-16,2025-04-30
+87,HOLMES-579,https://lf-onap.atlassian.net/browse/HOLMES-579,Holmes Sprint 76,2022-10-08,2022-10-22
+88,CNV-74089,https://redhat.atlassian.net/browse/CNV-74089,CNV Storage Sprint 290,2026-06-15,2026-07-03
+89,PMM-14324,https://perconadev.atlassian.net/browse/PMM-14324,11 PMM January,2026-01-05,2026-02-02
+90,PMM-14933,https://perconadev.atlassian.net/browse/PMM-14933,15 PMM May,2026-05-04,2026-05-31
+91,CNV-31241,https://redhat.atlassian.net/browse/CNV-31241,CNV I/U Operators Sprint 242,2023-09-11,2023-10-02
+92,GITOPS-2798,https://redhat.atlassian.net/browse/GITOPS-2798,GITOPS Sprint 236,2023-04-20,2023-05-04
+93,RHODS-5642,https://redhat.atlassian.net/browse/RHODS-5642,RHOSi 1.20,2022-11-03,2022-11-22
+94,RHDEVDOCS-1547,https://redhat.atlassian.net/browse/RHDEVDOCS-1547,devex docs #178 Jan 8-Jan 28,2020-01-08,2020-01-28
+95,HOLMES-27,https://lf-onap.atlassian.net/browse/HOLMES-27,Holmes Sprint 5,2017-09-04,2017-09-18
+96,PMM-7259,https://perconadev.atlassian.net/browse/PMM-7259,02 - Server Features,2021-01-27,2021-02-09
+97,RHDEVDOCS-5528,https://redhat.atlassian.net/browse/RHDEVDOCS-5528,devex docs #248 Oct 26-Nov 16,2023-10-26,2023-11-16
+98,SAT-27474,https://redhat.atlassian.net/browse/SAT-27474,Satellite Endeavour Sprint 2,2025-07-29,2025-08-12
+99,POLICY-128,https://lf-onap.atlassian.net/browse/POLICY-128,Policy Sprint 2 - 7/31-8/4,2017-07-31,2017-08-04
+100,RHCLOUD-24884,https://redhat.atlassian.net/browse/RHCLOUD-24884,Plat-Ex Sprint 62,2023-04-25,2023-05-09
+101,SONAR-23206,https://sonarsource.atlassian.net/browse/SONAR-23206,WP - Prepare SQ for migration,2024-10-14,2024-10-17
+102,POLICY-261,https://lf-onap.atlassian.net/browse/POLICY-261,Policy Sprint 6 - 9/21-9/28,2017-09-21,2017-09-28
+103,OSPRH-32784,https://redhat.atlassian.net/browse/OSPRH-32784,Glance Sprint 20,2026-08-11,2026-08-25
+104,SAT-44168,https://redhat.atlassian.net/browse/SAT-44168,Satellite Rocket Sprint 20,2026-04-15,2026-04-29
+105,CNV-80091,https://redhat.atlassian.net/browse/CNV-80091,CNV I/U Operators Sprint 287,2026-04-13,2026-05-04
+106,POLICY-3562,https://lf-onap.atlassian.net/browse/POLICY-3562,Policy 18/11-01/12,2021-11-17,2021-12-01
+107,SAT-49298,https://redhat.atlassian.net/browse/SAT-49298,Satellite Endeavour Sprint 26,2026-08-26,2026-09-16
+108,SAT-24064,https://redhat.atlassian.net/browse/SAT-24064,Sprint 137,2024-07-30,2024-08-20
+109,ACM-8613,https://redhat.atlassian.net/browse/ACM-8613,GRC Sprint 2024-03,2024-02-07,2024-02-21
+110,SONAR-25531,https://sonarsource.atlassian.net/browse/SONAR-25531,FEE-25Q3-2,2025-07-22,2025-08-05
+111,POLICY-4684,https://lf-onap.atlassian.net/browse/POLICY-4684,Policy 2023-06-29->2023-07-12,2023-06-28,2023-07-12
+112,RHCLOUD-36403,https://redhat.atlassian.net/browse/RHCLOUD-36403,Plat-Ex UI Sprint 36,2025-04-10,2025-04-23
+113,OSPRH-9795,https://redhat.atlassian.net/browse/OSPRH-9795,VANS-014,2025-04-24,2025-05-20
+114,RHCLOUD-24150,https://redhat.atlassian.net/browse/RHCLOUD-24150,Access & Management Sprint 115,2025-08-27,2025-09-10
+115,POLICY-668,https://lf-onap.atlassian.net/browse/POLICY-668,Policy Beijing 4 - 3-14,2018-03-14,2018-03-27
+116,RHODS-1499,https://redhat.atlassian.net/browse/RHODS-1499,MODH Sprint 29,2021-08-25,2021-09-08
+117,RHCLOUD-25963,https://redhat.atlassian.net/browse/RHCLOUD-25963,Plat-Ex UI Sprint 5,2023-10-24,2023-11-06
+118,CNV-78988,https://redhat.atlassian.net/browse/CNV-78988,CNV Virt-Cluster Sprint 285,2026-03-02,2026-03-20
+119,RHODS-11869,https://redhat.atlassian.net/browse/RHODS-11869,RHOSi 1.34,2023-10-11,2023-10-31
+120,PMM-14731,https://perconadev.atlassian.net/browse/PMM-14731,17 PMM July,2026-07-06,2026-08-02
+121,CNV-79946,https://redhat.atlassian.net/browse/CNV-79946,CNV Storage Sprint 290,2026-06-15,2026-07-03
+122,SRVKP-3511,https://redhat.atlassian.net/browse/SRVKP-3511,Pipelines Sprint 247,2023-09-20,2023-10-04
+123,OSPRH-34670,https://redhat.atlassian.net/browse/OSPRH-34670,Cinder Sprint 31,2026-08-12,2026-08-26
+124,PMM-13727,https://perconadev.atlassian.net/browse/PMM-13727,04 PMM June,2025-06-02,2025-07-06
+125,PMM-14338,https://perconadev.atlassian.net/browse/PMM-14338,17 PMM July,2026-07-06,2026-08-02
+126,RHDEVDOCS-1759,https://redhat.atlassian.net/browse/RHDEVDOCS-1759,devex docs #186 Jun 25-Jul 16,2020-06-25,2020-07-17
+127,SONAR-26350,https://sonarsource.atlassian.net/browse/SONAR-26350,SDLC-25Q4-5,2025-11-24,2025-12-04
+128,RHCLOUD-19141,https://redhat.atlassian.net/browse/RHCLOUD-19141,Platform Pipeline Sprint 40,2022-05-09,2022-05-22
+129,SAT-46047,https://redhat.atlassian.net/browse/SAT-46047,Proton Sprint 17,2026-07-16,2026-08-06
+130,CLE-7654,https://redhat.atlassian.net/browse/CLE-7654,Nexus 2026 Sprint 15,2026-09-08,2026-10-05
+131,RHODS-3922,https://redhat.atlassian.net/browse/RHODS-3922,RHOSi 1.12,2022-05-18,2022-06-07
+132,OSPRH-14456,https://redhat.atlassian.net/browse/OSPRH-14456,RHOS Upgrades 2025 Sprint 5,2025-05-27,2025-06-09
+133,SRVKP-7318,https://redhat.atlassian.net/browse/SRVKP-7318,Pipelines Sprint Pioneers 25,2025-03-18,2025-04-01
+134,SRVKP-1632,https://redhat.atlassian.net/browse/SRVKP-1632,Pipelines Sprint 208,2021-09-28,2021-10-19
+135,SRVKP-3852,https://redhat.atlassian.net/browse/SRVKP-3852,Pipelines Sprint 257,2024-02-06,2024-02-20
+136,TRACING-4347,https://redhat.atlassian.net/browse/TRACING-4347,Tracing Sprint # 259,2024-09-02,2024-09-23
+137,POLICY-4783,https://lf-onap.atlassian.net/browse/POLICY-4783,Policy 2023-08-02->2023-08-17,2023-08-02,2023-08-17
+138,PMM-12291,https://perconadev.atlassian.net/browse/PMM-12291,15 PMM May,2026-05-04,2026-05-31
+139,ACM-27469,https://redhat.atlassian.net/browse/ACM-27469,ACM Console Train 35 - 2,2025-12-18,2026-01-15
+140,POLICY-3989,https://lf-onap.atlassian.net/browse/POLICY-3989,Policy 2022-06-30->2022-07-13,2022-06-29,2022-07-13
+141,TRACING-3358,https://redhat.atlassian.net/browse/TRACING-3358,Tracing Sprint # 239,2023-07-10,2023-07-28
+142,POLICY-3585,https://lf-onap.atlassian.net/browse/POLICY-3585,Policy 08/06/22-22/06/22,2022-06-08,2022-06-22
+143,ACM-27344,https://redhat.atlassian.net/browse/ACM-27344,ACM Console Train 35 - 2,2025-12-18,2026-01-15
+144,OSPRH-14326,https://redhat.atlassian.net/browse/OSPRH-14326,EDPM Sprint 38,2026-10-19,2026-11-02
+145,HMS-6111,https://redhat.atlassian.net/browse/HMS-6111,Image Builder 1,2025-04-25,2025-05-09
+146,PMM-6799,https://perconadev.atlassian.net/browse/PMM-6799,18 - Pave the Road to AI,2020-11-18,2020-12-01
+147,SAT-24996,https://redhat.atlassian.net/browse/SAT-24996,Sat_docs_5_2025,2025-04-14,2025-05-05
+148,PMM-14207,https://perconadev.atlassian.net/browse/PMM-14207,20 PMM October,2026-10-05,2026-11-02
+149,RHODS-7810,https://redhat.atlassian.net/browse/RHODS-7810,RHOSi 1.26,2023-04-26,2023-05-16
+150,SAT-17317,https://redhat.atlassian.net/browse/SAT-17317,Sprint 117,2023-05-23,2023-06-13

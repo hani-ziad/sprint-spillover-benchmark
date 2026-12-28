@@ -27,3 +27,7 @@ paper/main_preview.pdf
 # Third cohort (ONAP, SonarSource, Percona public Jira pulls, not redistributed); rebuild with data_export/third/
 data/raw/other_pull/
 data/raw/other/
+
+# Answer key of the hand check: published only after both raters have finished
+label_check/KEY_do_not_open_before_rating.csv
+label_check/draw_*.csv
