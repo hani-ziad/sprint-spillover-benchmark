@@ -39,3 +39,26 @@ Same code, same settings, same time-valid protocol, run separately per source. R
 (a) count rule against Strict+4 for yes-or-no spillover and rollover (planning, 25%, 50%);
 (b) in-sprint model against open count and open share for serious spillover and serious rollover (25%, 50%);
 (c) Strict+4 against Strict and Scope at planning time.
+
+## Amendment 1 (28 Dec 2026, after the sprint screen, before any change log was pulled or any label computed)
+
+The sprint screen (Sprint field of each sprint issue, no change log, no outcome) gave these counts of closed sprints
+of at most 60 days per candidate project (sprints shared with another project in brackets):
+
+- SonarSource: SONAR 564 (21), ECHOES 85 (39), SLVS 26, SLCORE 20, SCAN4NET 20, SLI 15, MCP 13, SLVSCODE 13, SLE 7, SLLS 0.
+- ONAP: POLICY 103 (0), HOLMES 85 (0), VVP 61 (2), VNFRQTS 56 (1), DCAEGEN2 47, AAI 33, AAF 31, DMAAP 30, OOM 28,
+  SDC 24, APPC 23, CCSDK 20, CLAMP 20, SDNC 16, VFC 15, SO 13.
+
+Under the rule, with the allowed lowering to 50 sprints, SonarSource gives one project (SONAR; ECHOES fails step 3)
+and ONAP gives four. Neither source can carry a cohort of its own: a model per source and a bootstrap over one or
+four projects would mean nothing. We therefore change the design, not the thresholds:
+
+- ONE pooled "other organisations" cohort: every project from SonarSource, ONAP and Percona that passes steps 1 to 3
+  with at least 50 closed sprints, plus steps 5 and 6. Percona is added back because the pooled design no longer
+  needs many projects per source; its projects are screened with the same script before the pull. Liferay stays out
+  (two projects shared by many teams, and a pull the size of Red Hat's).
+- Models are fitted on this pooled cohort under the same time-valid protocol and settings.
+- Because the cohort has few projects, project-bootstrap intervals are not meaningful. We report, per project and
+  pooled, the AUC of the model and of each rule, and count in how many projects the model leads. Pooled intervals
+  from the project bootstrap are reported for completeness and marked as unreliable.
+- The cohort is reported whatever it shows, including if it contradicts the two main findings.
