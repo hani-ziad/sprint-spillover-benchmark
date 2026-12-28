@@ -31,3 +31,6 @@ data/raw/other/
 # Answer key of the hand check: published only after both raters have finished
 label_check/KEY_do_not_open_before_rating.csv
 label_check/draw_*.csv
+
+# MongoDB confirmation cohort (public Jira pull, not redistributed)
+data/raw/mongodb/
