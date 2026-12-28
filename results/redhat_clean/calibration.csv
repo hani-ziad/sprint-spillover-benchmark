@@ -1,0 +1,3 @@
+outcome,n,rate,mean_pred,brier,brier_base,skill,slope,intercept
+serious_spillover,1530,0.8601,0.8883,0.1002,0.1213,0.1739,0.7355,0.1052
+serious_rollover,1530,0.7072,0.7856,0.1759,0.2148,0.181,0.7632,-0.2692

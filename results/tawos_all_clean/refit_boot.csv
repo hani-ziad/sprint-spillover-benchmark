@@ -1,0 +1,9 @@
+outcome,comparison,delta,lo,hi,median,draws
+serious_spillover,pooled open count,0.1535,0.0709,0.2345,0.1516,200
+serious_spillover,within open count,0.0766,-0.0151,0.192,0.0793,200
+serious_spillover,pooled open share,0.151,0.069,0.2403,0.1485,200
+serious_spillover,within open share,0.0618,-0.0105,0.1716,0.075,200
+serious_rollover,pooled open count,0.0782,0.0209,0.1307,0.077,200
+serious_rollover,within open count,0.0409,-0.0332,0.115,0.0383,200
+serious_rollover,pooled open share,0.1661,0.0849,0.2367,0.1588,200
+serious_rollover,within open share,0.1358,0.0226,0.2137,0.1215,200

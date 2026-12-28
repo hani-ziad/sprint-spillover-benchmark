@@ -1,0 +1,44 @@
+# Leakage audit, full table
+
+T: TAWOS. R: Red Hat. Gains are AUC differences with 95% project intervals.
+
+| Mechanism | How often | Effect |
+|---|---|---|
+| Empty sprints kept as negatives | 35% of T sprints and 8% of R sprints commit nothing | Pooled spillover AUC of Strict+4 rises by 0.117 on T with no added skill |
+| Issues closed without a resolution date | 56% to 69% of sprint issues in three T projects, at most 6% elsewhere | With the three projects, 30% of non-empty T sprints seem to resolve none of their committed issues; without them, 25% |
+| History from a sprint whose outcome is not yet known | 57% of T sprints start before the previous sprint's outcome is known | Avoided by construction; the strict set admits only finished sprints |
+| Resolution read from the export, not replayed | 3.1% of T issue-sprint pairs misjudged at the planned end; committed count differs in 4.5% (T) and 4.7% (R) of sprints | The serious-spillover gain of the four features on T loses its clear interval: +0.028 [-0.010, 0.071] against +0.041 [0.020, 0.078] with the replay |
+| Training on later sprints of other projects (the usual per-project split, not our protocol) | 87% (T) and 66% (R) of test sprints would be affected | Little: Strict+4 AUC moves by at most 0.007 when such sprints are removed |
+| Fallback to exported values | In 45% (T) and 38% (R) of test sprints no committed issue needs a fallback | Pooled values. Scored on those sprints, the serious-spillover gain of the four features holds on R (+0.067 [0.044, 0.164]) and is unclear on T (+0.031 [-0.005, 0.065]). Refitted on such sprints alone, it is clear in both: +0.040 [0.009, 0.073] (T) and +0.054 [0.030, 0.119] (R) |
+
+# The twelve planned comparisons per source
+
+Pooled ROC-AUC difference, 95% project interval, Holm-adjusted p over the twelve of each source, and the within-project difference (unadjusted).
+ctx+worki: planning context plus burndown-shape indicators. choet: iteration counts of earlier work.
+
+| Source | Stage | Outcome | At | Comparison | Difference | Holm p | Within projects |
+|---|---|---|---|---|---|---|---|
+| TAWOS | planning | spillover | start | strict+new - strict | +0.019 [0.006, 0.034] | 0.027 | +0.027 [0.013, 0.044] |
+| TAWOS | planning | serious_spillover | start | strict+new - strict | +0.041 [0.020, 0.078] | 0.001 | +0.052 [0.034, 0.086] |
+| TAWOS | insprint | spillover | 25% | ours - ctx+worki | +0.039 [0.016, 0.060] | 0.010 | +0.049 [0.016, 0.096] |
+| TAWOS | insprint | spillover | 50% | ours - ctx+worki | +0.057 [0.029, 0.088] | 0.001 | +0.068 [0.028, 0.121] |
+| TAWOS | insprint | serious_spillover | 25% | ours - ctx+worki | +0.037 [0.012, 0.071] | 0.027 | +0.060 [0.028, 0.104] |
+| TAWOS | insprint | serious_spillover | 50% | ours - ctx+worki | +0.063 [0.043, 0.088] | 0.001 | +0.085 [0.049, 0.134] |
+| TAWOS | insprint | spillover | 25% | ours - choet | +0.054 [0.015, 0.102] | 0.027 | +0.044 [-0.005, 0.113] |
+| TAWOS | insprint | spillover | 50% | ours - choet | +0.032 [0.003, 0.070] | 0.055 | +0.029 [-0.011, 0.087] |
+| TAWOS | insprint | serious_spillover | 25% | ours - choet | +0.065 [0.021, 0.130] | 0.027 | +0.038 [-0.011, 0.123] |
+| TAWOS | insprint | serious_spillover | 50% | ours - choet | +0.056 [0.012, 0.126] | 0.027 | +0.052 [-0.006, 0.145] |
+| TAWOS | planning | spillover | start | strict+new - scope | +0.024 [-0.011, 0.065] | 0.166 | +0.010 [-0.022, 0.061] |
+| TAWOS | planning | serious_spillover | start | strict+new - scope | +0.127 [0.059, 0.184] | 0.004 | +0.056 [-0.018, 0.130] |
+| Red Hat | planning | spillover | start | strict+new - strict | +0.013 [-0.003, 0.023] | 0.877 | +0.022 [-0.010, 0.031] |
+| Red Hat | planning | serious_spillover | start | strict+new - strict | +0.083 [0.057, 0.143] | 0.001 | +0.085 [0.034, 0.125] |
+| Red Hat | insprint | spillover | 25% | ours - ctx+worki | +0.001 [-0.005, 0.012] | 1.000 | -0.005 [-0.009, 0.021] |
+| Red Hat | insprint | spillover | 50% | ours - ctx+worki | -0.001 [-0.007, 0.010] | 1.000 | -0.002 [-0.008, 0.019] |
+| Red Hat | insprint | serious_spillover | 25% | ours - ctx+worki | +0.006 [-0.005, 0.018] | 1.000 | -0.003 [-0.013, 0.021] |
+| Red Hat | insprint | serious_spillover | 50% | ours - ctx+worki | +0.010 [-0.001, 0.023] | 0.531 | +0.002 [-0.007, 0.031] |
+| Red Hat | insprint | spillover | 25% | ours - choet | +0.010 [-0.017, 0.029] | 1.000 | +0.005 [-0.027, 0.010] |
+| Red Hat | insprint | spillover | 50% | ours - choet | +0.015 [-0.006, 0.034] | 0.877 | +0.010 [-0.020, 0.061] |
+| Red Hat | insprint | serious_spillover | 25% | ours - choet | +0.086 [0.063, 0.115] | 0.001 | +0.087 [0.042, 0.107] |
+| Red Hat | insprint | serious_spillover | 50% | ours - choet | +0.064 [0.037, 0.091] | 0.001 | +0.075 [0.052, 0.090] |
+| Red Hat | planning | spillover | start | strict+new - scope | +0.021 [0.003, 0.037] | 0.241 | +0.017 [-0.019, 0.036] |
+| Red Hat | planning | serious_spillover | start | strict+new - scope | +0.085 [0.054, 0.130] | 0.001 | +0.087 [0.025, 0.117] |
