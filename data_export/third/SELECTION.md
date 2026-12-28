@@ -179,3 +179,8 @@ Number gaps: OLMIS .04, DHIS2 .10, ANDROAPP .09, ANDROSDK .05, DAOS .09, HBX .00
 ODUHIGH .01, QDS .17, QTBUG .09, QTIFW .13. Couchbase CBG .90 and CBL .92 fail step 5.
 Result: 17 projects of 10 organisations: OLMIS; DHIS2, ANDROSDK, ANDROAPP; DAOS; HSEARCH, HBX; DATASTD; MEN, CFE; NMS; ODUHIGH, NONRTRIC;
 QTBUG, QDS, QTIFW; ERM. Note: Hibernate is sponsored by Red Hat, whose projects are in the training data; the result is also given without it.
+
+## Addendum 6 (29 Dec 2026, exploratory, after review; fixed before running)
+
+Other lines (`jr/other_lines.py`). The leads at 25% of the sprint with "serious" set at 20% and at 50% instead of 30%, main label: TAWOS and
+Red Hat with their own models, the ten organisations with the transferred model. Same features, settings and test sprints. Reported whatever it shows.
