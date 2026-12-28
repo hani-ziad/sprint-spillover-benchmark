@@ -1,13 +1,13 @@
-outcome,score,n,auc,within_auc,projects,gb_minus_rule,lo,hi,p
-spillover,GB scope,728,0.8233,0.8163,21,,,,
-spillover,GB strict,728,0.829,0.7997,21,,,,
-spillover,GB strict+new,728,0.8477,0.8265,21,,,,
-spillover,rule carried_in_share,728,0.601,0.6188,21,0.2467,0.1134,0.3311,0.0015
-spillover,rule median_issue_age_days,728,0.5914,0.6361,21,0.2563,0.1128,0.3575,0.0021
-spillover,rule committed_issue_count,728,0.8138,0.8361,21,0.0339,-0.0111,0.0823,0.1459
-serious_spillover,GB scope,728,0.6291,0.5781,22,,,,
-serious_spillover,GB strict,728,0.7159,0.5813,22,,,,
-serious_spillover,GB strict+new,728,0.7565,0.6337,22,,,,
-serious_spillover,rule carried_in_share,728,0.5827,0.6027,22,0.1738,0.0786,0.2472,0.0009
-serious_spillover,rule median_issue_age_days,728,0.6234,0.6339,22,0.133,0.0427,0.1897,0.0095
-serious_spillover,rule committed_issue_count,728,0.6223,0.6214,22,0.1342,0.0391,0.2152,0.0041
+outcome,score,n,auc,within_auc,projects,gb_minus_rule,lo,hi,p,w_gb_minus_rule,w_lo,w_hi
+spillover,GB scope,728,0.8233,0.8163,21,,,,,,,
+spillover,GB strict,728,0.829,0.7997,21,,,,,,,
+spillover,GB strict+new,728,0.8477,0.8265,21,,,,,,,
+spillover,rule carried_in_share,728,0.601,0.6188,21,0.2467,0.1134,0.3311,0.0015,0.2077,0.0338,0.347
+spillover,rule median_issue_age_days,728,0.5914,0.6361,21,0.2563,0.1128,0.3575,0.0021,0.1905,0.0192,0.3498
+spillover,rule committed_issue_count,728,0.8138,0.8361,21,0.0339,-0.0111,0.0823,0.1459,-0.0096,-0.0291,0.0252
+serious_spillover,GB scope,728,0.6291,0.5781,22,,,,,,,
+serious_spillover,GB strict,728,0.7159,0.5813,22,,,,,,,
+serious_spillover,GB strict+new,728,0.7565,0.6337,22,,,,,,,
+serious_spillover,rule carried_in_share,728,0.5827,0.6027,22,0.1738,0.0786,0.2472,0.0009,0.031,-0.0619,0.1842
+serious_spillover,rule median_issue_age_days,728,0.6234,0.6339,22,0.133,0.0427,0.1897,0.0095,-0.0001,-0.0958,0.0792
+serious_spillover,rule committed_issue_count,728,0.6223,0.6214,22,0.1342,0.0391,0.2152,0.0041,0.0123,-0.0641,0.0732
