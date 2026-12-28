@@ -166,3 +166,16 @@ Why: the first confirmation rests on one organisation, and only one of its four 
 - Secondary: organisations resampled instead of projects; the lead inside each organisation; 50% of the sprint; the count against
   the model on yes or no; the warning simulation.
 - The result is reported in the paper whatever it is, beside the first confirmation and not instead of it.
+
+### Screen (29 Dec 2026, sprint counts only, before any outcome)
+Closed sprints of at most 60 days (shared in brackets): OpenLMIS OLMIS 325 (0); DHIS2 DHIS2 183 (26), ANDROSDK 99, ANDROAPP 82, CLIM 17, LIBS 11 (9);
+DAOS 62; Hibernate HSEARCH 156 (1), HBX 50, HHH 40; Ed-Fi DATASTD 57; Northern.tech MEN 289, CFE 180; OpenNMS NMS 390 (24), OPG 6 (4);
+O-RAN-SC ODUHIGH 85, NONRTRIC 57, OAM 46; Qt QTBUG 738 (23), QDS 364 (6), QTIFW 127 (13), QTCREATORBUG 47; Couchbase CBL 196, CBG 89,
+NCBC 153 (46), CXXCBC 51 (35); OpenMRS O3 42, OCLOMRS 41, RA 37; OpenDaylight TRNSPRTPCE 38; Unicode CLDR 1. FOLIO below.
+Without a project of 300 sprint issues: HPCC Systems, Sakai, Alfresco, Crossref, Open edX (the last two show no sprints). Not reachable: Nuxeo.
+FOLIO: only ERM passes (194 closed sprints, 2 shared); every other project has fewer than 50 or shares more than 20% (FAT 663 (530), CIRC 179 (154),
+STCOM 151 (126), RANCHER 136 (41), FOLIO 134 (42), UIIN 129 (102), and smaller ones).
+Number gaps: OLMIS .04, DHIS2 .10, ANDROAPP .09, ANDROSDK .05, DAOS .09, HBX .00, HSEARCH .01, DATASTD .11, CFE .09, MEN .55, NMS .19, NONRTRIC .01,
+ODUHIGH .01, QDS .17, QTBUG .09, QTIFW .13. Couchbase CBG .90 and CBL .92 fail step 5.
+Result: 17 projects of 10 organisations: OLMIS; DHIS2, ANDROSDK, ANDROAPP; DAOS; HSEARCH, HBX; DATASTD; MEN, CFE; NMS; ODUHIGH, NONRTRIC;
+QTBUG, QDS, QTIFW; ERM. Note: Hibernate is sponsored by Red Hat, whose projects are in the training data; the result is also given without it.
