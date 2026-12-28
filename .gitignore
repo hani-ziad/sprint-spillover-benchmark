@@ -23,3 +23,7 @@ paper/main_preview.pdf
 *.aux
 *.log
 *.out
+
+# Third cohort (ONAP, SonarSource, Percona public Jira pulls, not redistributed); rebuild with data_export/third/
+data/raw/other_pull/
+data/raw/other/
