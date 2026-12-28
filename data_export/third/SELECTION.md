@@ -144,3 +144,25 @@ B. Would a warning have helped? (`jr/warn_value.py`) A simulation on past sprint
 Organisations (`jr/org_level.py`). Same saved scores at 25%, serious spillover. (a) The two leads on TAWOS with its nine
 organisations resampled instead of projects. (b) The two leads inside each of the 14 organisations that has at least
 five sprints of each class, and in how many of them the model leads. Reported whatever it shows.
+
+## Second confirmation on further organisations (29 Dec 2026, FIXED BEFORE ANY OF THESE SITES WAS SCREENED)
+
+Why: the first confirmation rests on one organisation, and only one of its four leads survived a Holm adjustment.
+
+- Candidate sites, listed before looking at any of them for this study: public Jira sites of organisations that are in none of the four
+  cohorts and not in TAWOS: FOLIO, OpenLMIS, DHIS2, Ed-Fi, Northern.tech (Mender), OpenNMS, HPCC Systems, Crossref, O-RAN-SC,
+  OpenMRS, Open edX, Sakai, Alfresco, Nuxeo, Qt, DAOS, OpenDaylight, Couchbase, Hibernate, Unicode. A site that cannot be reached, needs a login or
+  has no sprints is noted and left out. No site is added after the first change log is pulled.
+- Projects: the third-cohort rule unchanged (at least 300 sprint issues; at least 50 closed sprints of at most 60 days; at most 20% of
+  them shared; number gap at most 0.68). At most FOUR projects per organisation, those with the most closed sprints, so
+  that no organisation dominates. Projects and organisations that pass are all used.
+- The resolution history is pulled together with the Sprint and Story Points history.
+- Model: exactly the one of the first confirmation (`jr/confirm_transfer.py`: trained on TAWOS and Red Hat only). All non-empty sprints
+  still open at 25% are test sprints. Nothing is trained on these projects.
+- Primary, four comparisons: pooled lead over the open count and the open share at 25%, serious spillover and serious rollover,
+  10,000 project resamples, Holm over the four.
+- STRICTER success rule than before: CONFIRMED only if all four leads are positive and at least three have an adjusted p below 0.05;
+  PARTLY if all four are positive and one or two are below 0.05; otherwise NOT CONFIRMED.
+- Secondary: organisations resampled instead of projects; the lead inside each organisation; 50% of the sprint; the count against
+  the model on yes or no; the warning simulation.
+- The result is reported in the paper whatever it is, beside the first confirmation and not instead of it.
