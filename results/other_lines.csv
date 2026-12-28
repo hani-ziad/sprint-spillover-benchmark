@@ -1,0 +1,19 @@
+cohort,label,rate,n,rule,model,lead,lo,hi,within
+tawos_all_clean,label_serious_spillover_20,0.871,726,open count,0.884,0.101,0.059,0.152,0.03
+tawos_all_clean,label_serious_spillover_20,0.871,726,open share,0.884,0.192,0.12,0.267,0.114
+tawos_all_clean,label_serious_spillover,0.832,726,open count,0.843,0.153,0.071,0.228,0.077
+tawos_all_clean,label_serious_spillover,0.832,726,open share,0.843,0.151,0.076,0.235,0.062
+tawos_all_clean,label_serious_spillover_50,0.752,726,open count,0.828,0.238,0.129,0.343,0.16
+tawos_all_clean,label_serious_spillover_50,0.752,726,open share,0.828,0.099,0.052,0.144,0.028
+redhat_clean,label_serious_spillover_20,0.925,1530,open count,0.833,0.082,-0.008,0.137,0.124
+redhat_clean,label_serious_spillover_20,0.925,1530,open share,0.833,0.228,0.063,0.303,0.21
+redhat_clean,label_serious_spillover,0.86,1530,open count,0.801,0.148,0.1,0.234,0.142
+redhat_clean,label_serious_spillover,0.86,1530,open share,0.801,0.145,0.041,0.205,0.133
+redhat_clean,label_serious_spillover_50,0.688,1530,open count,0.798,0.246,0.19,0.34,0.222
+redhat_clean,label_serious_spillover_50,0.688,1530,open share,0.798,0.129,0.073,0.17,0.111
+confirm2_clean,label_serious_spillover_20,0.913,3107,open count,0.83,0.082,0.039,0.124,0.037
+confirm2_clean,label_serious_spillover_20,0.913,3107,open share,0.83,0.174,0.09,0.248,0.14
+confirm2_clean,label_serious_spillover,0.836,3107,open count,0.822,0.137,0.095,0.175,0.082
+confirm2_clean,label_serious_spillover,0.836,3107,open share,0.822,0.131,0.052,0.182,0.063
+confirm2_clean,label_serious_spillover_50,0.68,3107,open count,0.836,0.215,0.168,0.267,0.19
+confirm2_clean,label_serious_spillover_50,0.68,3107,open share,0.836,0.117,0.052,0.158,0.06

@@ -184,3 +184,49 @@ Net benefit per 100 sprints (`results/warn_value.csv`):
 | Percona      | other_clean     |          2 |   43 |             5 |         -0.061 |          0.168 |
 | SonarSource  | other_clean     |          1 |  121 |            49 |          0.112 |          0.055 |
 | MongoDB      | mongodb_clean   |          8 |  469 |            96 |          0.049 |          0.112 |
+
+## Second confirmation: 17 projects, ten organisations
+
+Model trained on TAWOS and Red Hat only (`results/confirm2_clean/confirm_transfer.csv`).
+
+| outcome           |   checkpoint | rule       | primary   |    n |   n_all |   positives |   model_auc |   rule_auc |   lead |     lo |    hi |     p |   within_lead |   w_lo |   w_hi |   projects |   p_holm |
+|:------------------|-------------:|:-----------|:----------|-----:|--------:|------------:|------------:|-----------:|-------:|-------:|------:|------:|--------------:|-------:|-------:|-----------:|---------:|
+| serious_spillover |         0.25 | open count | True      | 3107 |    3107 |        2599 |       0.822 |      0.685 |  0.137 |  0.095 | 0.175 | 0     |         0.082 |  0.056 |  0.121 |         17 |        0 |
+| serious_spillover |         0.25 | open share | True      | 3107 |    3107 |        2599 |       0.822 |      0.691 |  0.131 |  0.052 | 0.182 | 0     |         0.063 |  0.001 |  0.147 |         17 |        0 |
+| serious_spillover |         0.5  | open count | False     | 3094 |    3094 |        2590 |       0.867 |      0.734 |  0.134 |  0.09  | 0.177 | 0     |         0.106 |  0.061 |  0.156 |         17 |      nan |
+| serious_spillover |         0.5  | open share | False     | 3094 |    3094 |        2590 |       0.867 |      0.798 |  0.07  |  0.014 | 0.106 | 0.008 |         0.028 | -0     |  0.061 |         17 |      nan |
+| serious_rollover  |         0.25 | open count | True      | 3107 |    3107 |        2325 |       0.759 |      0.636 |  0.122 |  0.08  | 0.16  | 0     |         0.096 |  0.057 |  0.131 |         17 |        0 |
+| serious_rollover  |         0.25 | open share | True      | 3107 |    3107 |        2325 |       0.759 |      0.632 |  0.127 |  0.058 | 0.178 | 0     |         0.106 |  0.016 |  0.185 |         17 |        0 |
+| serious_rollover  |         0.5  | open count | False     | 3094 |    3094 |        2317 |       0.794 |      0.671 |  0.123 |  0.084 | 0.166 | 0     |         0.104 |  0.072 |  0.136 |         17 |      nan |
+| serious_rollover  |         0.5  | open share | False     | 3094 |    3094 |        2317 |       0.794 |      0.703 |  0.091 |  0.035 | 0.14  | 0     |         0.082 |  0.015 |  0.141 |         17 |      nan |
+| spillover         |         0.25 | open count | False     | 3107 |    3107 |        2966 |       0.913 |      0.911 |  0.002 | -0.014 | 0.014 | 0.926 |        -0.017 | -0.029 | -0.002 |         16 |      nan |
+| spillover         |         0.25 | open share | False     | 3107 |    3107 |        2966 |       0.913 |      0.576 |  0.337 |  0.261 | 0.404 | 0     |         0.354 |  0.258 |  0.492 |         16 |      nan |
+| spillover         |         0.5  | open count | False     | 3094 |    3094 |        2955 |       0.934 |      0.931 |  0.003 | -0.014 | 0.019 | 0.802 |        -0.017 | -0.034 |  0.01  |         16 |      nan |
+| spillover         |         0.5  | open share | False     | 3094 |    3094 |        2955 |       0.934 |      0.719 |  0.215 |  0.134 | 0.286 | 0     |         0.211 |  0.14  |  0.278 |         16 |      nan |
+| rollover          |         0.25 | open count | False     | 3107 |    3107 |        2868 |       0.846 |      0.833 |  0.012 | -0.004 | 0.026 | 0.122 |         0.007 | -0.007 |  0.021 |         17 |      nan |
+| rollover          |         0.25 | open share | False     | 3107 |    3107 |        2868 |       0.846 |      0.511 |  0.335 |  0.276 | 0.386 | 0     |         0.34  |  0.289 |  0.407 |         17 |      nan |
+| rollover          |         0.5  | open count | False     | 3094 |    3094 |        2858 |       0.857 |      0.845 |  0.012 | -0.005 | 0.029 | 0.164 |         0.005 | -0.017 |  0.023 |         17 |      nan |
+| rollover          |         0.5  | open share | False     | 3094 |    3094 |        2858 |       0.857 |      0.591 |  0.266 |  0.2   | 0.332 | 0     |         0.262 |  0.211 |  0.33  |         17 |      nan |
+
+## Other lines for serious spillover (addendum 6)
+
+| cohort          | label                      |   rate |    n | rule       |   model |   lead |     lo |    hi |   within |
+|:----------------|:---------------------------|-------:|-----:|:-----------|--------:|-------:|-------:|------:|---------:|
+| tawos_all_clean | label_serious_spillover_20 |  0.871 |  726 | open count |   0.884 |  0.101 |  0.059 | 0.152 |    0.03  |
+| tawos_all_clean | label_serious_spillover_20 |  0.871 |  726 | open share |   0.884 |  0.192 |  0.12  | 0.267 |    0.114 |
+| tawos_all_clean | label_serious_spillover    |  0.832 |  726 | open count |   0.843 |  0.153 |  0.071 | 0.228 |    0.077 |
+| tawos_all_clean | label_serious_spillover    |  0.832 |  726 | open share |   0.843 |  0.151 |  0.076 | 0.235 |    0.062 |
+| tawos_all_clean | label_serious_spillover_50 |  0.752 |  726 | open count |   0.828 |  0.238 |  0.129 | 0.343 |    0.16  |
+| tawos_all_clean | label_serious_spillover_50 |  0.752 |  726 | open share |   0.828 |  0.099 |  0.052 | 0.144 |    0.028 |
+| redhat_clean    | label_serious_spillover_20 |  0.925 | 1530 | open count |   0.833 |  0.082 | -0.008 | 0.137 |    0.124 |
+| redhat_clean    | label_serious_spillover_20 |  0.925 | 1530 | open share |   0.833 |  0.228 |  0.063 | 0.303 |    0.21  |
+| redhat_clean    | label_serious_spillover    |  0.86  | 1530 | open count |   0.801 |  0.148 |  0.1   | 0.234 |    0.142 |
+| redhat_clean    | label_serious_spillover    |  0.86  | 1530 | open share |   0.801 |  0.145 |  0.041 | 0.205 |    0.133 |
+| redhat_clean    | label_serious_spillover_50 |  0.688 | 1530 | open count |   0.798 |  0.246 |  0.19  | 0.34  |    0.222 |
+| redhat_clean    | label_serious_spillover_50 |  0.688 | 1530 | open share |   0.798 |  0.129 |  0.073 | 0.17  |    0.111 |
+| confirm2_clean  | label_serious_spillover_20 |  0.913 | 3107 | open count |   0.83  |  0.082 |  0.039 | 0.124 |    0.037 |
+| confirm2_clean  | label_serious_spillover_20 |  0.913 | 3107 | open share |   0.83  |  0.174 |  0.09  | 0.248 |    0.14  |
+| confirm2_clean  | label_serious_spillover    |  0.836 | 3107 | open count |   0.822 |  0.137 |  0.095 | 0.175 |    0.082 |
+| confirm2_clean  | label_serious_spillover    |  0.836 | 3107 | open share |   0.822 |  0.131 |  0.052 | 0.182 |    0.063 |
+| confirm2_clean  | label_serious_spillover_50 |  0.68  | 3107 | open count |   0.836 |  0.215 |  0.168 | 0.267 |    0.19  |
+| confirm2_clean  | label_serious_spillover_50 |  0.68  | 3107 | open share |   0.836 |  0.117 |  0.052 | 0.158 |    0.06  |
