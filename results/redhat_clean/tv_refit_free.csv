@@ -1,0 +1,5 @@
+outcome,comparison,train_free,test_free,n,projects,positives,auc_a,auc_b,delta,lo,hi,p,w_delta,w_lo,w_hi,w_projects
+spillover,strict+new - strict,1785,583,583,17,547,0.9089,0.9108,-0.0019,-0.0606,0.0234,0.8817,0.0117,-0.0511,0.0197,6
+spillover,strict+new - scope,1785,583,583,17,547,0.9089,0.8994,0.0095,-0.0114,0.065,0.3594,-0.0037,-0.0154,0.0021,6
+serious_spillover,strict+new - strict,1785,583,583,17,494,0.7348,0.6809,0.0539,0.0304,0.1194,0.0031,0.0716,0.031,0.0785,11
+serious_spillover,strict+new - scope,1785,583,583,17,494,0.7348,0.6769,0.0579,-0.0057,0.1016,0.0671,0.0801,-0.0019,0.09,11
