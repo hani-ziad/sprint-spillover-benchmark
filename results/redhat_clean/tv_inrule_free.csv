@@ -1,0 +1,17 @@
+outcome,checkpoint,score,train_free,test_free,n,positives,auc,within_auc,projects,gb_minus_rule,lo,hi,p,w_gb_minus_rule,w_lo,w_hi
+serious_spillover,0.25,GB ours,1772,580,580,491,0.8023,0.8239,11,,,,,,,
+serious_spillover,0.25,rule open count,1772,580,580,491,0.6739,0.6674,11,0.1284,0.0407,0.1994,0.0127,0.1566,0.0803,0.1649
+serious_spillover,0.25,rule open share,1772,580,580,491,0.6442,0.6476,11,0.1582,-0.009,0.2139,0.0583,0.1763,0.1048,0.1926
+serious_spillover,0.25,rule projected open share,1772,580,580,491,0.6381,0.6397,11,0.1643,-0.0059,0.2197,0.0565,0.1843,0.1105,0.1997
+serious_spillover,0.5,GB ours,1768,580,580,491,0.8656,0.8464,11,,,,,,,
+serious_spillover,0.5,rule open count,1768,580,580,491,0.7213,0.7077,11,0.1443,0.0918,0.2237,0.0001,0.1387,0.0524,0.1702
+serious_spillover,0.5,rule open share,1768,580,580,491,0.7503,0.7145,11,0.1153,-0.0696,0.1576,0.1803,0.1319,0.0154,0.1487
+serious_spillover,0.5,rule projected open share,1768,580,580,491,0.7459,0.7093,11,0.1196,-0.0667,0.1617,0.1679,0.1371,0.0202,0.1537
+serious_rollover,0.25,GB ours,1772,580,580,416,0.7285,0.7337,15,,,,,,,
+serious_rollover,0.25,rule open count,1772,580,580,416,0.6513,0.6228,15,0.0772,0.0282,0.127,0.0023,0.1109,0.0232,0.1279
+serious_rollover,0.25,rule open share,1772,580,580,416,0.5764,0.6007,15,0.1521,0.0604,0.2752,0.0047,0.1331,0.105,0.2477
+serious_rollover,0.25,rule projected open share,1772,580,580,416,0.5735,0.5956,15,0.155,0.0635,0.2763,0.0047,0.1382,0.1123,0.25
+serious_rollover,0.5,GB ours,1768,580,580,416,0.7725,0.7659,15,,,,,,,
+serious_rollover,0.5,rule open count,1768,580,580,416,0.6862,0.6586,15,0.0863,0.0258,0.1352,0.0073,0.1074,0.0091,0.1213
+serious_rollover,0.5,rule open share,1768,580,580,416,0.6585,0.6591,15,0.114,0.0251,0.1952,0.0207,0.1068,0.0793,0.1824
+serious_rollover,0.5,rule projected open share,1768,580,580,416,0.6565,0.6555,15,0.116,0.026,0.1957,0.0201,0.1104,0.0823,0.1832
