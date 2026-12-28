@@ -1,0 +1,17 @@
+outcome,checkpoint,project,n,positives,model,open count,open share
+serious_spillover,0.25,MariaDB ColumnStore,106,105,0.8,0.5571,0.1857
+serious_spillover,0.25,MariaDB MaxScale,244,222,0.6794,0.5991,0.666
+serious_spillover,0.5,MariaDB ColumnStore,106,105,0.8095,0.5,0.1333
+serious_spillover,0.5,MariaDB MaxScale,244,222,0.7422,0.6467,0.7196
+serious_rollover,0.25,MariaDB ColumnStore,106,98,0.6952,0.7653,0.4579
+serious_rollover,0.25,MariaDB MaxScale,244,214,0.702,0.6577,0.6658
+serious_rollover,0.5,MariaDB ColumnStore,106,98,0.7117,0.7596,0.4388
+serious_rollover,0.5,MariaDB MaxScale,244,214,0.6925,0.6891,0.684
+spillover,0.25,MariaDB ColumnStore,106,106,,,
+spillover,0.25,MariaDB MaxScale,244,241,0.9765,0.9689,0.7759
+spillover,0.5,MariaDB ColumnStore,106,106,,,
+spillover,0.5,MariaDB MaxScale,244,241,0.9862,0.9841,0.8444
+rollover,0.25,MariaDB ColumnStore,106,102,0.9804,0.9841,0.3431
+rollover,0.25,MariaDB MaxScale,244,238,0.7703,0.8116,0.4573
+rollover,0.5,MariaDB ColumnStore,106,102,0.9779,0.9877,0.3382
+rollover,0.5,MariaDB MaxScale,244,238,0.8354,0.9062,0.6033

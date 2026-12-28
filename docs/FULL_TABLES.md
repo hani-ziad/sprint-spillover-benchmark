@@ -56,3 +56,49 @@ ctx+worki: planning context plus burndown-shape indicators. choet: iteration cou
 | Third | planning | serious_spillover | start | strict+new - scope | +0.029 [-0.074, 0.129] | 1.000 | -0.021 [-0.097, 0.112] |
 
 The third cohort was not part of the plan for these twelve; its rows are given for completeness.
+
+## Transfer test, MongoDB (primary) and MariaDB (secondary)
+
+Model trained on TAWOS and Red Hat only. Pooled ROC-AUC lead of the model over each board rule, 95% project interval. MongoDB: eight projects. MariaDB has two projects, so its interval and p-value have no inferential value; it was named as a secondary check in `data_export/third/SELECTION.md` and is listed for completeness. Only 3 of its 350 sprints end with nothing left over.
+
+### MongoDB
+
+| Outcome | At | Rule | n | Model | Rule AUC | Lead | Within projects | Holm p (four primary) |
+|---|---|---|---|---|---|---|---|---|
+| serious_spillover | 25% | open count | 469 | 0.765 | 0.715 | +0.049 [0.001, 0.140] | +0.114 | 0.119 |
+| serious_spillover | 25% | open share | 469 | 0.765 | 0.652 | +0.112 [0.032, 0.157] | +0.063 | 0.042 |
+| serious_spillover | 50% | open count | 468 | 0.808 | 0.758 | +0.050 [0.007, 0.115] | +0.116 |  |
+| serious_spillover | 50% | open share | 468 | 0.808 | 0.761 | +0.047 [-0.026, 0.105] | +0.016 |  |
+| serious_rollover | 25% | open count | 469 | 0.737 | 0.714 | +0.023 [-0.034, 0.119] | +0.029 | 0.495 |
+| serious_rollover | 25% | open share | 469 | 0.737 | 0.596 | +0.141 [0.006, 0.169] | +0.087 | 0.119 |
+| serious_rollover | 50% | open count | 468 | 0.770 | 0.746 | +0.025 [-0.008, 0.104] | +0.026 |  |
+| serious_rollover | 50% | open share | 468 | 0.770 | 0.678 | +0.093 [0.008, 0.128] | +0.033 |  |
+| spillover | 25% | open count | 469 | 0.957 | 0.951 | +0.006 [-0.022, 0.041] | +0.000 |  |
+| spillover | 25% | open share | 469 | 0.957 | 0.581 | +0.375 [0.215, 0.487] | +0.291 |  |
+| spillover | 50% | open count | 468 | 0.961 | 0.964 | -0.003 [-0.037, 0.022] | -0.021 |  |
+| spillover | 50% | open share | 468 | 0.961 | 0.684 | +0.276 [0.107, 0.421] | +0.254 |  |
+| rollover | 25% | open count | 469 | 0.904 | 0.909 | -0.006 [-0.038, 0.018] | -0.029 |  |
+| rollover | 25% | open share | 469 | 0.904 | 0.526 | +0.378 [0.162, 0.482] | +0.409 |  |
+| rollover | 50% | open count | 468 | 0.917 | 0.916 | +0.001 [-0.024, 0.012] | -0.004 |  |
+| rollover | 50% | open share | 468 | 0.917 | 0.581 | +0.337 [0.122, 0.473] | +0.470 |  |
+
+### MariaDB
+
+| Outcome | At | Rule | n | Model | Rule AUC | Lead | Within projects | Holm p (four primary) |
+|---|---|---|---|---|---|---|---|---|
+| serious_spillover | 25% | open count | 350 | 0.744 | 0.650 | +0.093 | +0.084 |  |
+| serious_spillover | 25% | open share | 350 | 0.744 | 0.683 | +0.061 | +0.026 |  |
+| serious_spillover | 50% | open count | 350 | 0.783 | 0.692 | +0.091 | +0.100 |  |
+| serious_spillover | 50% | open share | 350 | 0.783 | 0.727 | +0.056 | +0.036 |  |
+| serious_rollover | 25% | open count | 350 | 0.727 | 0.710 | +0.017 | +0.032 |  |
+| serious_rollover | 25% | open share | 350 | 0.727 | 0.638 | +0.089 | +0.058 |  |
+| serious_rollover | 50% | open count | 350 | 0.725 | 0.733 | -0.009 | -0.002 |  |
+| serious_rollover | 50% | open share | 350 | 0.725 | 0.654 | +0.071 | +0.037 |  |
+| spillover | 25% | open count | 350 | 0.977 | 0.966 | +0.011 | +0.008 |  |
+| spillover | 25% | open share | 350 | 0.977 | 0.822 | +0.155 | +0.201 |  |
+| spillover | 50% | open count | 350 | 0.989 | 0.981 | +0.007 | +0.002 |  |
+| spillover | 50% | open share | 350 | 0.989 | 0.872 | +0.116 | +0.142 |  |
+| rollover | 25% | open count | 350 | 0.853 | 0.886 | -0.034 | -0.033 |  |
+| rollover | 25% | open share | 350 | 0.853 | 0.402 | +0.450 | +0.385 |  |
+| rollover | 50% | open count | 350 | 0.893 | 0.948 | -0.055 | -0.057 |  |
+| rollover | 50% | open share | 350 | 0.893 | 0.492 | +0.400 | +0.323 |  |
