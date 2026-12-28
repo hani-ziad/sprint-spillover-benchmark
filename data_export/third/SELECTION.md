@@ -113,3 +113,28 @@ unseen organisations by how much is left over better than the open count and the
 - Secondary: the same at 50%; the count against the model for yes or no; within projects; and the two MariaDB projects
   with the export's resolution dates (their history could not be pulled), reported in the repository only.
 - The result is reported in the paper whatever it is.
+
+## Addendum 4 (29 Dec 2026, exploratory, fixed before the status history was pulled or either test was run)
+
+A. Status check of the labels (`jr/status_label.py`). This is an automatic check on tracker data. It is NOT the hand
+   check by two raters, which is still open.
+- Issues: every issue committed to a scored test sprint of Red Hat, the third cohort and MongoDB. TAWOS is left out
+  because only its export is at hand.
+- The Status field is replayed to the planned end. The site's own status list says which names are of category "done".
+  A status that is not "done" counts as HANDED OVER (work finished, waiting for others) if its name matches, in any case:
+  review|verif|qa|qe|test|modified|release|merge|accept|approv|staged|deliver|fixed
+- Reported: of the committed issues that our label calls unresolved, the share whose status at the planned end was
+  done, handed over, other in progress, or not started (category "new").
+- Two new labels: left over unless done (S1), left over unless done or handed over (S2). An issue resolved by the
+  planned end is finished under both. Sprint labels use the same lines (above 0, and at least 30%).
+- The predictions of the paper are NOT refitted. The same scores are scored again against S1 and S2: model against open
+  count and open share at 25% for the serious label, and against the open count for the yes-or-no label.
+
+B. Would a warning have helped? (`jr/warn_value.py`) A simulation on past sprints, not a trial with teams.
+- At 25% of the sprint a team steps in when the estimated chance of serious spillover reaches t. Net benefit per 100
+  sprints = right warnings minus wrong warnings times t/(1-t). t = 0.5, 0.6, 0.7, 0.8, 0.9.
+- Policies: the model; the open count and the open share, each turned into a chance by a one-variable logistic
+  regression fitted on the same training sprints as the model; warn on every sprint; never warn.
+- TAWOS, Red Hat (own models), MongoDB (transferred model). 95% intervals from 10,000 project resamples, for the model
+  against the best of the four other policies at each t and against each rule.
+- Reported whatever it shows. It says nothing about whether a team that is warned can change the outcome.
