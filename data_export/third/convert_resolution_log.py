@@ -15,7 +15,7 @@ rows = []
 for n, p in enumerate(sys.argv[1:]):
     d = json.loads(Path(p).read_text()); assert not d["errors"], d["errors"][:5]
     rows += [(int(i) + n * 100_000_000, "resolution", a or "", b or "", t) for i, a, b, t in d["log"]]
-    print(d["origin"], d["issues"], "issues", len(d["log"]), "events")
+    print(d["origin"], d["issues"] if isinstance(d["issues"], int) else len(d["issues"]), "issues", len(d["log"]), "events")
 f = pd.DataFrame(rows, columns=["i", "f", "a", "b", "t"])
 f["t"] = pd.to_datetime(f.t, utc=True).dt.tz_convert(None).dt.strftime("%Y-%m-%d %H:%M:%S")
 iss = pd.read_csv(RAW + "/tawos_issue.csv", usecols=["ID", "Resolution_Date"])

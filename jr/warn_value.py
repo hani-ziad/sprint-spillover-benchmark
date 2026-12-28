@@ -13,7 +13,7 @@ T, B = (.5, .6, .7, .8, .9), 10000
 
 def main():
     rows = []
-    for c in ("tawos_all_clean", "redhat_clean", "mongodb_clean"):
+    for c in ("tawos_all_clean", "redhat_clean", "mongodb_clean", "confirm2_clean"):
         d = pd.read_csv(jr.ROOT / "results" / "scores25" / f"{c}.csv"); d = d[d.outcome == "serious_spillover"]
         y = d.y.to_numpy(); P = d.project.unique(); G = np.array([(d.project == p).to_numpy() for p in P])
         W = np.stack([np.bincount(r, minlength=len(P)) for r in np.random.default_rng(jr.SEED).integers(0, len(P), (B, len(P)))])

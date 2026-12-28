@@ -1,0 +1,137 @@
+outcome,checkpoint,project,n,positives,model,open count,open share
+serious_spillover,0.25,DAOS,59,58,0.9828,0.8103,1.0
+serious_spillover,0.25,DHIS2 Android App,62,49,0.6876,0.5965,0.5691
+serious_spillover,0.25,DHIS2 Android SDK,85,81,0.7994,0.7901,0.5941
+serious_spillover,0.25,DHIS2 Core,179,167,0.8942,0.8907,0.6722
+serious_spillover,0.25,Ed-Fi Data Standard,54,45,0.8025,0.6605,0.7136
+serious_spillover,0.25,FOLIO ERM,187,156,0.6466,0.5368,0.5867
+serious_spillover,0.25,Hibernate Search,150,120,0.8144,0.5592,0.8582
+serious_spillover,0.25,Hibernate Tools,47,33,0.8225,0.553,0.8236
+serious_spillover,0.25,Northern.tech CFEngine,172,139,0.7604,0.7014,0.68
+serious_spillover,0.25,Northern.tech Mender,270,139,0.6154,0.5325,0.6172
+serious_spillover,0.25,O-RAN-SC NONRTRIC,56,41,0.9008,0.6114,0.8577
+serious_spillover,0.25,O-RAN-SC ODUHIGH,70,60,0.8833,0.6308,0.83
+serious_spillover,0.25,OpenLMIS OLMIS,276,199,0.5926,0.4709,0.6235
+serious_spillover,0.25,OpenNMS NMS,289,255,0.8463,0.8212,0.6003
+serious_spillover,0.25,Qt Design Studio,344,286,0.7583,0.7137,0.7625
+serious_spillover,0.25,Qt Installer Framework,109,97,0.9115,0.5451,0.857
+serious_spillover,0.25,Qt QTBUG,698,674,0.8675,0.827,0.6744
+serious_spillover,0.5,DAOS,58,57,1.0,0.8421,1.0
+serious_spillover,0.5,DHIS2 Android App,57,47,0.783,0.6585,0.7234
+serious_spillover,0.5,DHIS2 Android SDK,84,81,0.8354,0.8642,0.4609
+serious_spillover,0.5,DHIS2 Core,177,165,0.9172,0.9258,0.7432
+serious_spillover,0.5,Ed-Fi Data Standard,53,44,0.8687,0.7689,0.8295
+serious_spillover,0.5,FOLIO ERM,187,156,0.7113,0.583,0.6688
+serious_spillover,0.5,Hibernate Search,150,120,0.8503,0.6181,0.8915
+serious_spillover,0.5,Hibernate Tools,47,33,0.8506,0.7284,0.9091
+serious_spillover,0.5,Northern.tech CFEngine,172,139,0.8522,0.7933,0.8841
+serious_spillover,0.5,Northern.tech Mender,270,139,0.7096,0.5785,0.6886
+serious_spillover,0.5,O-RAN-SC NONRTRIC,56,41,0.9252,0.7276,0.935
+serious_spillover,0.5,O-RAN-SC ODUHIGH,69,59,0.9017,0.6466,0.8229
+serious_spillover,0.5,OpenLMIS OLMIS,276,199,0.7344,0.5332,0.7377
+serious_spillover,0.5,OpenNMS NMS,289,255,0.8619,0.8549,0.7635
+serious_spillover,0.5,Qt Design Studio,343,285,0.8309,0.7481,0.8469
+serious_spillover,0.5,Qt Installer Framework,109,97,0.939,0.6087,0.8991
+serious_spillover,0.5,Qt QTBUG,697,673,0.9139,0.8793,0.8381
+serious_rollover,0.25,DAOS,59,46,0.6104,0.6054,0.5351
+serious_rollover,0.25,DHIS2 Android App,62,28,0.5452,0.5152,0.6029
+serious_rollover,0.25,DHIS2 Android SDK,85,71,0.7254,0.7555,0.6806
+serious_rollover,0.25,DHIS2 Core,179,142,0.6724,0.6474,0.4474
+serious_rollover,0.25,Ed-Fi Data Standard,54,42,0.625,0.5248,0.6726
+serious_rollover,0.25,FOLIO ERM,187,132,0.7109,0.5549,0.5362
+serious_rollover,0.25,Hibernate Search,150,115,0.8102,0.5846,0.8363
+serious_rollover,0.25,Hibernate Tools,47,31,0.7359,0.5897,0.7409
+serious_rollover,0.25,Northern.tech CFEngine,172,131,0.7365,0.6832,0.6602
+serious_rollover,0.25,Northern.tech Mender,270,125,0.6031,0.5402,0.6396
+serious_rollover,0.25,O-RAN-SC NONRTRIC,56,36,0.8889,0.5826,0.7007
+serious_rollover,0.25,O-RAN-SC ODUHIGH,70,54,0.7025,0.5336,0.6505
+serious_rollover,0.25,OpenLMIS OLMIS,276,164,0.5721,0.4771,0.5877
+serious_rollover,0.25,OpenNMS NMS,289,241,0.8221,0.8213,0.5389
+serious_rollover,0.25,Qt Design Studio,344,249,0.7609,0.7096,0.729
+serious_rollover,0.25,Qt Installer Framework,109,85,0.8314,0.3873,0.7235
+serious_rollover,0.25,Qt QTBUG,698,633,0.8166,0.6803,0.6029
+serious_rollover,0.5,DAOS,58,45,0.6735,0.6171,0.541
+serious_rollover,0.5,DHIS2 Android App,57,26,0.5744,0.5099,0.5118
+serious_rollover,0.5,DHIS2 Android SDK,84,71,0.7194,0.7703,0.6771
+serious_rollover,0.5,DHIS2 Core,177,140,0.7046,0.6677,0.5473
+serious_rollover,0.5,Ed-Fi Data Standard,53,41,0.7967,0.6433,0.7591
+serious_rollover,0.5,FOLIO ERM,187,132,0.7362,0.5874,0.5736
+serious_rollover,0.5,Hibernate Search,150,115,0.806,0.6323,0.8532
+serious_rollover,0.5,Hibernate Tools,47,31,0.8105,0.7319,0.8125
+serious_rollover,0.5,Northern.tech CFEngine,172,131,0.8261,0.7532,0.816
+serious_rollover,0.5,Northern.tech Mender,270,125,0.7147,0.5817,0.698
+serious_rollover,0.5,O-RAN-SC NONRTRIC,56,36,0.9458,0.666,0.7625
+serious_rollover,0.5,O-RAN-SC ODUHIGH,69,54,0.7432,0.5778,0.6926
+serious_rollover,0.5,OpenLMIS OLMIS,276,164,0.6726,0.5243,0.6834
+serious_rollover,0.5,OpenNMS NMS,289,241,0.8379,0.8385,0.6299
+serious_rollover,0.5,Qt Design Studio,343,248,0.801,0.7376,0.8026
+serious_rollover,0.5,Qt Installer Framework,109,85,0.8603,0.4429,0.7525
+serious_rollover,0.5,Qt QTBUG,697,632,0.808,0.7018,0.6453
+spillover,0.25,DAOS,59,59,,,
+spillover,0.25,DHIS2 Android App,62,59,0.9661,0.9774,0.4802
+spillover,0.25,DHIS2 Android SDK,85,83,0.8675,0.8223,0.2349
+spillover,0.25,DHIS2 Core,179,173,0.9759,0.9933,0.578
+spillover,0.25,Ed-Fi Data Standard,54,53,0.6226,0.4245,0.8208
+spillover,0.25,FOLIO ERM,187,177,0.8017,0.7712,0.485
+spillover,0.25,Hibernate Search,150,146,0.8134,0.7902,0.9221
+spillover,0.25,Hibernate Tools,47,43,0.7907,0.8198,0.9593
+spillover,0.25,Northern.tech CFEngine,172,150,0.8279,0.8545,0.6121
+spillover,0.25,Northern.tech Mender,270,232,0.8044,0.8236,0.5368
+spillover,0.25,O-RAN-SC NONRTRIC,56,53,0.9308,0.9528,0.8742
+spillover,0.25,O-RAN-SC ODUHIGH,70,66,0.9659,0.9773,0.6402
+spillover,0.25,OpenLMIS OLMIS,276,264,0.8965,0.9433,0.4994
+spillover,0.25,OpenNMS NMS,289,273,0.9407,0.9429,0.4928
+spillover,0.25,Qt Design Studio,344,334,0.9632,0.9713,0.6933
+spillover,0.25,Qt Installer Framework,109,108,0.9907,0.9306,0.9259
+spillover,0.25,Qt QTBUG,698,693,0.9431,0.9885,0.1934
+spillover,0.5,DAOS,58,58,,,
+spillover,0.5,DHIS2 Android App,57,56,0.9643,0.9196,0.125
+spillover,0.5,DHIS2 Android SDK,84,82,0.8902,0.8079,0.189
+spillover,0.5,DHIS2 Core,177,171,0.963,0.9912,0.5487
+spillover,0.5,Ed-Fi Data Standard,53,52,0.6154,0.5192,0.8846
+spillover,0.5,FOLIO ERM,187,177,0.8734,0.8028,0.5907
+spillover,0.5,Hibernate Search,150,146,0.8887,0.8322,0.9469
+spillover,0.5,Hibernate Tools,47,43,0.7616,0.7703,0.9128
+spillover,0.5,Northern.tech CFEngine,172,150,0.8927,0.9283,0.8767
+spillover,0.5,Northern.tech Mender,270,232,0.8139,0.8549,0.608
+spillover,0.5,O-RAN-SC NONRTRIC,56,53,0.9623,0.9906,0.9591
+spillover,0.5,O-RAN-SC ODUHIGH,69,65,0.9769,0.9769,0.6154
+spillover,0.5,OpenLMIS OLMIS,276,264,0.9069,0.9667,0.6338
+spillover,0.5,OpenNMS NMS,289,273,0.9645,0.9597,0.7151
+spillover,0.5,Qt Design Studio,343,333,0.9853,0.9794,0.8803
+spillover,0.5,Qt Installer Framework,109,108,1.0,0.9907,1.0
+spillover,0.5,Qt QTBUG,697,692,0.9821,0.9919,0.6276
+rollover,0.25,DAOS,59,54,0.7593,0.7407,0.3685
+rollover,0.25,DHIS2 Android App,62,55,0.7844,0.7377,0.4455
+rollover,0.25,DHIS2 Android SDK,85,79,0.7616,0.807,0.4694
+rollover,0.25,DHIS2 Core,179,165,0.8463,0.8275,0.3509
+rollover,0.25,Ed-Fi Data Standard,54,52,0.3269,0.2933,0.5288
+rollover,0.25,FOLIO ERM,187,167,0.8434,0.8326,0.4416
+rollover,0.25,Hibernate Search,150,144,0.8183,0.8299,0.8536
+rollover,0.25,Hibernate Tools,47,42,0.7429,0.8286,0.8048
+rollover,0.25,Northern.tech CFEngine,172,146,0.8483,0.8684,0.5879
+rollover,0.25,Northern.tech Mender,270,225,0.8063,0.8149,0.5398
+rollover,0.25,O-RAN-SC NONRTRIC,56,50,0.9067,0.7817,0.5933
+rollover,0.25,O-RAN-SC ODUHIGH,70,62,0.8286,0.7167,0.5323
+rollover,0.25,OpenLMIS OLMIS,276,255,0.8327,0.8556,0.5208
+rollover,0.25,OpenNMS NMS,289,264,0.9079,0.9073,0.3957
+rollover,0.25,Qt Design Studio,344,325,0.925,0.9145,0.5287
+rollover,0.25,Qt Installer Framework,109,106,0.9623,0.8176,0.6053
+rollover,0.25,Qt QTBUG,698,677,0.761,0.7321,0.4442
+rollover,0.5,DAOS,58,53,0.7774,0.7377,0.2981
+rollover,0.5,DHIS2 Android App,57,52,0.7385,0.5942,0.2269
+rollover,0.5,DHIS2 Android SDK,84,79,0.8076,0.838,0.3405
+rollover,0.5,DHIS2 Core,177,163,0.8672,0.8287,0.4027
+rollover,0.5,Ed-Fi Data Standard,53,51,0.3333,0.3284,0.4951
+rollover,0.5,FOLIO ERM,187,167,0.8751,0.8391,0.4763
+rollover,0.5,Hibernate Search,150,144,0.7639,0.8513,0.8414
+rollover,0.5,Hibernate Tools,47,42,0.6905,0.7643,0.7571
+rollover,0.5,Northern.tech CFEngine,172,146,0.9081,0.922,0.8039
+rollover,0.5,Northern.tech Mender,270,225,0.8165,0.8494,0.6063
+rollover,0.5,O-RAN-SC NONRTRIC,56,50,0.9067,0.7933,0.6383
+rollover,0.5,O-RAN-SC ODUHIGH,69,61,0.8012,0.7336,0.5758
+rollover,0.5,OpenLMIS OLMIS,276,255,0.8446,0.8732,0.633
+rollover,0.5,OpenNMS NMS,289,264,0.9161,0.9055,0.5073
+rollover,0.5,Qt Design Studio,343,324,0.9344,0.9219,0.6566
+rollover,0.5,Qt Installer Framework,109,106,0.9245,0.8758,0.6745
+rollover,0.5,Qt QTBUG,697,676,0.764,0.7354,0.529

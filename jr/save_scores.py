@@ -23,7 +23,7 @@ OUT = jr.ROOT / "results" / "scores25"
 def main(cohort):
     own = cohort in ("tawos_all_clean", "redhat_clean")
     f = load(cohort); f = f[f.checkpoint == .25].copy()
-    te_all = f if cohort == "mongodb_clean" else f[f.split_nonempty == "test"]
+    te_all = f if cohort in ("mongodb_clean", "confirm2_clean") else f[f.split_nonempty == "test"]
     tr_all = f[f.split_nonempty == "train"] if own else pd.concat([load("tawos_all_clean"), load("redhat_clean")], ignore_index=True)
     tr_all = tr_all[tr_all.checkpoint == .25]; num, proj = IN_SETS["ours"]; res = []
     for o in ("serious_spillover", "spillover"):
