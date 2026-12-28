@@ -34,3 +34,4 @@ label_check/draw_*.csv
 
 # MongoDB confirmation cohort (public Jira pull, not redistributed)
 data/raw/mongodb/
+data/raw/status/
