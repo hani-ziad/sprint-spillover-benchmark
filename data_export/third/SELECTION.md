@@ -92,3 +92,24 @@ The earlier results are kept in `results/other_clean_noreslog/`. The corrected r
 A small trained baseline (`jr/simple_model.py`): logistic regression on the open count and the open share only, and
 logistic regression on the full in-sprint feature set, time-valid as the main model, serious labels at 25% and 50%,
 all three cohorts, and transferred to the third cohort. Question: does the lead need boosting and 40 features?
+
+## Confirmation test of the transferred early warning (28 Dec 2026, FIXED BEFORE ANY OF IT WAS RUN)
+
+Hypothesis, taken from the exploratory transfer result: a model trained on TAWOS and Red Hat only ranks sprints of
+unseen organisations by how much is left over better than the open count and the open share, 25% into the sprint.
+
+- Projects: the eight MongoDB projects pulled in November 2026 (Compass, WiredTiger, Shell, Database Tools, and the
+  Java, C, C++ and PHP drivers), chosen then for another purpose. MongoDB is in none of the three cohorts (the TAWOS
+  MongoDB projects were set aside).
+- What had been seen: sprint counts, and planning-time models for late closure, spillover and serious spillover on these projects. What had NOT
+  been run: any in-sprint model or board rule, any rollover label, any model trained on Red Hat.
+- Before the test, the resolution history is pulled, so that the replay is the same as for the three cohorts.
+- Model: exactly variant A of `jr/transfer_third.py` (same features, settings, quarter rule, no project feature). No
+  MongoDB sprint is used for training. All non-empty MongoDB sprints still open at the checkpoint are test sprints.
+- Primary comparisons, four: pooled lead over the open count and over the open share at 25%, for serious spillover and
+  serious rollover, 10,000 project resamples, Holm over the four.
+- Reading: CONFIRMED if all four leads are positive and at least three intervals exclude zero; PARTLY if all four
+  are positive and one or two exclude zero; otherwise NOT CONFIRMED.
+- Secondary: the same at 50%; the count against the model for yes or no; within projects; and the two MariaDB projects
+  with the export's resolution dates (their history could not be pulled), reported in the repository only.
+- The result is reported in the paper whatever it is.
