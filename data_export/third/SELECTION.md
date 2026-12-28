@@ -78,3 +78,17 @@ are added afterwards. They are exploratory, fixed here before being run, and rep
 3. Calibration (`jr/refit_boot.py`). Brier skill score against the known training base rate, and calibration slope and
    intercept, for the same predictions.
 Also run on the third cohort for completeness: the twelve planned comparisons and the refit on fully recorded sprints.
+
+## Correction (28 Dec 2026)
+
+The first pull of the third cohort kept only Sprint and Story Points events. The frames therefore fell back on the
+export's last resolution date for every issue, while TAWOS and Red Hat replay the resolution history. This was found
+after the results of the fixed analysis and of addendum 2 had been seen. The resolution history is now pulled
+(`pull_resolution_log.js`, `convert_resolution_log.py`) and EVERY third-cohort analysis is run again unchanged.
+The earlier results are kept in `results/other_clean_noreslog/`. The corrected results replace them whatever they show.
+
+## Addendum 3 (28 Dec 2026, exploratory, fixed before running)
+
+A small trained baseline (`jr/simple_model.py`): logistic regression on the open count and the open share only, and
+logistic regression on the full in-sprint feature set, time-valid as the main model, serious labels at 25% and 50%,
+all three cohorts, and transferred to the third cohort. Question: does the lead need boosting and 40 features?
