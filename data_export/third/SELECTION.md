@@ -62,3 +62,19 @@ four projects would mean nothing. We therefore change the design, not the thresh
   pooled, the AUC of the model and of each rule, and count in how many projects the model leads. Pooled intervals
   from the project bootstrap are reported for completeness and marked as unreliable.
 - The cohort is reported whatever it shows, including if it contradicts the two main findings.
+
+## Addendum 2 (28 Dec 2026, AFTER the third-cohort results were seen; exploratory)
+
+The third cohort was scored as fixed above and its results stand as the pre-specified test. Three further analyses
+are added afterwards. They are exploratory, fixed here before being run, and reported whatever they show.
+
+1. Transfer (`jr/transfer_third.py`). The third cohort's own model has few training sprints, which may be why its
+   early lead is unclear. We train the in-sprint model without the project feature on (A) TAWOS and Red Hat only and
+   (B) TAWOS, Red Hat and the third cohort's own training sprints, always limited to sprints whose outcome was known
+   before the test quarter, and score the same 242 test sprints with the same rules, labels and checkpoints. A is the
+   main variant: no third-cohort sprint is used for training.
+2. Refit bootstrap (`jr/refit_boot.py`). Projects are resampled and the model is REFITTED in every draw (200 draws),
+   for the serious labels at 25%, TAWOS and Red Hat, so the interval includes the variance of fitting.
+3. Calibration (`jr/refit_boot.py`). Brier skill score against the known training base rate, and calibration slope and
+   intercept, for the same predictions.
+Also run on the third cohort for completeness: the twelve planned comparisons and the refit on fully recorded sprints.
