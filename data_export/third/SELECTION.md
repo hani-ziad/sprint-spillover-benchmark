@@ -192,3 +192,9 @@ Two-number model under transfer (`jr/two_number_transfer.py`). Logistic regressi
 at 25% of the sprint, for both serious labels, on the same sprints as the confirmation tests. Reported: AUC of each, the full boosting model's lead over
 each (pooled, 10,000 project resamples; within projects), and the two-number model's lead over each single rule. If the full model has no
 clear lead over the two-number model, the paper says that a two-number model is enough there.
+
+## Addendum 8 (29 Dec 2026, exploratory, after review; fixed before running)
+
+Which inputs carry the transfer (`jr/transfer_ablation.py`). The transferred model of the second confirmation is refitted without one input group at a
+time (commitment, team record, issue features, progress) and with progress alone, and scored on the ten organisations at 25%, both serious
+labels. Reported: AUC and the change against the full model with 95% project intervals (10,000 resamples), pooled and within projects.
