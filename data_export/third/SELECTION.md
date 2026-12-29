@@ -215,3 +215,11 @@ organisation left out in turn, both serious labels. Reported whatever they show.
 Result of addendum 9: at most 0.44% of training labels change; largest change of a lead 0.006; MongoDB passes its own rule and one of four leads is significant after Holm, as before; the ten
 organisations pass the stricter rule with four of four, as before. Result of addendum 10: the full model has a higher net benefit than the two-number model at all five lines on the main label, clear at 0.7, 0.8
 and 0.9; all leads over the two rules stay clear with organisations resampled, with any organisation left out and with equal project weights.
+
+## Addendum 11 (29 Dec 2026, exploratory, after a second outside review; fixed before running)
+
+Same follow-up window for training and test (`jr/fixed_window.py`). An unresolved issue counts as rolled over only if it was put into another sprint by 30 days after its own sprint closed, in training
+and in test. A training sprint is eligible only once those 30 days have passed before the cutoff; a test sprint only if its 30 days end before the last recorded move of its cohort. Serious line 30%, 25% of the
+sprint, TAWOS and Red Hat with their own models, MongoDB and the ten organisations with the transferred model. Reported whatever it shows, next to the leads without a window.
+
+Result of addendum 11: ten organisations 0.120 and 0.124, both clear; MongoDB 0.031 (not clear) and 0.148 (clear), as without the window; TAWOS 0.057 and 0.185, Red Hat 0.177 and 0.213, all clear.
