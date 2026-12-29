@@ -253,3 +253,22 @@ Trained on TAWOS and Red Hat only, 25% of the sprint. GB: full model. LR-2: open
 | mongodb_clean  | serious_rollover  |  469 | GB   | LR-full    |   0.737 |   0.725 |  0.012 | -0.021 | 0.057 |   -0.01  | -0.025 |  0.062 |
 | mongodb_clean  | serious_rollover  |  469 | LR-2 | open count |   0.733 |   0.714 |  0.019 | -0.03  | 0.088 |   -0     | -0.042 |  0.093 |
 | mongodb_clean  | serious_rollover  |  469 | LR-2 | open share |   0.733 |   0.596 |  0.137 | -0.022 | 0.161 |    0.057 |  0.038 |  0.092 |
+
+## Which inputs carry the transfer (addendum 8)
+
+Ten organisations, 25% of the sprint; change in AUC against the full transferred model.
+
+| outcome           | inputs              |    n |   auc |   change |      lo |      hi |   within |    w_lo |    w_hi |
+|:------------------|:--------------------|-----:|------:|---------:|--------:|--------:|---------:|--------:|--------:|
+| serious_spillover | full                | 3107 | 0.822 |  nan     | nan     | nan     |  nan     | nan     | nan     |
+| serious_spillover | without commitment  | 3107 | 0.823 |    0.001 |  -0     |   0.003 |    0.005 |   0.003 |   0.007 |
+| serious_spillover | without team record | 3107 | 0.83  |    0.008 |  -0.012 |   0.035 |    0.027 |   0.004 |   0.05  |
+| serious_spillover | without issues      | 3107 | 0.8   |   -0.022 |  -0.033 |  -0.013 |   -0.022 |  -0.034 |  -0.009 |
+| serious_spillover | without progress    | 3107 | 0.758 |   -0.064 |  -0.111 |  -0.038 |   -0.08  |  -0.114 |  -0.059 |
+| serious_spillover | progress only       | 3107 | 0.792 |   -0.03  |  -0.055 |   0.013 |    0.004 |  -0.022 |   0.03  |
+| serious_rollover  | full                | 3107 | 0.759 |  nan     | nan     | nan     |  nan     | nan     | nan     |
+| serious_rollover  | without commitment  | 3107 | 0.757 |   -0.001 |  -0.004 |   0.001 |   -0.002 |  -0.006 |   0.002 |
+| serious_rollover  | without team record | 3107 | 0.772 |    0.013 |  -0.001 |   0.033 |    0.014 |   0.006 |   0.028 |
+| serious_rollover  | without issues      | 3107 | 0.711 |   -0.048 |  -0.065 |  -0.032 |   -0.05  |  -0.069 |  -0.026 |
+| serious_rollover  | without progress    | 3107 | 0.707 |   -0.052 |  -0.094 |  -0.026 |   -0.07  |  -0.109 |  -0.044 |
+| serious_rollover  | progress only       | 3107 | 0.705 |   -0.054 |  -0.078 |  -0.018 |   -0.037 |  -0.064 |  -0.003 |
