@@ -230,3 +230,26 @@ Model trained on TAWOS and Red Hat only (`results/confirm2_clean/confirm_transfe
 | confirm2_clean  | label_serious_spillover    |  0.836 | 3107 | open share |   0.822 |  0.131 |  0.052 | 0.182 |    0.063 |
 | confirm2_clean  | label_serious_spillover_50 |  0.68  | 3107 | open count |   0.836 |  0.215 |  0.168 | 0.267 |    0.19  |
 | confirm2_clean  | label_serious_spillover_50 |  0.68  | 3107 | open share |   0.836 |  0.117 |  0.052 | 0.158 |    0.06  |
+
+## Two-number model on unseen organisations (addendum 7)
+
+Trained on TAWOS and Red Hat only, 25% of the sprint. GB: full model. LR-2: open count and open share. LR-full: logistic regression on all features.
+
+| cohort         | outcome           |    n | a    | b          |   auc_a |   auc_b |   lead |     lo |    hi |   within |   w_lo |   w_hi |
+|:---------------|:------------------|-----:|:-----|:-----------|--------:|--------:|-------:|-------:|------:|---------:|-------:|-------:|
+| confirm2_clean | serious_spillover | 3107 | GB   | LR-2       |   0.822 |   0.772 |  0.05  |  0.003 | 0.081 |    0.01  | -0.014 |  0.03  |
+| confirm2_clean | serious_spillover | 3107 | GB   | LR-full    |   0.822 |   0.825 | -0.003 | -0.013 | 0.006 |   -0.006 | -0.018 |  0.005 |
+| confirm2_clean | serious_spillover | 3107 | LR-2 | open count |   0.772 |   0.685 |  0.087 |  0.048 | 0.134 |    0.072 |  0.045 |  0.109 |
+| confirm2_clean | serious_spillover | 3107 | LR-2 | open share |   0.772 |   0.691 |  0.081 |  0.024 | 0.126 |    0.053 | -0.012 |  0.132 |
+| confirm2_clean | serious_rollover  | 3107 | GB   | LR-2       |   0.759 |   0.709 |  0.05  |  0.017 | 0.078 |    0.037 | -0.006 |  0.073 |
+| confirm2_clean | serious_rollover  | 3107 | GB   | LR-full    |   0.759 |   0.749 |  0.01  | -0.009 | 0.028 |    0.02  | -0.006 |  0.038 |
+| confirm2_clean | serious_rollover  | 3107 | LR-2 | open count |   0.709 |   0.636 |  0.073 |  0.045 | 0.101 |    0.059 |  0.043 |  0.085 |
+| confirm2_clean | serious_rollover  | 3107 | LR-2 | open share |   0.709 |   0.632 |  0.077 |  0.012 | 0.12  |    0.069 | -0.004 |  0.132 |
+| mongodb_clean  | serious_spillover |  469 | GB   | LR-2       |   0.765 |   0.752 |  0.012 | -0.049 | 0.069 |    0.034 | -0.067 |  0.066 |
+| mongodb_clean  | serious_spillover |  469 | GB   | LR-full    |   0.765 |   0.789 | -0.024 | -0.08  | 0.012 |   -0.031 | -0.083 |  0.009 |
+| mongodb_clean  | serious_spillover |  469 | LR-2 | open count |   0.752 |   0.715 |  0.037 | -0.007 | 0.112 |    0.08  |  0.057 |  0.121 |
+| mongodb_clean  | serious_spillover |  469 | LR-2 | open share |   0.752 |   0.652 |  0.1   |  0.002 | 0.133 |    0.03  |  0.008 |  0.101 |
+| mongodb_clean  | serious_rollover  |  469 | GB   | LR-2       |   0.737 |   0.733 |  0.004 | -0.049 | 0.061 |    0.03  | -0.058 |  0.06  |
+| mongodb_clean  | serious_rollover  |  469 | GB   | LR-full    |   0.737 |   0.725 |  0.012 | -0.021 | 0.057 |   -0.01  | -0.025 |  0.062 |
+| mongodb_clean  | serious_rollover  |  469 | LR-2 | open count |   0.733 |   0.714 |  0.019 | -0.03  | 0.088 |   -0     | -0.042 |  0.093 |
+| mongodb_clean  | serious_rollover  |  469 | LR-2 | open share |   0.733 |   0.596 |  0.137 | -0.022 | 0.161 |    0.057 |  0.038 |  0.092 |
