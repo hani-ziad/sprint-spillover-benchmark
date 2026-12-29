@@ -184,3 +184,11 @@ QTBUG, QDS, QTIFW; ERM. Note: Hibernate is sponsored by Red Hat, whose projects 
 
 Other lines (`jr/other_lines.py`). The leads at 25% of the sprint with "serious" set at 20% and at 50% instead of 30%, main label: TAWOS and
 Red Hat with their own models, the ten organisations with the transferred model. Same features, settings and test sprints. Reported whatever it shows.
+
+## Addendum 7 (29 Dec 2026, exploratory, after review; fixed before running)
+
+Two-number model under transfer (`jr/two_number_transfer.py`). Logistic regression on the open count and the open share only (settings of
+`jr/simple_model.py`), and logistic regression on all features, both trained on TAWOS and Red Hat only, scored on the ten organisations and on MongoDB
+at 25% of the sprint, for both serious labels, on the same sprints as the confirmation tests. Reported: AUC of each, the full boosting model's lead over
+each (pooled, 10,000 project resamples; within projects), and the two-number model's lead over each single rule. If the full model has no
+clear lead over the two-number model, the paper says that a two-number model is enough there.
