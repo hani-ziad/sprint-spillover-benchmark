@@ -5,9 +5,9 @@ serious_spillover,without team record,3107,0.8297,0.0077,-0.0122,0.0348,0.0271,0
 serious_spillover,without issues,3107,0.7999,-0.0221,-0.0334,-0.013,-0.022,-0.0343,-0.0094
 serious_spillover,without progress,3107,0.7582,-0.0638,-0.1113,-0.0377,-0.0798,-0.1135,-0.0589
 serious_spillover,progress only,3107,0.792,-0.0301,-0.0552,0.0126,0.004,-0.0215,0.0299
-serious_rollover,full,3107,0.7587,,,,,,
-serious_rollover,without commitment,3107,0.7573,-0.0014,-0.0037,0.0012,-0.0025,-0.0059,0.0017
-serious_rollover,without team record,3107,0.7716,0.0129,-0.0006,0.0327,0.0143,0.0061,0.028
-serious_rollover,without issues,3107,0.7108,-0.0479,-0.0652,-0.0319,-0.0502,-0.069,-0.0256
-serious_rollover,without progress,3107,0.7068,-0.0518,-0.0945,-0.0258,-0.0703,-0.1086,-0.0443
-serious_rollover,progress only,3107,0.7049,-0.0538,-0.0777,-0.0176,-0.0367,-0.0645,-0.0031
+serious_rollover,full,3107,0.7608,,,,,,
+serious_rollover,without commitment,3107,0.7607,-0.0001,-0.0044,0.0041,0.0008,-0.0045,0.0043
+serious_rollover,without team record,3107,0.7693,0.0086,-0.0046,0.0287,0.0099,-0.0007,0.0246
+serious_rollover,without issues,3107,0.7126,-0.0482,-0.0661,-0.0323,-0.0482,-0.0679,-0.0263
+serious_rollover,without progress,3107,0.7075,-0.0532,-0.0957,-0.0268,-0.0717,-0.1103,-0.0456
+serious_rollover,progress only,3107,0.7032,-0.0575,-0.0809,-0.0229,-0.0409,-0.0663,-0.0089

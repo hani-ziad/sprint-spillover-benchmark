@@ -19,6 +19,7 @@ import jr
 import jr.run as run
 import jr.within as jw
 from jr.data import OUTCOMES
+from jr.known_labels import at_cutoff
 from jr.run import IN_SETS, cluster_diff, fit_predict, safe_auc
 from jr.timevalid import GB, MIN_TRAIN
 from jr.timevalid_inrule import rules
@@ -35,10 +36,12 @@ def two(f):
 
 
 def lr2(a, t, y):
+    a = at_cutoff(a, t, y)
     m = make_pipeline(StandardScaler(), LogisticRegression(max_iter=2000)).fit(two(a), a[y]); return m.predict_proba(two(t))[:, 1]
 
 
 def lrf(a, t, y, proj):
+    a = at_cutoff(a, t, y)
     parts = [("n", make_pipeline(SimpleImputer(strategy="median", keep_empty_features=True), StandardScaler()), NUM)]
     if proj:
         parts.append(("p", OneHotEncoder(handle_unknown="ignore"), ["project"]))

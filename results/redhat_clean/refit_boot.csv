@@ -3,7 +3,7 @@ serious_spillover,pooled open count,0.1479,0.0966,0.211,0.1417,200
 serious_spillover,within open count,0.1418,0.0514,0.1826,0.132,200
 serious_spillover,pooled open share,0.1451,0.0404,0.1975,0.1297,200
 serious_spillover,within open share,0.1332,0.0161,0.1899,0.125,200
-serious_rollover,pooled open count,0.1648,0.1097,0.2307,0.1586,200
-serious_rollover,within open count,0.1372,0.0757,0.1703,0.1307,200
-serious_rollover,pooled open share,0.2002,0.106,0.3365,0.1869,200
-serious_rollover,within open share,0.1382,0.0184,0.2192,0.1334,200
+serious_rollover,pooled open count,0.1688,0.1098,0.2274,0.1602,200
+serious_rollover,within open count,0.1422,0.0775,0.1704,0.1319,200
+serious_rollover,pooled open share,0.2042,0.1085,0.3384,0.1883,200
+serious_rollover,within open share,0.1431,0.0186,0.2202,0.1354,200

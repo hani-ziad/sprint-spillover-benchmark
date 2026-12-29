@@ -198,3 +198,20 @@ clear lead over the two-number model, the paper says that a two-number model is 
 Which inputs carry the transfer (`jr/transfer_ablation.py`). The transferred model of the second confirmation is refitted without one input group at a
 time (commitment, team record, issue features, progress) and with progress alone, and scored on the ten organisations at 25%, both serious
 labels. Reported: AUC and the change against the full model with 95% project intervals (10,000 resamples), pooled and within projects.
+
+## Addendum 9 (29 Dec 2026, after an outside review; written while the run was going, before its result was seen)
+
+Rollover labels at the training cutoff (`jr/roll_times.py`, `jr/label_known.py`). The stricter label of a training sprint counted every later move of an
+issue, also moves after the cutoff of the quarter, although the sprint was treated as known from its closure. This is a look-ahead in the training
+labels of the stricter label only. The runs are repeated with training labels built from moves recorded before the cutoff. Test labels do not change.
+The corrected numbers replace the published ones in the paper whatever they show, and the success rules of both confirmation tests are applied again.
+
+## Addendum 10 (29 Dec 2026, after the same review; fixed before running)
+
+Ten organisations, 25% of the sprint (`jr/review_checks.py`): (a) the two-number model against the full transferred model on calibration, simulated net
+benefit at the five lines and the safest fifth, main label; (b) the leads over both rules with every project given the same weight, organisations resampled, and each
+organisation left out in turn, both serious labels. Reported whatever they show.
+
+Result of addendum 9: at most 0.44% of training labels change; largest change of a lead 0.006; MongoDB passes its own rule and one of four leads is significant after Holm, as before; the ten
+organisations pass the stricter rule with four of four, as before. Result of addendum 10: the full model has a higher net benefit than the two-number model at all five lines on the main label, clear at 0.7, 0.8
+and 0.9; all leads over the two rules stay clear with organisations resampled, with any organisation left out and with equal project weights.

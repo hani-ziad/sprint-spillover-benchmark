@@ -1,0 +1,25 @@
+outcome,what,full,two,diff,lo,hi
+serious_spillover,net benefit 0.5,69.5526,68.6514,0.9012,-0.1402,2.2636
+serious_spillover,net benefit 0.6,63.6144,62.2144,1.4001,-0.3174,4.1847
+serious_spillover,net benefit 0.7,56.6356,52.4085,4.227,0.4741,10.8685
+serious_spillover,net benefit 0.8,46.6044,38.3328,8.2716,0.6963,19.8526
+serious_spillover,net benefit 0.9,27.1323,17.3801,9.7522,1.4826,18.7533
+serious_spillover,Brier,0.1042,0.1145,-0.0103,-0.0227,-0.003
+serious_spillover,calibration slope model,0.8656,0.0043,,,
+serious_spillover,calibration slope two,1.0734,0.0075,,,
+serious_spillover,safest fifth model,0.4686,0.1635,,,
+serious_spillover,safest fifth two,0.4026,0.1635,,,
+serious_spillover,safest fifth open_share,0.3994,0.1635,,,
+serious_spillover,safest fifth open_count,0.2963,0.1635,,,
+serious_rollover,net benefit 0.5,51.9794,51.1104,0.869,-0.3299,2.101
+serious_rollover,net benefit 0.6,43.8848,41.5674,2.3173,0.7262,4.2375
+serious_rollover,net benefit 0.7,32.8291,30.3294,2.4997,-1.5715,6.5182
+serious_rollover,net benefit 0.8,20.5986,13.6466,6.952,1.7872,11.0239
+serious_rollover,net benefit 0.9,8.4326,2.8001,5.6324,-3.194,13.3173
+serious_rollover,Brier,0.1569,0.1665,-0.0096,-0.0154,-0.003
+serious_rollover,calibration slope model,0.8949,-0.0422,,,
+serious_rollover,calibration slope two,0.9994,-0.0241,,,
+serious_rollover,safest fifth model,0.5556,0.2517,,,
+serious_rollover,safest fifth two,0.4944,0.2517,,,
+serious_rollover,safest fifth open_share,0.4944,0.2517,,,
+serious_rollover,safest fifth open_count,0.3768,0.2517,,,

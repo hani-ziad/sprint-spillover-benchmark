@@ -272,3 +272,104 @@ Ten organisations, 25% of the sprint; change in AUC against the full transferred
 | serious_rollover  | without issues      | 3107 | 0.711 |   -0.048 |  -0.065 |  -0.032 |   -0.05  |  -0.069 |  -0.026 |
 | serious_rollover  | without progress    | 3107 | 0.707 |   -0.052 |  -0.094 |  -0.026 |   -0.07  |  -0.109 |  -0.044 |
 | serious_rollover  | progress only       | 3107 | 0.705 |   -0.054 |  -0.078 |  -0.018 |   -0.037 |  -0.064 |  -0.003 |
+
+## Rollover labels as known at the training cutoff (addendum 9, 29 Dec 2026)
+
+An outside review found that the stricter label of a training sprint also counted moves made after the training cutoff. At most 0.44% of the training labels
+change, no lead in this table moves by more than 0.006, and both confirmation tests keep their verdict (MongoDB: four positive leads, three clear, one of four
+significant after Holm; ten organisations: all four significant). Test labels never changed and the main label is not affected. All result files
+with rollover rows were run again. **The rollover rows of the sections above are the earlier ones; the files in `results/` and the paper hold the corrected values.** MariaDB was not run again.
+`published` is the earlier lead, `lead` the corrected one.
+
+| cohort          | arm         | outcome          |   checkpoint | rule       |    n |   labels_changed |   published |   lead |     lo |    hi |     p |   within |   w_lo |   w_hi |
+|:----------------|:------------|:-----------------|-------------:|:-----------|-----:|-----------------:|------------:|-------:|-------:|------:|------:|---------:|-------:|-------:|
+| tawos_all_clean | own         | rollover         |         0.25 | open count |  726 |            0.004 |       0.017 |  0.02  | -0.007 | 0.054 | 0.164 |    0.006 | -0.014 |  0.03  |
+| tawos_all_clean | own         | rollover         |         0.25 | open share |  726 |            0.004 |       0.292 |  0.296 |  0.191 | 0.368 | 0     |    0.284 |  0.146 |  0.352 |
+| tawos_all_clean | own         | rollover         |         0.5  | open count |  723 |            0.004 |       0.012 |  0.012 | -0.013 | 0.041 | 0.372 |   -0.007 | -0.032 |  0.019 |
+| tawos_all_clean | own         | rollover         |         0.5  | open share |  723 |            0.004 |       0.265 |  0.265 |  0.161 | 0.335 | 0     |    0.253 |  0.112 |  0.315 |
+| tawos_all_clean | own         | serious_rollover |         0.25 | open count |  726 |            0.004 |       0.078 |  0.079 |  0.026 | 0.134 | 0.002 |    0.039 | -0.016 |  0.096 |
+| tawos_all_clean | own         | serious_rollover |         0.25 | open share |  726 |            0.004 |       0.166 |  0.167 |  0.077 | 0.242 | 0.001 |    0.134 |  0.036 |  0.193 |
+| tawos_all_clean | own         | serious_rollover |         0.5  | open count |  723 |            0.004 |       0.079 |  0.073 |  0.022 | 0.128 | 0.004 |    0.036 | -0.01  |  0.083 |
+| tawos_all_clean | own         | serious_rollover |         0.5  | open share |  723 |            0.004 |       0.138 |  0.132 |  0.045 | 0.207 | 0.004 |    0.1   |  0.004 |  0.161 |
+| redhat_clean    | own         | rollover         |         0.25 | open count | 1530 |            0.002 |       0.012 |  0.009 | -0.005 | 0.032 | 0.278 |    0.001 | -0.019 |  0.009 |
+| redhat_clean    | own         | rollover         |         0.25 | open share | 1530 |            0.002 |       0.314 |  0.312 |  0.237 | 0.376 | 0     |    0.259 |  0.204 |  0.311 |
+| redhat_clean    | own         | rollover         |         0.5  | open count | 1530 |            0.002 |       0.027 |  0.021 |  0.005 | 0.047 | 0.004 |    0.013 | -0.013 |  0.024 |
+| redhat_clean    | own         | rollover         |         0.5  | open share | 1530 |            0.002 |       0.259 |  0.254 |  0.177 | 0.313 | 0     |    0.221 |  0.184 |  0.269 |
+| redhat_clean    | own         | serious_rollover |         0.25 | open count | 1530 |            0.003 |       0.165 |  0.169 |  0.126 | 0.245 | 0     |    0.142 |  0.107 |  0.165 |
+| redhat_clean    | own         | serious_rollover |         0.25 | open share | 1530 |            0.003 |       0.2   |  0.204 |  0.114 | 0.316 | 0     |    0.143 |  0.052 |  0.206 |
+| redhat_clean    | own         | serious_rollover |         0.5  | open count | 1530 |            0.003 |       0.165 |  0.166 |  0.118 | 0.243 | 0     |    0.132 |  0.092 |  0.157 |
+| redhat_clean    | own         | serious_rollover |         0.5  | open share | 1530 |            0.003 |       0.14  |  0.142 |  0.071 | 0.214 | 0.001 |    0.096 |  0.019 |  0.142 |
+| other_clean     | own         | rollover         |         0.25 | open count |  241 |            0.002 |       0.006 |  0.006 | -0.033 | 0.062 | 0.736 |   -0.006 | -0.064 |  0.072 |
+| other_clean     | own         | rollover         |         0.25 | open share |  241 |            0.002 |       0.209 |  0.209 |  0.14  | 0.396 | 0     |    0.135 |  0.114 |  0.389 |
+| other_clean     | own         | rollover         |         0.5  | open count |  241 |            0.002 |       0.001 |  0     | -0.057 | 0.045 | 0.947 |    0     | -0.049 |  0.044 |
+| other_clean     | own         | rollover         |         0.5  | open share |  241 |            0.002 |       0.121 |  0.121 |  0.062 | 0.224 | 0.006 |    0.109 |  0.041 |  0.254 |
+| other_clean     | own         | serious_rollover |         0.25 | open count |  241 |            0.002 |      -0.02  | -0.024 | -0.229 | 0.08  | 0.786 |    0.045 | -0.167 |  0.104 |
+| other_clean     | own         | serious_rollover |         0.25 | open share |  241 |            0.002 |       0.054 |  0.05  | -0.029 | 0.221 | 0.255 |    0.02  |  0.01  |  0.126 |
+| other_clean     | own         | serious_rollover |         0.5  | open count |  241 |            0.002 |       0.012 |  0.012 | -0.196 | 0.097 | 0.85  |    0.078 | -0.098 |  0.091 |
+| other_clean     | own         | serious_rollover |         0.5  | open share |  241 |            0.002 |       0.025 |  0.025 | -0.054 | 0.086 | 0.438 |    0.04  | -0.013 |  0.082 |
+| other_clean     | transferred | rollover         |         0.25 | open count |  241 |            0.001 |       0.058 |  0.056 |  0.03  | 0.098 | 0.001 |    0.036 |  0.029 |  0.12  |
+| other_clean     | transferred | rollover         |         0.25 | open share |  241 |            0.001 |       0.26  |  0.259 |  0.187 | 0.417 | 0     |    0.177 |  0.157 |  0.433 |
+| other_clean     | transferred | rollover         |         0.5  | open count |  241 |            0.001 |       0.045 |  0.042 |  0.022 | 0.073 | 0.001 |    0.027 |  0.02  |  0.115 |
+| other_clean     | transferred | rollover         |         0.5  | open share |  241 |            0.001 |       0.166 |  0.162 |  0.112 | 0.284 | 0     |    0.135 |  0.115 |  0.362 |
+| other_clean     | transferred | serious_rollover |         0.25 | open count |  241 |            0.001 |       0.099 |  0.103 |  0.03  | 0.142 | 0.007 |    0.126 |  0.038 |  0.188 |
+| other_clean     | transferred | serious_rollover |         0.25 | open share |  241 |            0.001 |       0.173 |  0.176 |  0.099 | 0.368 | 0     |    0.101 |  0.082 |  0.317 |
+| other_clean     | transferred | serious_rollover |         0.5  | open count |  241 |            0.001 |       0.104 |  0.104 |  0.037 | 0.142 | 0.001 |    0.113 |  0.077 |  0.172 |
+| other_clean     | transferred | serious_rollover |         0.5  | open share |  241 |            0.001 |       0.117 |  0.116 |  0.071 | 0.225 | 0     |    0.074 |  0.06  |  0.258 |
+| mongodb_clean   | transferred | rollover         |         0.25 | open count |  469 |            0.002 |      -0.006 | -0.005 | -0.042 | 0.021 | 0.601 |   -0.026 | -0.054 |  0.004 |
+| mongodb_clean   | transferred | rollover         |         0.25 | open share |  469 |            0.002 |       0.378 |  0.379 |  0.163 | 0.486 | 0     |    0.412 |  0.159 |  0.551 |
+| mongodb_clean   | transferred | rollover         |         0.5  | open count |  468 |            0.002 |       0.001 | -0.001 | -0.033 | 0.013 | 0.775 |   -0.006 | -0.05  |  0.008 |
+| mongodb_clean   | transferred | rollover         |         0.5  | open share |  468 |            0.002 |       0.336 |  0.334 |  0.116 | 0.469 | 0     |    0.468 |  0.094 |  0.593 |
+| mongodb_clean   | transferred | serious_rollover |         0.25 | open count |  469 |            0.002 |       0.023 |  0.025 | -0.031 | 0.123 | 0.464 |    0.03  | -0.025 |  0.156 |
+| mongodb_clean   | transferred | serious_rollover |         0.25 | open share |  469 |            0.002 |       0.141 |  0.143 |  0.01  | 0.171 | 0.035 |    0.088 |  0.027 |  0.112 |
+| mongodb_clean   | transferred | serious_rollover |         0.5  | open count |  468 |            0.002 |       0.025 |  0.026 | -0.005 | 0.101 | 0.153 |    0.037 |  0.005 |  0.109 |
+| mongodb_clean   | transferred | serious_rollover |         0.5  | open share |  468 |            0.002 |       0.093 |  0.094 |  0     | 0.129 | 0.05  |    0.044 |  0.013 |  0.087 |
+| confirm2_clean  | transferred | rollover         |         0.25 | open count | 3107 |            0.002 |       0.012 |  0.014 | -0.001 | 0.028 | 0.068 |    0.009 | -0.003 |  0.022 |
+| confirm2_clean  | transferred | rollover         |         0.25 | open share | 3107 |            0.002 |       0.335 |  0.337 |  0.278 | 0.389 | 0     |    0.343 |  0.291 |  0.413 |
+| confirm2_clean  | transferred | rollover         |         0.5  | open count | 3094 |            0.002 |       0.012 |  0.014 | -0.002 | 0.032 | 0.092 |    0.009 | -0.008 |  0.024 |
+| confirm2_clean  | transferred | rollover         |         0.5  | open share | 3094 |            0.002 |       0.266 |  0.268 |  0.203 | 0.334 | 0     |    0.266 |  0.216 |  0.335 |
+| confirm2_clean  | transferred | serious_rollover |         0.25 | open count | 3107 |            0.002 |       0.122 |  0.124 |  0.083 | 0.162 | 0     |    0.098 |  0.062 |  0.132 |
+| confirm2_clean  | transferred | serious_rollover |         0.25 | open share | 3107 |            0.002 |       0.127 |  0.129 |  0.059 | 0.18  | 0     |    0.109 |  0.022 |  0.185 |
+| confirm2_clean  | transferred | serious_rollover |         0.5  | open count | 3094 |            0.002 |       0.123 |  0.123 |  0.084 | 0.166 | 0     |    0.106 |  0.073 |  0.139 |
+| confirm2_clean  | transferred | serious_rollover |         0.5  | open share | 3094 |            0.002 |       0.091 |  0.091 |  0.035 | 0.141 | 0     |    0.084 |  0.018 |  0.144 |
+
+## Two-number model for decisions (addendum 10)
+
+Ten organisations, 25% of the sprint. For the slope rows the second column is the mean predicted chance minus the observed rate; for the safest fifth it is the base rate.
+
+| outcome           | what                    |   full |    two |    diff |      lo |      hi |
+|:------------------|:------------------------|-------:|-------:|--------:|--------:|--------:|
+| serious_spillover | net benefit 0.5         | 69.553 | 68.651 |   0.901 |  -0.14  |   2.264 |
+| serious_spillover | net benefit 0.6         | 63.614 | 62.214 |   1.4   |  -0.317 |   4.185 |
+| serious_spillover | net benefit 0.7         | 56.636 | 52.408 |   4.227 |   0.474 |  10.868 |
+| serious_spillover | net benefit 0.8         | 46.604 | 38.333 |   8.272 |   0.696 |  19.853 |
+| serious_spillover | net benefit 0.9         | 27.132 | 17.38  |   9.752 |   1.483 |  18.753 |
+| serious_spillover | Brier                   |  0.104 |  0.114 |  -0.01  |  -0.023 |  -0.003 |
+| serious_spillover | calibration slope model |  0.866 |  0.004 | nan     | nan     | nan     |
+| serious_spillover | calibration slope two   |  1.073 |  0.008 | nan     | nan     | nan     |
+| serious_spillover | safest fifth model      |  0.469 |  0.164 | nan     | nan     | nan     |
+| serious_spillover | safest fifth two        |  0.403 |  0.164 | nan     | nan     | nan     |
+| serious_spillover | safest fifth open_share |  0.399 |  0.164 | nan     | nan     | nan     |
+| serious_spillover | safest fifth open_count |  0.296 |  0.164 | nan     | nan     | nan     |
+| serious_rollover  | net benefit 0.5         | 51.979 | 51.11  |   0.869 |  -0.33  |   2.101 |
+| serious_rollover  | net benefit 0.6         | 43.885 | 41.567 |   2.317 |   0.726 |   4.238 |
+| serious_rollover  | net benefit 0.7         | 32.829 | 30.329 |   2.5   |  -1.572 |   6.518 |
+| serious_rollover  | net benefit 0.8         | 20.599 | 13.647 |   6.952 |   1.787 |  11.024 |
+| serious_rollover  | net benefit 0.9         |  8.433 |  2.8   |   5.632 |  -3.194 |  13.317 |
+| serious_rollover  | Brier                   |  0.157 |  0.166 |  -0.01  |  -0.015 |  -0.003 |
+| serious_rollover  | calibration slope model |  0.895 | -0.042 | nan     | nan     | nan     |
+| serious_rollover  | calibration slope two   |  0.999 | -0.024 | nan     | nan     | nan     |
+| serious_rollover  | safest fifth model      |  0.556 |  0.252 | nan     | nan     | nan     |
+| serious_rollover  | safest fifth two        |  0.494 |  0.252 | nan     | nan     | nan     |
+| serious_rollover  | safest fifth open_share |  0.494 |  0.252 | nan     | nan     | nan     |
+| serious_rollover  | safest fifth open_count |  0.377 |  0.252 | nan     | nan     | nan     |
+
+## Ten organisations with other weights (addendum 10)
+
+| outcome           | over       |   lead |   org_lo |   org_hi |   leave_one_out_min |   leave_one_out_max |   leave_one_out_min_lo |   projects |   equal_weight |   eq_lo |   eq_hi |   median |   positive |
+|:------------------|:-----------|-------:|---------:|---------:|--------------------:|--------------------:|-----------------------:|-----------:|---------------:|--------:|--------:|---------:|-----------:|
+| serious_spillover | open_count |  0.137 |    0.1   |    0.184 |               0.13  |               0.147 |                  0.084 |         15 |          0.144 |   0.09  |   0.199 |    0.11  |         15 |
+| serious_spillover | open_share |  0.131 |    0.049 |    0.167 |               0.105 |               0.15  |                  0.028 |         15 |          0.072 |   0.03  |   0.117 |    0.055 |         10 |
+| serious_spillover | two        |  0.05  |    0.01  |    0.086 |               0.026 |               0.066 |                 -0.004 |         15 |          0.027 |   0.007 |   0.047 |    0.024 |         12 |
+| serious_rollover  | open_count |  0.124 |    0.08  |    0.158 |               0.11  |               0.136 |                  0.064 |         17 |          0.117 |   0.065 |   0.177 |    0.107 |         15 |
+| serious_rollover  | open_share |  0.129 |    0.057 |    0.166 |               0.105 |               0.143 |                  0.04  |         17 |          0.076 |   0.03  |   0.126 |    0.034 |         12 |
+| serious_rollover  | two        |  0.051 |    0.033 |    0.069 |               0.046 |               0.055 |                  0.011 |         17 |          0.034 |  -0.002 |   0.072 |    0.008 |         10 |

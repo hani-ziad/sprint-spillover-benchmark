@@ -36,8 +36,9 @@ run.N_BOOT = 10000
 jw.N_BOOT = 10000
 
 
-def ratios(raw, cohort, pairs=None):
-    """Counts per sprint; if a list is passed as pairs, also one (sprint, issue, status) row per committed issue."""
+def ratios(raw, cohort, pairs=None, times=None):
+    """Counts per sprint; if a list is passed as pairs, also one (sprint, issue, status) row per committed issue.
+    If a dict is passed as times, also per sprint the moment each rolled-over issue was first moved (ns)."""
     sprints = D.load_sprints(raw, modeling_only=True)
     issues = D.load_issues(raw)
     change_log = D.load_change_log(raw, required=True)
@@ -96,6 +97,8 @@ def ratios(raw, cohort, pairs=None):
             # the team's own action: after the start, a sprint other than this one is added to the issue
             rolled = any(t > t0 and ((b - x) - {sid}) for t, x, b in zip(sp_times, sp_from, sp_to))
             a[2] += int(rolled)
+            if times is not None and rolled:
+                times.setdefault(sid, []).append(min(t for t, x, b in zip(sp_times, sp_from, sp_to) if t > t0 and ((b - x) - {sid})))
             if pairs is not None:
                 pairs.append((sid, issue.raw_issue_id, "rolled" if rolled else "unresolved"))
     return pd.DataFrame([{"sprint_id": s, "ro_committed": v[0], "ro_unresolved": v[1], "ro_rolled": v[2],

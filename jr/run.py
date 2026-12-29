@@ -60,6 +60,8 @@ PRIMARY_MODEL, PRIMARY_PROTOCOL = "gradient_boosting", "time"
 
 # ---------------------------------------------------------------- helpers
 def fit_predict(model, numeric, proj, tr, te, y):
+    from jr.known_labels import at_cutoff  # rollover labels as known at the training cutoff
+    tr = at_cutoff(tr, te, y)
     est = make_classifier(model, numeric, proj)
     cols = feature_columns(numeric, proj)
     est.fit(tr[cols], tr[y].astype(int))
@@ -104,12 +106,27 @@ def ap_negative(y, s):
     return average_precision_score(1 - y, 1 - np.asarray(s)) if 0 < y.sum() < len(y) else np.nan
 
 
+def _project_diff(test, y, sa, sb, rng):
+    """The project bootstrap from pair counts of projects: the same draws and values as resampling the rows, much faster."""
+    P = test["project"].unique(); K = len(P); g = test["project"].map({p: i for i, p in enumerate(P)}).to_numpy(); yy = test[y].to_numpy(); M = []
+    for s in (sa.loc[test.index].to_numpy(float), sb.loc[test.index].to_numpy(float)):
+        w = np.zeros((K, K)); neg = [np.sort(s[(g == j) & (yy == 0)]) for j in range(K)]
+        for i in range(K):
+            v = s[(g == i) & (yy == 1)]
+            for j in range(K):
+                w[i, j] = (np.searchsorted(neg[j], v, "left") + np.searchsorted(neg[j], v, "right")).sum() / 2
+        M.append(w)
+    n1, n0 = np.bincount(g[yy == 1], minlength=K), np.bincount(g[yy == 0], minlength=K); D = M[0] - M[1]; idx = np.arange(K)
+    W = np.stack([np.bincount(rng.choice(idx, K, replace=True), minlength=K) for _ in range(N_BOOT)]).astype(float)
+    den = (W @ n1) * (W @ n0); v = np.einsum("bi,ij,bj->b", W, D, W)[den > 0] / den[den > 0]
+    cluster_diff.last_p = float(min(1.0, 2 * min((v <= 0).mean(), (v >= 0).mean()) + 1 / len(v)))
+    return float(D.sum() / (n1.sum() * n0.sum())), float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))
+
+
 def cluster_diff(test, y, sa, sb, rng, level="project"):
     """Paired AUC difference with a 95% bootstrap interval, resampling projects (default) or sprints."""
     if level == "project":
-        projects = test["project"].unique()
-        by = {p: test.index[test["project"] == p] for p in projects}
-        draw = lambda: np.concatenate([by[p] for p in rng.choice(projects, len(projects), replace=True)])
+        return _project_diff(test, y, sa, sb, rng)
     else:
         all_idx = test.index.to_numpy()
         draw = lambda: rng.choice(all_idx, len(all_idx), replace=True)
